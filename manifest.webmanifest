@@ -1,0 +1,38 @@
+{
+  "name": "Dartduellen",
+  "short_name": "Dartduellen",
+  "description": "Träna dart hemma mot en datormotståndare eller på egen hand. © 2026 Crister Forslund",
+  "lang": "sv",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0c110f",
+  "theme_color": "#0c110f",
+  "categories": [
+    "sports",
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
