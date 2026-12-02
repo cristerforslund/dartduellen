@@ -1,0 +1,160 @@
+# Dartduellen som app (PWA)
+
+© 2026 Crister Forslund. Alla rättigheter förbehållna.
+
+Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
+
+**Version:** 2026-12-01.7. Samma nummer står längst ner på appens startsida.
+
+## Vad som finns i mappen
+
+| Fil / mapp | Vad den gör |
+|---|---|
+| `index.html` | Själva appen |
+| `manifest.webmanifest` | Appens namn, ikon och färger när den installeras |
+| `sw.js` | Gör att appen fungerar utan internet och hittar nya versioner |
+| `CNAME` | Talar om för GitHub att sidan ska visas på dartduellen.se |
+| `logo.png` | Loggan överst i appen |
+| `og.jpg` | Förhandsbilden som visas när länken delas i chattar och sociala medier |
+| `icons/` | Appikoner för hemskärmen |
+| `fonts/` | Typsnitten, så att appen ser rätt ut även offline |
+
+Alla filer och båda mapparna måste laddas upp tillsammans.
+
+---
+
+## Steg 1: Lägg upp appen på GitHub
+
+Gör det här på en dator.
+
+1. Skapa ett gratis konto på **github.com** och logga in. Användarnamnet syns inte för besökarna, eftersom de använder dartduellen.se.
+2. Klicka på **+** uppe till höger och välj **New repository**.
+3. Skriv `dartduellen` som **Repository name** och välj **Public**. Klicka **Create repository**.
+4. Klicka på länken **uploading an existing file** på sidan som visas.
+5. Packa upp zip-filen. Öppna mappen `dartduellen-pwa` och markera **allt innehåll i den**: `index.html`, `sw.js`, `manifest.webmanifest`, `CNAME`, `logo.png`, `og.jpg`, `LÄS-MIG.md` och mapparna `fonts` och `icons`. Dra in allt i webbläsarfönstret.
+   - Dra innehållet, inte själva mappen. Filen `index.html` måste ligga överst och inte i en undermapp.
+6. Klicka på den gröna knappen **Commit changes** längst ner.
+7. Gå till **Settings** (fliken överst), sedan **Pages** i menyn till vänster.
+8. Under **Build and deployment** väljer du **Source: Deploy from a branch**, **Branch: main** och mappen **/ (root)**. Klicka **Save**.
+9. Under **Custom domain** ska det stå `dartduellen.se`. Det fylls i automatiskt tack vare filen `CNAME`. Står det inget, skriv `dartduellen.se` och klicka **Save**.
+
+Låt fliken vara öppen och gå vidare till steg 2.
+
+---
+
+## Steg 2: Peka dartduellen.se till GitHub
+
+Det här görs hos företaget där du registrerade domänen, till exempel Loopia, One.com, Binero, Inleed eller Ballou. Logga in där och leta upp **DNS-inställningar** för dartduellen.se. Det kan också heta *DNS-editor*, *Hantera DNS* eller *Zonfil*.
+
+### Så hittar du rätt hos Loopia
+
+1. Logga in i **Loopia Kundzon** på loopia.se.
+2. Klicka på domännamnet **dartduellen.se** och välj **DNS** (kan heta **DNS-editor**) i rutan som visas.
+3. I DNS-editorn finns redan två rader: **@** (själva domänen, dartduellen.se) och **www**. Klicka på en rad för att se dess poster.
+4. Loopia kräver att du **tar bort de befintliga posterna under både @ och www** innan du kan lägga in nya. Det är Loopias parkeringssida som ligger där. Rör inte MX- och TXT-poster om du har e-post på domänen.
+5. Under **@**: klicka **Lägg till ny post**, välj typ **A**, sätt **TTL 3600** och skriv första IP-adressen nedan som mål. Spara. Upprepa för alla fyra A-posterna och sedan de fyra AAAA-posterna.
+6. Under **www**: lägg till en post av typen **CNAME** med målet `DITTANVÄNDARNAMN.github.io.` Loopia vill ibland ha en punkt sist. Spara.
+7. Ändringar hos Loopia slår oftast igenom inom en timme.
+
+Står det inte **ns1.loopia.se** och **ns2.loopia.se** som namnservrar på whois.loopia.se används inte Loopias DNS. Då kan ändringarna inte göras här, och du behöver kontakta Loopias support.
+
+Knapparna kan heta lite olika i olika delar av Loopia. Söker du på "A och CNAME" på support.loopia.com hittar du deras egna bildguider.
+
+1. **Ta bort** eventuella befintliga poster av typen **A**, **AAAA** och **CNAME** för `@` (själva domänen) och för `www`. Ofta finns det en "parkeringssida" från domänföretaget. Rör inte poster av typen MX eller TXT, de gäller e-post.
+2. **Lägg till fyra A-poster** för `@` (kan också heta *tomt värdnamn* eller `dartduellen.se`):
+
+   | Typ | Namn | Värde |
+   |---|---|---|
+   | A | @ | `185.199.108.153` |
+   | A | @ | `185.199.109.153` |
+   | A | @ | `185.199.110.153` |
+   | A | @ | `185.199.111.153` |
+
+3. **Lägg till fyra AAAA-poster** för `@`. De är för nyare internetanslutningar och rekommenderas:
+
+   | Typ | Namn | Värde |
+   |---|---|---|
+   | AAAA | @ | `2606:50c0:8000::153` |
+   | AAAA | @ | `2606:50c0:8001::153` |
+   | AAAA | @ | `2606:50c0:8002::153` |
+   | AAAA | @ | `2606:50c0:8003::153` |
+
+4. **Lägg till en CNAME-post** för `www`, så att även www.dartduellen.se fungerar:
+
+   | Typ | Namn | Värde |
+   |---|---|---|
+   | CNAME | www | `DITTANVÄNDARNAMN.github.io` |
+
+   Byt `DITTANVÄNDARNAMN` mot ditt användarnamn på GitHub.
+5. Spara.
+
+---
+
+## Steg 3: Slå på https
+
+1. Gå tillbaka till **Settings → Pages** på GitHub och ladda om sidan.
+2. Vänta tills det står att DNS-kontrollen är godkänd (*DNS check successful*). Det tar oftast 10–60 minuter, men kan ta upp till ett dygn.
+3. Kryssa i **Enforce HTTPS**. Är rutan gråmarkerad behöver GitHub mer tid för att skapa certifikatet. Vänta en stund och ladda om.
+4. Öppna **https://dartduellen.se** och kontrollera att appen startar.
+
+**Rekommenderat:** verifiera domänen så att ingen annan kan ta över den på GitHub. Klicka på din profilbild, välj **Settings → Pages → Add a domain**, skriv `dartduellen.se` och följ instruktionen. Du lägger då till en TXT-post hos domänföretaget på samma sätt som i steg 2.
+
+---
+
+## Steg 4: Installera appen på enheterna
+
+Skicka **https://dartduellen.se** till dig själv och till dina kompisar. När länken delas visas förhandsbilden med darttavlan i de flesta appar. Sedan installerar var och en så här:
+
+**iPhone och iPad**
+1. Öppna adressen i **Safari**.
+2. Tryck på **Dela**-knappen (rutan med en pil uppåt).
+3. Välj **Lägg till på hemskärmen** och tryck **Lägg till**.
+4. Öppna appen från ikonen på hemskärmen, inte från Safari.
+
+**Android**
+1. Öppna adressen i **Chrome**.
+2. Tryck på menyn **⋮** och välj **Installera app** eller **Lägg till på startskärmen**.
+
+**Dator (Chrome eller Edge)**
+1. Öppna adressen.
+2. Klicka på installationsikonen till höger i adressfältet, eller välj **Installera Dartduellen** i menyn.
+
+Öppna appen en gång med internet efter installationen. Därefter fungerar den även utan internet.
+
+---
+
+## Steg 5: Uppdatera appen
+
+Ändringar som görs i Claude-versionen av appen (länken på claude.ai) **når inte automatiskt** den installerade appen. Den installerade appen är en egen kopia. Så här uppdaterar du:
+
+1. Be Claude om ändringen och om ett nytt PWA-paket. Varje nytt paket har ett nytt versionsnummer.
+2. Öppna repositoryt på GitHub, klicka **Add file → Upload files**, dra in allt innehåll i den nya mappen och klicka **Commit changes**. De gamla filerna ersätts.
+3. På varje enhet hämtas den nya versionen i bakgrunden nästa gång appen öppnas med internet. Då visas rutan **"En ny version av Dartduellen finns."** längst ner. Tryck **Uppdatera nu**.
+   - Tryck gärna mellan matcher. En pågående match avbryts när appen laddas om, men all sparad statistik ligger kvar.
+   - Det kan ta några minuter innan GitHub visar den nya versionen.
+
+**Viktigt:** Ladda alltid upp den nya `sw.js` tillsammans med resten. Det är den filen som berättar för enheterna att det finns en ny version.
+
+---
+
+## Bra att veta
+
+- **Behåll adressen dartduellen.se.** Statistiken sparas per adress. Byter man adress senare måste alla installera om appen, och statistiken följer inte med.
+- **Statistiken sparas på varje enhet för sig.** Det du har spelat i Claude-versionen följer inte med till appen, och appen på mobilen och appen på datorn har var sin statistik.
+- **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
+- **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
+- **Ingen data skickas någonstans.** Appen körs helt på enheten.
+- **Förnya domänen.** dartduellen.se måste förnyas hos domänföretaget, oftast en gång per år. Slå gärna på automatisk förnyelse.
+- **Typsnitten** Barlow Condensed och Inter används enligt SIL Open Font License. Licenstexterna ligger i mappen `fonts`.
+
+## Felsökning
+
+| Problem | Lösning |
+|---|---|
+| dartduellen.se visar domänföretagets parkeringssida | DNS-ändringen har inte slagit igenom än, eller så ligger den gamla A-posten kvar. Kontrollera steg 2 och vänta. |
+| GitHub säger *DNS check unsuccessful* | Kontrollera att alla fyra A-poster finns och att inga andra A-poster ligger kvar för @. Vänta och klicka **Check again**. |
+| Webbläsaren varnar för osäker anslutning | Certifikatet är inte klart. Vänta och slå sedan på **Enforce HTTPS**. |
+| Adressen visar "404" | Kontrollera att `index.html` ligger direkt i repositoryt och inte i en undermapp. |
+| Appen ser ut som en vanlig webbsida på iPhone | Öppna den från hemskärmsikonen, inte från Safari. |
+| Uppdateringsrutan dyker inte upp | Kontrollera att nya `sw.js` laddades upp. Stäng appen helt och öppna den igen med internet. |
+| Förhandsbilden syns inte i en chatt | Vissa appar sparar gamla förhandsbilder. Skicka länken i ett nytt meddelande, eller vänta ett dygn. |
