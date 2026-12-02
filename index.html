@@ -260,6 +260,22 @@ body.noboard .hint .route span{font-size:clamp(20px,3vw,28px)}
 body.noboard .disp .val{font-size:clamp(46px,8vw,76px)}
 body.noboard .quick button{font-size:clamp(22px,3.4vw,32px);padding:clamp(10px,1.8vw,18px) 0}
 body.noboard .keys button{font-size:clamp(28px,4.6vw,42px);padding:clamp(13px,2.4vw,24px) 0}
+body.noboard .crow{padding-block:clamp(2px,.6vw,6px)}
+body.noboard .crow .cn{font-size:clamp(22px,4vw,38px)}
+body.noboard .crow .mk{height:auto}
+body.noboard .crow .mk svg{width:clamp(26px,5vw,46px);height:auto;stroke-width:2.4}
+body.noboard .crow.head span{font-size:clamp(11px,1.6vw,14px)}
+body.noboard .mult button{font-size:clamp(20px,3.2vw,30px);padding:clamp(10px,1.8vw,18px) 0}
+body.noboard .cnums button{font-size:clamp(26px,4.6vw,42px);padding:clamp(13px,2.4vw,22px) 0}
+body.noboard .cnums .b25,body.noboard .cnums .b50{padding:clamp(8px,1.4vw,14px) 0}
+body.noboard .cpend .chip{font-size:clamp(19px,3vw,28px)}
+@media (min-width:760px){body.noboard.crk .side{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+  body.noboard.crk .side>.score,body.noboard.crk .side>.hint,body.noboard.crk .side>.log{grid-column:1/-1}}
+.cpad .disp{flex-direction:column;align-items:stretch;gap:8px}
+.cpad .disp .cpend{justify-content:flex-start;flex-wrap:nowrap}
+body.noboard .pl .meta{justify-content:flex-start;gap:2px 14px}
+.pl .name b{min-width:0}
+.pl .legs{flex:none}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -355,7 +371,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.6<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.7<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -439,7 +455,7 @@ function startMatch(){pendingReplay=null;
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
 }
-function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
+function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
 async function requestWake(){try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
 let voiceURI=store.get('dd-voiceuri','');
 function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
@@ -672,7 +688,7 @@ function renderLog(){if(isT())return renderTLog();if(isC())return renderCricketL
 }
 function render(){
   if(!S)return;
-  {const x01=typeof S.cfg.start==='number';document.body.classList.toggle('noboard',x01&&!showBoard);const t=$('btnBoardTgl');t.hidden=!x01;t.textContent=showBoard?'Dölj tavla':'Visa tavla';t.setAttribute('aria-pressed',String(showBoard))}
+  {const x01=typeof S.cfg.start==='number'||S.cfg.start==='cricket';document.body.classList.toggle('noboard',x01&&!showBoard);document.body.classList.toggle('crk',S.cfg.start==='cricket');const t=$('btnBoardTgl');t.hidden=!x01;t.textContent=showBoard?'Dölj tavla':'Visa tavla';t.setAttribute('aria-pressed',String(showBoard))}
   $('plYou').className='pl'+(S.turn==='you'&&S.phase==='play'?' on':'');$('plYou').innerHTML=plCard('you');
   $('plCpu').hidden=isT();$('plYou').parentNode.classList.toggle('solo',isT());$('plCpu').className='pl'+(S.turn==='cpu'&&S.phase==='play'?' on':'');$('plCpu').innerHTML=plCard('cpu');
   $('btnUndo').disabled=!undoStack.length;
