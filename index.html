@@ -276,6 +276,35 @@ body.noboard .cpend .chip{font-size:clamp(19px,3vw,28px)}
 body.noboard .pl .meta{justify-content:flex-start;gap:2px 14px}
 .pl .name b{min-width:0}
 .pl .legs{flex:none}
+.hint .route span.rt{border-color:var(--red);color:var(--red)}
+.hint .route span.rd{border-color:var(--green);color:var(--green)}
+body.noboard .hint{flex-direction:column;align-items:stretch;text-align:center;gap:10px;padding:clamp(10px,1.8vw,18px)}
+body.noboard .hint .label{font-size:clamp(11px,1.6vw,14px)}
+body.noboard .hint .route{justify-content:center;gap:clamp(8px,1.8vw,18px);flex-wrap:wrap}
+body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,.9vw,10px) clamp(12px,2.6vw,26px);border-width:2px;border-radius:12px}
+.jhead{display:grid;gap:4px;text-align:center}
+.jtarget{font-family:var(--f-display);font-weight:700;font-size:clamp(40px,8.5vw,88px);line-height:1;text-wrap:balance}
+.jboxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.6vw,16px)}
+.jbox{border:2px solid var(--bline);background:var(--raised);border-radius:14px;padding:clamp(10px,2vw,22px) 6px;display:grid;gap:clamp(6px,1.2vw,12px);justify-items:center;box-shadow:0 1px 2px var(--bshadow);color:var(--ink)}
+.jbox .jl{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,4.2vw,42px);line-height:1}
+.jbox small{font-size:12px;color:var(--muted)}
+.jsq{display:flex;gap:clamp(4px,.8vw,8px)}
+.jsq i{width:clamp(18px,3.4vw,34px);aspect-ratio:1;border:2px solid var(--bline);border-radius:5px}
+.jsq i.on{background:var(--green);border-color:var(--green)}
+.jbox:disabled{opacity:.5;cursor:default}
+.jbox .jst{font-weight:700;font-size:clamp(14px,2.4vw,22px)}
+.jbox.dbl.hit{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.jbox.dbl.hit small{color:inherit}
+.jtip{text-align:center;margin:0}
+.keys.cact.jact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);align-items:center}
+.jnow{text-align:center;font-family:var(--f-display);font-weight:700;font-size:clamp(20px,3.6vw,34px)}
+.jladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.jg{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:8px;opacity:.5;text-align:center;min-width:0}
+.jg i{width:clamp(18px,3vw,28px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--muted)}
+.jg b{font-size:12px}
+.jg span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px;white-space:nowrap}
+.jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
+@media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -371,7 +400,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.7<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.1<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -562,7 +591,7 @@ function submit(){
 function checkout(n){if(isK())return kCheckout(n);pushUndo(pendingScore);mode='score';say(String(pendingScore));endTurn('you',pendingScore,n,false)}
 function pushUndo(prev){undoStack.push(JSON.stringify({S,prev:prev??null}));if(undoStack.length>40)undoStack.shift()}
 function lastPrev(){try{const o=JSON.parse(undoStack[undoStack.length-1]);return o&&o.S?o.prev:null}catch(e){return null}}
-function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
+function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()||isJ()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
 function undo(){
   if(!undoStack.length)return;cpuToken++;
   const cur=S,o=JSON.parse(undoStack.pop()),prev=o&&o.S?o.S:o;
@@ -572,7 +601,7 @@ function undo(){
     const cpuE=cur.log.slice(prev.log.length).find(e=>e.who==='cpu');
     if(cpuE&&cur.cpuDarts&&cur.cpuDarts.length)pendingReplay={entry:cpuE,darts:cur.cpuDarts.map(d=>({...d})),dA:cur.stats.cpu.dblAtt-prev.stats.cpu.dblAtt,dH:cur.stats.cpu.dblHit-prev.stats.cpu.dblHit};
   }
-  S=prev;S.phase='play';S.turn='you';mode='score';input='';if(isATD()||isJ()||isC())S.pend=[];$('ov').hidden=true;
+  S=prev;S.phase='play';S.turn='you';mode='score';input='';if(isATD()||isJ()||isC())S.pend=[];if(isJ())S.jsel=[0,0,0];$('ov').hidden=true;
   try{speechSynthesis.cancel()}catch(e){}
   render();
   toast(pendingReplay?'Skriv in rätt värde och tryck OK. Datorns runda står kvar.':'Skriv in rätt värde och tryck OK');
@@ -590,7 +619,7 @@ function flash(m){const d=document.querySelector('.disp');if(!d)return;d.classLi
 function toast(m){setTimeout(()=>{const d=document.querySelector('.disp .msg');if(d)d.textContent=m},30)}
 function key(k){
   if(S?.turn!=='you'||S.phase!=='play')return;
-  if(isT()&&!isK()){if((isATD()||isJ())&&k==='back'){S.pend.pop();render()}if(isCO()&&/^[0-3]$/.test(k)){const b=document.querySelector(`[data-tco="${k}"]`);if(b&&!b.disabled)b.click()}return}
+  if(isT()&&!isK()){if(isJ()&&k==='ok')return jSubmit();if((isATD()||isJ())&&k==='back'){S.pend.pop();render()}if(isCO()&&/^[0-3]$/.test(k)){const b=document.querySelector(`[data-tco="${k}"]`);if(b&&!b.disabled)b.click()}return}
   if(isC()){if(k==='back'){S.pend.pop();render()}else if(k==='ok')submitCricket();return}
   if(mode==='checkout'){if(k==='back'){mode='score';input=String(pendingScore);renderPad()}return}
   if(k==='back')input=input.slice(0,-1);
@@ -645,15 +674,16 @@ function plCard(who){
   const starter=!isT()&&S.legStarter===who?' ●':'';
   return `${on?`<span class="turnflag">${who==='you'?'Din tur':'Kastar'}</span>`:''}
    <div class="name"><b title="${name}">${name}${starter}</b>${isJ()?gradeBadge(S.t.score[who]):`<span class="legs" aria-label="${S.legsWon[who]} vunna legs">${dots}</span>`}</div>
-   <div class="rem">${isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?st.tOk:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
-   <div class="meta">${isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Dubblar <b>${st.jDh}/${st.jDa}</b></span><span>Shanghai <b>${st.jSh}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>`}<span>Pilar <b>${S.legDarts[who]}</b></span></div>`;
+   <div class="rem">${isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
+   <div class="meta">${isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>`}<span>Pilar <b>${S.legDarts[who]}</b></span></div>`;
 }
+function routeHTML(rt){return rt.map(d=>`<span class="${d.m===3?'rt':d.m===2?'rd':'rs'}">${d.l}</span>`).join('')}
 function renderHint(){
   const el=$('hint');if(isT())return renderTHint(el);if(isC()){el.hidden=true;return}const r=S.rem.you;
   if(S.phase!=='play'||S.turn!=='you'||r>170){el.hidden=true;return}
   const rt=route(r,3);
   el.hidden=false;
-  el.innerHTML=rt?`<span class="label">Utgång ${r}</span><span class="route">${rt.map((d,i)=>`<span class="${i===rt.length-1?'dbl':''}">${d.l}</span>`).join('')}</span>`
+  el.innerHTML=rt?`<span class="label">Utgång ${r}</span><span class="route">${routeHTML(rt)}</span>`
    :`<span class="label">${r} går inte ut på tre pilar</span><span class="muted">Lägg upp en utgång</span>`;
 }
 function renderPadMsg(){
@@ -688,7 +718,7 @@ function renderLog(){if(isT())return renderTLog();if(isC())return renderCricketL
 }
 function render(){
   if(!S)return;
-  {const x01=typeof S.cfg.start==='number'||S.cfg.start==='cricket';document.body.classList.toggle('noboard',x01&&!showBoard);document.body.classList.toggle('crk',S.cfg.start==='cricket');const t=$('btnBoardTgl');t.hidden=!x01;t.textContent=showBoard?'Dölj tavla':'Visa tavla';t.setAttribute('aria-pressed',String(showBoard))}
+  {const x01=typeof S.cfg.start==='number'||S.cfg.start==='cricket'||isT();document.body.classList.toggle('noboard',x01&&!showBoard);document.body.classList.toggle('crk',S.cfg.start==='cricket');const t=$('btnBoardTgl');t.hidden=!x01;t.textContent=showBoard?'Dölj tavla':'Visa tavla';t.setAttribute('aria-pressed',String(showBoard))}
   $('plYou').className='pl'+(S.turn==='you'&&S.phase==='play'?' on':'');$('plYou').innerHTML=plCard('you');
   $('plCpu').hidden=isT();$('plYou').parentNode.classList.toggle('solo',isT());$('plCpu').className='pl'+(S.turn==='cpu'&&S.phase==='play'?' on':'');$('plCpu').innerHTML=plCard('cpu');
   $('btnUndo').disabled=!undoStack.length;
@@ -879,7 +909,7 @@ function renderTHint(el){
   if(S.phase!=='play'){el.hidden=true;return}
   el.hidden=false;if(isK())return kHint(el);if(isJ())return jHint(el);
   if(isCO()){const rt=route(S.t.target,3);
-    el.innerHTML=`<span class="label">Runda ${S.t.round} av ${S.t.rounds} · utgång ${S.t.target}</span><span class="route">${rt.map((d,i)=>`<span class="${i===rt.length-1?'dbl':''}">${d.l}</span>`).join('')}</span>`;return}
+    el.innerHTML=`<span class="label">Runda ${S.t.round} av ${S.t.rounds} · utgång ${S.t.target}</span><span class="route">${routeHTML(rt)}</span>`;return}
   el.innerHTML=`<span class="label">Runda ${S.t.round} · ${S.stats.you.tDarts} pilar hittills</span><span class="route"><span class="dbl">${tLab(S.t.pos.you)}</span></span>`;
 }
 function renderTPad(pad){
@@ -946,11 +976,17 @@ function jApply(who,step,ms){
 }
 function jDart(m){
   if(S.turn!=='you'||S.phase!=='play'||S.pend.length>=3)return;
-  S.pend.push(m);if(S.pend.length===3)return jSubmit();render();
+  S.pend.push(m);render();
 }
+function jToggle(i){if(S.turn!=='you'||S.phase!=='play')return;jSelFix();S.jsel[i]=S.jsel[i]?0:1;render()}
+function jSelFix(){if(!S.jsel||S.jselStep!==S.t.step){S.jsel=[0,0,0];S.jselStep=S.t.step}}
+function jMaxLeft(){let m=0;for(let i=S.t.step;i<JSTEPS.length;i++){const s=JSTEPS[i];m+=s.k==='sh'?Math.max(9*s.n,6*s.n+100):s.t.reduce((a,t)=>a+(t===25?100:50),0)}return S.phase==='play'?m:0}
 function jSubmit(){
-  pushUndo();const ms=S.pend.slice();S.pend=[];S.t.cur={};
-  jApply('you',JSTEPS[S.t.step],ms);endRoundT();
+  if(S.turn!=='you'||S.phase!=='play')return;
+  const st=JSTEPS[S.t.step];jSelFix();pushUndo();
+  let ms;if(st.k==='sh'){ms=S.pend.slice();while(ms.length<3)ms.push(0)}else ms=S.jsel.slice();
+  S.pend=[];S.jsel=[0,0,0];S.t.cur={};
+  jApply('you',st,ms);endRoundJ();
 }
 function endRoundJ(){
   S.t.res.push({step:S.t.step,...S.t.cur});S.t.cur=null;
@@ -958,19 +994,18 @@ function endRoundJ(){
   S.t.step++;S.turn='you';render();
 }
 function jHlDart(){const st=JSTEPS[S.t.step];if(!st)return null;return st.k==='sh'?{n:st.n,m:3}:{n:st.t[Math.min(S.pend.length,2)],m:2}}
-function jHint(el){
-  const st=JSTEPS[S.t.step],tg=st.k==='sh'?['S'+st.n,'D'+st.n,'T'+st.n]:st.t.map(dl);
-  el.innerHTML=`<span class="label">${JSEC[jSec(S.t.step)]} · runda ${S.t.step+1} av ${JSTEPS.length} · ${nextTxt(S.t.score.you)}</span><span class="route">${tg.map(t=>`<span class="${st.k==='db'?'dbl':''}">${t}</span>`).join('')}</span>`;
-}
+function jHint(el){el.hidden=true}
 function jPad(pad,mine){
-  const st=JSTEPS[S.t.step],r=jScore(st,S.pend),sh=st.k==='sh';
-  const lab=(m,i)=>sh?(m?['','S','D','T'][m]+st.n:'Miss'):(m?dl(st.t[i]):'Miss');
-  const chips=[0,1,2].map(i=>S.pend[i]==null?`<span class="chip empty">${sh?i+1:dl(st.t[i])}</span>`:`<span class="chip">${lab(S.pend[i],i)}</span>`).join('');
-  const cur=sh?String(st.n):dl(st.t[Math.min(S.pend.length,2)]);
-  const msg=!mine?'Datorn kastar…':(sh?`Tre pilar på ${st.n}. S + D + T ger 100 i bonus.`:'En pil på varje dubbel. 50 poäng per träff, bull 100.')+(S.pend.length?` Nu: ${r.pts} p`:'');
-  pad.innerHTML=`<div class="disp"><span class="cpend">${chips}</span><span class="val">${cur}</span></div><span class="msg">${msg}</span>`+
-   (sh?`<div class="keys jsh"><button data-k="back" ${S.pend.length?'':'disabled'} aria-label="Ta bort senaste pilen">⌫</button><button data-jm="0">Miss</button><button data-jm="1">S</button><button data-jm="2">D</button><button data-jm="3">T</button></div>`
-      :`<div class="keys cact"><button data-k="back" ${S.pend.length?'':'disabled'} aria-label="Ta bort senaste pilen">⌫</button><button data-jm="0">Miss</button><button class="ok" data-jm="1">Träff</button></div>`);
+  const st=JSTEPS[S.t.step];if(!st){pad.innerHTML='';return}jSelFix();
+  const sh=st.k==='sh',r=sh?jScore(st,S.pend):jScore(st,S.jsel),left=3-S.pend.length,gi=jGrade(S.t.score.you).i;
+  let body;
+  if(sh){const cnt=[1,2,3].map(m=>S.pend.filter(x=>x===m).length);
+    const box=(m,l)=>`<button class="jbox" data-jm="${m}" ${left?'':'disabled'}><span class="jl">${l}</span><span class="jsq">${[0,1,2].map(i=>`<i class="${i<cnt[m-1]?'on':''}"></i>`).join('')}</span><small>${m*st.n} p per träff</small></button>`;
+    body=`<div class="jboxes">${box(1,'Singel')}${box(2,'Dubbel')}${box(3,'Trippel')}</div><p class="note jtip">Tryck en gång per träff, två singlar är två tryck. Singel + dubbel + trippel ger 100 i bonus. Missar räknas när du registrerar.</p>`}
+  else{body=`<div class="jboxes">${st.t.map((t,i)=>`<button class="jbox dbl ${S.jsel[i]?'hit':''}" data-jd="${i}" aria-pressed="${!!S.jsel[i]}"><span class="jl">${dl(t)}</span><span class="jst">${S.jsel[i]?'Träff':'Miss'}</span><small>${t===25?100:50} p</small></button>`).join('')}</div><p class="note jtip">En pil på varje dubbel. Tryck på de dubblar du träffade och registrera.</p>`}
+  pad.innerHTML=`<div class="jhead"><span class="label">${JSEC[jSec(S.t.step)]} · runda ${S.t.step+1} av ${JSTEPS.length}</span><div class="jtarget">Träffa ${sh?st.n:st.t.map(dl).join(' · ')}</div></div>${body}
+   <div class="keys cact jact"><button data-k="back" ${sh&&S.pend.length?'':'disabled'} aria-label="Ta bort senaste träffen">⌫</button><span class="jnow">${r.pts} p${r.sh?' · Shanghai!':''}</span><button class="ok" data-jreg ${mine?'':'disabled'}>Registrera</button></div>${undoBtn()}
+   <div class="jladder" aria-label="Färger i JDC Challenge">${JGRADES.map((g,i)=>`<div class="jg ${i===gi?'cur':''}"><i style="background:${g[2]}"></i><b>${g[1]}</b><span>${g[0]}${JGRADES[i+1]?'–'+(JGRADES[i+1][0]-1):'+'}</span></div>`).join('')}</div>`;
 }
 function jLog(){
   const goal=i=>{const s=JSTEPS[i];return s.k==='sh'?String(s.n):`${dl(s.t[0])}–${dl(s.t[2])}`};
@@ -1005,7 +1040,7 @@ function kFinish(ok,darts){
 }
 function kHint(el){
   const rt=route(S.t.rem,3);
-  el.innerHTML=`<span class="label">Försök ${S.t.round} av ${S.t.rounds} · mål ${S.t.target} · besök ${S.t.visit} av 3</span>${rt?`<span class="route">${rt.map((d,i)=>`<span class="${i===rt.length-1?'dbl':''}">${d.l}</span>`).join('')}</span>`:'<span class="muted">Ingen utgång på tre pilar. Lägg upp.</span>'}`;
+  el.innerHTML=`<span class="label">Försök ${S.t.round} av ${S.t.rounds} · mål ${S.t.target} · besök ${S.t.visit} av 3</span>${rt?`<span class="route">${routeHTML(rt)}</span>`:'<span class="muted">Ingen utgång på tre pilar. Lägg upp.</span>'}`;
 }
 function kPad(pad,mine){
   if(mode==='checkout'){const md=minDarts(pendingScore);
@@ -1267,11 +1302,13 @@ $('btnVoice').onclick=()=>{voice=!voice;store.set('dd-voice',voice);$('btnVoice'
 $('btnUndo').onclick=undo;
 $('btnBoardTgl').onclick=()=>{showBoard=!showBoard;store.set('dd-showboard',showBoard);render()};
 let quitArm=0;
-$('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){cpuToken++;S=null;b.textContent='Avsluta';show('setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
+$('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){quitArm=0;cpuToken++;S=null;b.textContent='Avsluta';show('setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.undo!=null)return undo();
   if(b.dataset.tco!=null)return coUser(+b.dataset.tco);
   if(b.dataset.jm!=null)return jDart(+b.dataset.jm);
+  if(b.dataset.jd!=null)return jToggle(+b.dataset.jd);
+  if(b.dataset.jreg!=null)return jSubmit();
   if(b.dataset.atd!=null)return atdDart(b.dataset.atd==='1');
   if(b.dataset.cm){cmult=+b.dataset.cm;render();return}
   if(b.dataset.cn!=null)return addCDart(+b.dataset.cn,b.dataset.bm?+b.dataset.bm:0);
