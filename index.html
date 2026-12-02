@@ -236,6 +236,15 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .seg button,.levels button,.quick button,.keys button,.cnums button,.mult button,.co .btns button,.tbtn,.sec,.vrow select,.dfield input{border-color:var(--bline);box-shadow:0 1px 2px var(--bshadow)}
 .undoline{border-color:var(--bline)}
 .seg button:disabled,.keys button:disabled,.cnums button:disabled,.co .btns button:disabled{box-shadow:none}
+.xfer{display:grid;gap:10px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
+.xfer h3{margin:0;font-family:var(--f-display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.qrbox{background:#fff;border-radius:12px;padding:10px;width:min(100%,380px);margin:0 auto;line-height:0}
+.qrbox svg{width:100%;height:auto;display:block}
+.qrstep{text-align:center}
+.scanbox{border-radius:12px;overflow:hidden;background:#000;aspect-ratio:4/3;width:100%}
+.scanbox video{width:100%;height:100%;object-fit:cover;display:block}
+.scanbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.scanbar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -306,6 +315,11 @@ img{max-width:100%}
     <div class="panel">
       <div class="shead"><h2>Statistik</h2><button class="tbtn" id="btnStatsBack">Tillbaka</button></div>
       <div id="statsBody" class="sbody"></div>
+      <div class="xfer">
+        <h3>Flytta statistik till en annan enhet</h3>
+        <p class="note">Visa QR-koden på enheten där du spelar och skanna den med Dartduellen på den andra enheten, till exempel din telefon. Statistiken läggs ihop och inget skrivs över.</p>
+        <div class="cardbtns"><button class="sec" id="xfShow">Visa QR-kod</button><button class="sec" id="xfScan">Skanna QR-kod</button></div>
+      </div>
     </div>
   </section>
 
@@ -325,9 +339,11 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.4<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.5<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/jsQR.js"></script>
 <script>
 // ===== Dart engine =====
 const ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
@@ -1105,6 +1121,88 @@ function statsChange(e){
   store.set('dd-statsview',SV);renderStats();
 }
 
+/* ---- move statistics between devices with QR codes ---- */
+const XF={timer:null,stream:null,poll:null,parts:null,id:null,z:0,frames:null};
+const XG=new Set(['301','501','701','cricket','co','c121','jdc','atd']);
+function cleanEntry(x){
+  if(!x||typeof x!=='object'||!isFinite(x.t)||!XG.has(String(x.g)))return null;
+  const num=v=>isFinite(v)?+v:0,g=/^\d+$/.test(String(x.g))?+x.g:String(x.g);
+  const o={t:+x.t,g,lv:Math.max(0,Math.min(LEVELS.length-1,num(x.lv)|0)),you:num(x.you),cpu:num(x.cpu),ya:num(x.ya)};
+  if(['you','cpu','draw','solo'].includes(x.w))o.w=x.w;
+  if(typeof x.r==='string'&&/^\d{1,3}-\d{1,3}$/.test(x.r))o.r=x.r;
+  if(isFinite(x.n))o.n=+x.n;if(isFinite(x.co))o.co=+x.co;
+  return o;
+}
+function mergeHist(inc){
+  const h=store.get('dd-hist',[]),key=x=>x.t+'|'+x.g,have=new Set(h.map(key));let add=0,bad=0;
+  (Array.isArray(inc)?inc:[]).forEach(r=>{const x=cleanEntry(r);if(!x){bad++;return}if(!have.has(key(x))){h.push(x);have.add(key(x));add++}});
+  h.sort((a,b)=>b.t-a.t);store.set('dd-hist',h.slice(0,2000));
+  return {add,dup:(Array.isArray(inc)?inc.length:0)-add-bad};
+}
+async function packData(){
+  let bytes=new TextEncoder().encode(JSON.stringify({v:1,h:store.get('dd-hist',[])})),z=0;
+  if(window.CompressionStream){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z=1}catch(e){}}
+  let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
+  return {z,b64:btoa(bin)};
+}
+async function unpackData(z,b64){
+  let bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  if(z)bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
+function xfCard(html){$('ovCard').innerHTML=html;$('ov').hidden=false}
+function xfStop(){clearInterval(XF.timer);XF.timer=null;clearTimeout(XF.poll);XF.poll=null;if(XF.stream){XF.stream.getTracks().forEach(t=>t.stop());XF.stream=null}}
+function xfClose(){xfStop();$('ov').hidden=true}
+async function showQR(){
+  const h=store.get('dd-hist',[]);
+  if(!h.length){xfCard(`<div><span class="label">Flytta statistik</span><h2>Ingen statistik än</h2><p class="note">Spela ett pass på den här enheten först, så finns det något att flytta.</p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);return}
+  if(typeof qrcode!=='function'){xfCard(`<div><span class="label">Flytta statistik</span><h2>QR-koden kunde inte skapas</h2><p class="note">Öppna appen med internet en gång och försök igen.</p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);return}
+  const {z,b64}=await packData(),id=Math.random().toString(36).slice(2,7),CH=600,n=Math.max(1,Math.ceil(b64.length/CH));
+  XF.frames=Array.from({length:n},(_,i)=>`DD2|${id}|${i+1}|${n}|${z}|${b64.slice(i*CH,(i+1)*CH)}`);
+  xfCard(`<div><span class="label">Flytta statistik · ${h.length} pass</span><h2>Skanna med den andra enheten</h2>
+    <p class="note">Öppna Dartduellen på den andra enheten, gå till <b>Statistik</b> och tryck <b>Skanna QR-kod</b>. Rikta kameran mot koden${n>1?' tills alla bilder är inlästa':''}.</p></div>
+    <div class="qrbox" id="qrImg" role="img" aria-label="QR-kod med statistik"></div>
+    <p class="note qrstep">${n>1?`Bild <b id="qrI">1</b> av ${n}. Koderna byts automatiskt.`:'En bild.'}</p>
+    <div class="cardbtns"><button class="go" id="xfDone">Klar</button></div>`);
+  let i=0;const draw=()=>{const q=qrcode(0,'L');q.addData(XF.frames[i]);q.make();$('qrImg').innerHTML=q.createSvgTag({cellSize:4,margin:4,scalable:true});const e=$('qrI');if(e)e.textContent=i+1;i=(i+1)%n};
+  draw();if(n>1)XF.timer=setInterval(draw,700);
+}
+async function scanQR(){
+  xfCard(`<div><span class="label">Flytta statistik</span><h2>Skanna QR-koden</h2><p class="note" id="scanS">Startar kameran…</p></div>
+    <div class="scanbox"><video id="scanV" playsinline muted autoplay></video></div><div class="scanbar"><i id="scanP"></i></div>
+    <div class="cardbtns"><button class="sec" id="xfDone">Avbryt</button></div>`);
+  const S_=t=>{const e=$('scanS');if(e)e.textContent=t};
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||typeof jsQR!=='function'){S_('Kameran kan inte användas här. Öppna appen från dartduellen.se och försök igen.');return}
+  try{XF.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'},audio:false})}
+  catch(e){S_('Appen fick inte använda kameran. Tillåt kameran för Dartduellen och försök igen.');return}
+  const v=$('scanV');v.srcObject=XF.stream;try{await v.play()}catch(e){}
+  S_('Rikta kameran mot QR-koden på den andra enheten.');XF.parts=null;XF.id=null;
+  const c=document.createElement('canvas'),ctx=c.getContext('2d',{willReadFrequently:true});
+  const tick=()=>{if(!XF.stream)return;
+    if(v.readyState>=2&&v.videoWidth){const s=Math.min(1,720/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*s|0;c.height=v.videoHeight*s|0;ctx.drawImage(v,0,0,c.width,c.height);
+      const r=jsQR(ctx.getImageData(0,0,c.width,c.height).data,c.width,c.height,{inversionAttempts:'dontInvert'});if(r&&r.data)xfFrame(r.data)}
+    if(XF.stream)XF.poll=setTimeout(tick,120)};
+  tick();
+}
+function xfFrame(d){
+  if(!d.startsWith('DD2|'))return false;const p=d.split('|');if(p.length<6)return false;
+  const id=p[1],i=+p[2],n=+p[3],z=+p[4],chunk=p.slice(5).join('|');if(!(n>0&&i>=1&&i<=n))return false;
+  if(XF.id!==id){XF.id=id;XF.parts=new Array(n).fill(null);XF.z=z}
+  XF.parts[i-1]=chunk;const got=XF.parts.filter(x=>x!==null).length;
+  const bar=$('scanP');if(bar)bar.style.width=(got/n*100)+'%';const st=$('scanS');if(st)st.textContent=`${got} av ${n} bilder inlästa…`;
+  if(got===n){const parts=XF.parts;XF.parts=null;xfStop();xfFinish(XF.z,parts.join(''))}
+  return true;
+}
+async function xfFinish(z,b64){
+  let txt;
+  try{const data=await unpackData(z,b64),r=mergeHist(data&&data.h);
+    txt=r.add?`${r.add} ${r.add===1?'nytt pass':'nya pass'} har lagts till.${r.dup>0?` ${r.dup} fanns redan och hoppades över.`:''}`:'Allt fanns redan på den här enheten. Inget behövde läggas till.'}
+  catch(e){txt='Överföringen gick inte att läsa. Försök igen.'}
+  xfCard(`<div><span class="label">Flytta statistik</span><h2 class="win">Klart</h2><p class="note" id="xfRes"></p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);
+  $('xfRes').textContent=txt;
+  if(!$('statsView').hidden)renderStats();
+}
+
 /* ---- setup screen ---- */
 function renderSetup(){
   const mark=(id,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(val))));
@@ -1129,6 +1227,7 @@ function bindSeg(id,keyName,num){$(id).addEventListener('click',e=>{const b=e.ta
 bindSeg('optStart','start',1);bindSeg('optLegs','legs',1);bindSeg('optFirst','first',0);bindSeg('optLevel','level',1);bindSeg('optStart2','start',1);bindSeg('optRange','range',0);bindSeg('optRounds','rounds',1);
 $('btnStart').onclick=startMatch;
 $('btnStats').onclick=$('btnStats2').onclick=()=>show('stats');$('btnStatsBack').onclick=()=>show('setup');
+$('xfShow').onclick=showQR;$('xfScan').onclick=scanQR;
 $('statsBody').addEventListener('click',statsClick);$('statsBody').addEventListener('change',statsChange);
 $('btnVoice').onclick=()=>{voice=!voice;store.set('dd-voice',voice);$('btnVoice').setAttribute('aria-pressed',String(voice));if(!voice)try{speechSynthesis.cancel()}catch(e){}};
 $('btnUndo').onclick=undo;
@@ -1145,7 +1244,7 @@ $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.q!=null){if(S.turn!=='you'||mode!=='score')return;input=b.dataset.q;renderDisp();return submit()}
   if(b.dataset.k)key(b.dataset.k)});
 $('ov').addEventListener('click',e=>{const id=e.target.id;
-  if(id==='ovNext')nextLeg();else if(id==='ovRematch'){$('ov').hidden=true;startMatch()}else if(id==='ovHome'){$('ov').hidden=true;S=null;show('setup')}else if(id==='ovUndo')undo()});
+  if(id==='ovNext')nextLeg();else if(id==='ovRematch'){$('ov').hidden=true;startMatch()}else if(id==='ovHome'){$('ov').hidden=true;S=null;show('setup')}else if(id==='ovUndo')undo();else if(id==='xfDone')xfClose()});
 document.addEventListener('keydown',e=>{
   if(!S||$('gameView').hidden)return;
   if(!$('ov').hidden){if(e.key==='Enter'){const b=$('ovNext')||$('ovRematch');if(b&&document.activeElement!==b){e.preventDefault();b.click()}}return}

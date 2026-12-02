@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-02.4. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-02.5. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -19,6 +19,7 @@ Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) f
 | `og.jpg` | Förhandsbilden som visas när länken delas i chattar och sociala medier |
 | `icons/` | Appikoner för hemskärmen |
 | `fonts/` | Typsnitten, så att appen ser rätt ut även offline |
+| `vendor/` | Hjälpprogram som skapar och läser QR-koder (MIT- och Apache-licens) |
 
 Alla filer och båda mapparna måste laddas upp tillsammans.
 
@@ -141,7 +142,7 @@ Skicka **https://dartduellen.se** till dig själv och till dina kompisar. När l
 ## Bra att veta
 
 - **Behåll adressen dartduellen.se.** Statistiken sparas per adress. Byter man adress senare måste alla installera om appen, och statistiken följer inte med.
-- **Statistiken sparas på varje enhet för sig.** Det du har spelat i Claude-versionen följer inte med till appen, och appen på mobilen och appen på datorn har var sin statistik.
+- **Statistiken sparas på varje enhet för sig**, men kan flyttas med QR-kod: gå till **Statistik → Visa QR-kod** på enheten där du spelar, och **Statistik → Skanna QR-kod** på den andra. Statistiken läggs ihop och dubbletter hoppas över. Skanningen kräver att appen är öppnad från dartduellen.se.
 - **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
 - **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
 - **Ingen data skickas någonstans.** Appen körs helt på enheten.

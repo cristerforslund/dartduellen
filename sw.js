@@ -1,11 +1,13 @@
 // Dartduellen © 2026 Crister Forslund
 // Service worker: byt VERSION vid varje uppdatering så hämtar enheterna den nya versionen.
-const VERSION='dartduellen-2026-12-02.4';
+const VERSION='dartduellen-2026-12-02.5';
 const FILES=[
  "./",
  "./index.html",
  "./manifest.webmanifest",
  "./logo.png",
+ "./vendor/qrcode.js",
+ "./vendor/jsQR.js",
  "./fonts/BarlowCondensed-79f19b.woff2",
  "./fonts/BarlowCondensed-b57619.woff2",
  "./fonts/BarlowCondensed-f60870.woff2",
