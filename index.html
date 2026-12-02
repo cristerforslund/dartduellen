@@ -325,7 +325,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.3<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.4<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script>
@@ -396,7 +396,7 @@ let voice=store.get('dd-voice',true);
 let S=null, undoStack=[], input='', mode='score', pendingScore=0, cpuToken=0, wakeLock=null;
 
 function newStats(){return {pts:0,darts:0,high:0,c100:0,c140:0,c180:0,bestCO:0,bestLeg:0,dblAtt:0,dblHit:0,f9pts:0,f9darts:0,marks:0,hiMarks:0,m5:0,m7:0,m9:0,tOk:0,tAtt:0,tOkDarts:0,tHits:0,tDarts:0,tBest:0,jDh:0,jDa:0,jSh:0,jT:0}}
-function startMatch(){
+function startMatch(){pendingReplay=null;
   let first=cfg.first==='bull'?(Math.random()<.5?'you':'cpu'):cfg.first;
   S={cfg:{...cfg},legsWon:{you:0,cpu:0},legStarter:first,turn:first,rem:{you:cfg.start,cpu:cfg.start},
      stats:{you:newStats(),cpu:newStats()},legDarts:{you:0,cpu:0},log:[],cpuDarts:[],phase:'play',legNo:1,pend:[]};
@@ -448,7 +448,7 @@ function endTurn(who,score,darts,bust){
   render();
   if(S.turn==='cpu')cpuTurn();
 }
-function legWon(who){
+function legWon(who){pendingReplay=null;
   S.legsWon[who]++;
   say(who==='you'?'Game shot!':'Game shot till datorn');
   if(S.legsWon[who]>=S.cfg.legs){S.phase='matchover';saveHistory();}
@@ -456,7 +456,7 @@ function legWon(who){
   S.lastLegWinner=who;S.lastLegDarts=S.legDarts[who];
   render();showOverlay();
 }
-function nextLeg(){
+function nextLeg(){pendingReplay=null;
   S.legStarter=S.legStarter==='you'?'cpu':'you';S.turn=S.legStarter;
   S.rem={you:S.cfg.start,cpu:S.cfg.start};if(isC()){S.c=newC();S.rem={you:0,cpu:0}}S.pend=[];cmult=1;S.legDarts={you:0,cpu:0};S.log=[];S.cpuDarts=[];S.phase='play';S.legNo++;
   undoStack=[];$('ov').hidden=true;render();
@@ -470,7 +470,7 @@ function saveHistory(){
 
 /* ---- CPU ---- */
 function cpuTurn(){
-  const token=++cpuToken;if(isC())return cpuCricketTurn(token);const lv=LEVELS[S.cfg.level];
+  const token=++cpuToken;if(pendingReplay){const r=pendingReplay;pendingReplay=null;return replayCpu(r)}if(isC())return cpuCricketTurn(token);const lv=LEVELS[S.cfg.level];
   const start=S.rem.cpu;let rem=start,i=0;S.cpuDarts=[];render();
   const step=()=>{
     if(token!==cpuToken||S.phase!=='play')return;
@@ -516,10 +516,25 @@ function lastPrev(){try{const o=JSON.parse(undoStack[undoStack.length-1]);return
 function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
 function undo(){
   if(!undoStack.length)return;cpuToken++;
-  const o=JSON.parse(undoStack.pop());S=o&&o.S?o.S:o;S.phase='play';S.turn='you';mode='score';input=o&&o.S&&o.prev!=null?String(o.prev):'';if(isATD()||isJ())S.pend=[];$('ov').hidden=true;
+  const cur=S,o=JSON.parse(undoStack.pop()),prev=o&&o.S?o.S:o;
+  // Keep the computer's completed turn that followed the corrected entry, so it is replayed unchanged.
+  pendingReplay=null;
+  if(!isT()&&cur.legNo===prev.legNo&&cur.log.length>prev.log.length){
+    const cpuE=cur.log.slice(prev.log.length).find(e=>e.who==='cpu');
+    if(cpuE&&cur.cpuDarts&&cur.cpuDarts.length)pendingReplay={entry:cpuE,darts:cur.cpuDarts.map(d=>({...d})),dA:cur.stats.cpu.dblAtt-prev.stats.cpu.dblAtt,dH:cur.stats.cpu.dblHit-prev.stats.cpu.dblHit};
+  }
+  S=prev;S.phase='play';S.turn='you';mode='score';input='';if(isATD()||isJ()||isC())S.pend=[];$('ov').hidden=true;
   try{speechSynthesis.cancel()}catch(e){}
   render();
-  if(input!=='')toast('Rätta värdet och tryck OK');
+  toast(pendingReplay?'Skriv in rätt värde och tryck OK. Datorns runda står kvar.':'Skriv in rätt värde och tryck OK');
+}
+let pendingReplay=null;
+function replayCpu(r){
+  S.cpuDarts=r.darts;S.stats.cpu.dblAtt+=r.dA||0;S.stats.cpu.dblHit+=r.dH||0;
+  if(isC()){let tm=0,tp=0,i=0,won=false;const labels=[];
+    for(const d of r.darts){i++;const x=applyDart(S.c,'cpu',d.n,d.m);d.marks=x.marks;tm+=x.marks;tp+=x.pts;labels.push(d.v===0?'–':d.l);if(cricketWon(S.c,'cpu')){won=true;break}}
+    S.cpuDarts=r.darts.slice(0,i);return endCricketTurn('cpu',labels,tm,tp,i,won)}
+  endTurn('cpu',r.entry.bust?0:r.entry.score,r.darts.length,!!r.entry.bust);
 }
 let flashT;
 function flash(m){const d=document.querySelector('.disp');if(!d)return;d.classList.remove('err');void d.offsetWidth;d.classList.add('err');d.querySelector('.msg').textContent=m;clearTimeout(flashT);flashT=setTimeout(()=>{d.classList.remove('err');renderPadMsg()},2200)}
