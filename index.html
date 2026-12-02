@@ -306,6 +306,8 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
 @media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
 .quick button{background:var(--quick);color:var(--quick-ink)}
+.tin{width:100%;padding:10px 12px;border:1px solid var(--bline);border-radius:8px;background:var(--raised);color:var(--ink);font:inherit;box-sizing:border-box}
+#pdfMsg:empty{display:none}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -378,6 +380,13 @@ img{max-width:100%}
       <div class="shead"><h2>Statistik</h2><button class="tbtn" id="btnStatsBack">Tillbaka</button></div>
       <div id="statsBody" class="sbody"></div>
       <div class="xfer">
+        <h3>Skriv ut eller dela</h3>
+        <p class="note">Skapa en PDF med din statistik och dina utvecklingskurvor för perioden du valt ovan. På iPad och telefon kan du sedan mejla, skriva ut eller spara den.</p>
+        <div class="field"><label class="label" for="pdfName">Namn på utskriften (valfritt)</label><input id="pdfName" class="tin" maxlength="40" placeholder="Till exempel Crister Forslund" autocomplete="name"></div>
+        <div class="cardbtns"><button class="go" id="pdfBtn">Skapa PDF</button></div>
+        <p class="note" id="pdfMsg" aria-live="polite"></p>
+      </div>
+      <div class="xfer">
         <h3>Flytta statistik till en annan enhet</h3>
         <p class="note">Visa QR-koden på enheten där du spelar och skanna den med Dartduellen på den andra enheten, till exempel din telefon. Statistiken läggs ihop och inget skrivs över.</p>
         <div class="cardbtns"><button class="sec" id="xfShow">Visa QR-kod</button><button class="sec" id="xfScan">Skanna QR-kod</button></div>
@@ -401,11 +410,12 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.2<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.3<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/jsQR.js"></script>
+<script src="vendor/jspdf.umd.min.js"></script>
 <script>
 // ===== Dart engine =====
 const ORDER=[20,1,18,4,13,6,10,15,2,17,3,19,7,16,8,11,14,9,12,5];
@@ -1273,6 +1283,102 @@ async function xfFinish(z,b64){
   if(!$('statsView').hidden)renderStats();
 }
 
+/* ---- statistics as PDF ---- */
+let LOGO_DATA=null;
+try{fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>b&&new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>d&&new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#060607';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);res(c.toDataURL('image/jpeg',.88))};im.onerror=()=>res(null);im.src=d})).then(d=>{if(d)LOGO_DATA=d}).catch(()=>{})}catch(e){}
+const pdfTxt=t=>String(t).replace(/[–—]/g,'-').replace(/…/g,'...');
+function resPlain(x){
+  const g=String(x.g);
+  if(VS(g))return `${hWon(x)?'Vinst':x.w==='draw'?'Lika':'Förlust'} ${x.you}-${x.cpu} mot ${LEVELS[x.lv]?.name||''}`;
+  if(g==='co')return `${x.you}${x.n?' av '+x.n:''} (${(x.r||'').replace('-','-')})`;
+  if(g==='c121')return `${x.you?'Högst '+x.you:'Ingen utgång'}, ${Math.round(x.ya)} % lyckade`;
+  if(g==='jdc')return `Färg: ${jGrade(x.you).name}`;
+  if(g==='atd')return `${x.you} pilar`;
+  return '';
+}
+function pdfPeriod(){
+  if(SV.per==='range')return `Period: ${SV.from} till ${SV.to}`;
+  if(SV.per==='last')return `Period: senaste ${SV.n} pass per övning`;
+  if(SV.per==='week')return 'Period: alla pass, kurvor per vecka';
+  return 'Period: alla sparade pass';
+}
+function pdfList(h,g){
+  let l=h.filter(x=>String(x.g)===g);
+  if(SV.per==='range'){const a=new Date(SV.from+'T00:00').getTime(),b=new Date(SV.to+'T23:59:59').getTime();l=l.filter(x=>x.t>=a&&x.t<=b)}
+  if(SV.per==='last')l=l.slice(0,SV.n);
+  return l;
+}
+function pdfPts(l,g){
+  const M=met(g);
+  if(SV.per!=='week')return l.slice().reverse().map(x=>({t:x.t,v:M.v(x)}));
+  const wk=new Map();l.forEach(x=>{const k=isoWeek(x.t),key=k.y*100+k.w;if(!wk.has(key))wk.set(key,[]);wk.get(key).push(x)});
+  return [...wk.values()].map(items=>{const d=new Date(items[0].t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return {t:d.getTime(),v:summary(items,g).avg}}).sort((a,b)=>a.t-b.t);
+}
+function pdfChart(doc,pts,M,ref,x0,y0,w,h){
+  doc.setDrawColor(205,213,208);doc.setLineWidth(.2);doc.rect(x0,y0,w,h);
+  if(pts.length<2){doc.setFontSize(9);doc.setTextColor(90,100,95);doc.text('Kurvan visas när det finns minst två pass i perioden.',x0+w/2,y0+h/2,{align:'center'});return}
+  const L=x0+16,R=x0+w-4,T=y0+5,B=y0+h-8,t0=pts[0].t,t1=pts[pts.length-1].t,byIdx=t1-t0<36e5;
+  const X=i=>L+(byIdx?i/(pts.length-1):(pts[i].t-t0)/(t1-t0))*(R-L);
+  let lo=Math.min(ref,...pts.map(p=>p.v)),hi=Math.max(ref,...pts.map(p=>p.v));if(hi-lo<1e-9){hi+=1;lo-=1}
+  const st=niceStep((hi-lo)/4);lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;const Y=v=>T+(1-(v-lo)/(hi-lo))*(B-T);
+  doc.setFontSize(7.5);doc.setTextColor(74,87,81);
+  for(let v=lo;v<=hi+st/2;v+=st){doc.setDrawColor(225,230,227);doc.setLineWidth(.15);doc.line(L,Y(v),R,Y(v));doc.text(pdfTxt(M.f(v)),L-2,Y(v)+1,{align:'right'})}
+  const nl=Math.min(4,pts.length),idx=[...new Set(Array.from({length:nl},(_,k)=>Math.round(k*(pts.length-1)/(nl-1))))];
+  idx.forEach((i,k)=>doc.text(fmtD(pts[i].t),X(i),B+5,{align:k===0?'left':k===idx.length-1?'right':'center'}));
+  doc.setDrawColor(120,130,125);doc.setLineWidth(.25);doc.setLineDashPattern([1.2,1.2],0);doc.line(L,Y(ref),R,Y(ref));doc.setLineDashPattern([],0);
+  doc.text(pdfTxt('Snitt '+M.f(ref)),L+1.5,Y(ref)-1.2);
+  doc.setDrawColor(196,18,47);doc.setLineWidth(.55);
+  for(let i=1;i<pts.length;i++)doc.line(X(i-1),Y(pts[i-1].v),X(i),Y(pts[i].v));
+  doc.setFillColor(196,18,47);doc.circle(X(pts.length-1),Y(pts[pts.length-1].v),1,'F');
+}
+function makePDF(name){
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=16,h=store.get('dd-hist',[]);
+  doc.setFillColor(6,6,7);doc.rect(0,0,PW,30,'F');
+  if(LOGO_DATA){try{doc.addImage(LOGO_DATA,'JPEG',M,5,20*3.46,20)}catch(e){}}
+  else{doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('DARTDUELLEN',M,19)}
+  doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Personlig statistik',PW-M,13,{align:'right'});
+  doc.setFont('helvetica','normal');doc.setFontSize(10);
+  if(name)doc.text(pdfTxt(name),PW-M,19.5,{align:'right'});
+  doc.text('Skapad '+dayStr(new Date()),PW-M,name?25:19.5,{align:'right'});
+  let y=40;doc.setTextColor(17,25,21);doc.setFontSize(10);doc.text(pdfTxt(pdfPeriod()),M,y);y+=8;
+  const secs=EX.filter(([g])=>pdfList(h,g).length);
+  if(!secs.length){doc.setFontSize(11);doc.text('Inga pass under vald period.',M,y+6)}
+  secs.forEach(([g,label])=>{
+    const l=pdfList(h,g),s=summary(l,g),M_=s.M,vs=VS(g),rows=l.slice(0,5),need=13+18+5+46+2+6*rows.length+(l.length>rows.length?4:0)+9;
+    if(y+need>PH-18){doc.addPage();y=M}
+    doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(17,25,21);doc.text(pdfTxt(label),M,y+5);
+    doc.setDrawColor(196,18,47);doc.setLineWidth(.8);doc.line(M,y+7.5,M+24,y+7.5);y+=13;
+    const tiles=[['Pass',String(s.n)],[M_.lab+' snitt',M_.f(s.avg)],[M_.lab+' bästa',M_.f(s.best)+(g==='jdc'?' ('+jGrade(s.best).name+')':'')]];if(vs)tiles.push(['Vinster',`${s.wins} av ${s.n}`]);
+    const tw=(PW-2*M-(tiles.length-1)*4)/tiles.length;
+    tiles.forEach(([k,v],i)=>{const tx=M+i*(tw+4);doc.setFillColor(244,246,245);doc.roundedRect(tx,y,tw,14,2,2,'F');doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(74,87,81);doc.text(pdfTxt(k.toUpperCase()),tx+3,y+5);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(17,25,21);doc.text(pdfTxt(v),tx+3,y+11.5)});
+    y+=18;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(74,87,81);doc.text(pdfTxt(`Utveckling, ${M_.lab}${SV.per==='week'?' per vecka':' per pass'}`),M,y+3);y+=5;
+    pdfChart(doc,pdfPts(l,g),M_,s.avg,M,y,PW-2*M,40);y+=46;
+    doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(74,87,81);doc.text('DATUM',M,y);doc.text('RESULTAT',M+38,y);doc.text(pdfTxt(M_.lab.toUpperCase()),PW-M,y,{align:'right'});y+=1.5;
+    doc.setFont('helvetica','normal');doc.setFontSize(9.5);doc.setTextColor(17,25,21);
+    rows.forEach(x=>{doc.setDrawColor(225,230,227);doc.setLineWidth(.15);doc.line(M,y,PW-M,y);y+=4.6;
+      doc.text(dayStr(new Date(x.t)),M,y);doc.text(pdfTxt(resPlain(x)),M+38,y);doc.text(pdfTxt(M_.f(M_.v(x))),PW-M,y,{align:'right'});y+=1.4});
+    if(l.length>rows.length){y+=4;doc.setFontSize(8);doc.setTextColor(74,87,81);doc.text(`Visar de ${rows.length} senaste av ${l.length} pass.`,M,y)}
+    y+=9;
+  });
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110,120,115);
+    doc.text(pdfTxt('Dartduellen · dartduellen.se · © 2026 Crister Forslund'),M,PH-8);doc.text(`Sida ${i} av ${n}`,PW-M,PH-8,{align:'right'})}
+  return doc.output('blob');
+}
+async function pdfClick(){
+  const msg=$('pdfMsg'),btn=$('pdfBtn'),name=($('pdfName').value||'').trim().slice(0,40);store.set('dd-pdfname',name);
+  if(!window.jspdf){msg.textContent='PDF kunde inte skapas. Öppna appen med internet en gång och försök igen.';return}
+  if(!store.get('dd-hist',[]).length){msg.textContent='Det finns ingen statistik att skriva ut än.';return}
+  let blob;try{blob=makePDF(name)}catch(e){msg.textContent='PDF kunde inte skapas.';return}
+  const fname=`Dartduellen-statistik-${dayStr(new Date())}.pdf`;
+  const C=window.claude;
+  if(C&&C.use){btn.disabled=true;try{const dl=await C.use('downloads');if(dl){await dl.save({filename:fname,data:blob});msg.textContent='PDF:en är sparad.';return}}catch(e){msg.textContent=e&&e.code==='declined'?'Sparandet avbröts.':'PDF:en kunde inte sparas här.';return}finally{btn.disabled=false}}
+  const file=new File([blob],fname,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Dartduellen statistik'});msg.textContent='';return}catch(e){if(e&&e.name==='AbortError'){msg.textContent='';return}}}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=fname;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},10000);msg.textContent='PDF:en har laddats ned.';
+}
+
 /* ---- setup screen ---- */
 function renderSetup(){
   const mark=(id,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(val))));
@@ -1297,7 +1403,7 @@ function bindSeg(id,keyName,num){$(id).addEventListener('click',e=>{const b=e.ta
 bindSeg('optStart','start',1);bindSeg('optLegs','legs',1);bindSeg('optFirst','first',0);bindSeg('optLevel','level',1);bindSeg('optStart2','start',1);bindSeg('optRange','range',0);bindSeg('optRounds','rounds',1);
 $('btnStart').onclick=startMatch;
 $('btnStats').onclick=$('btnStats2').onclick=()=>show('stats');$('btnStatsBack').onclick=()=>show('setup');
-$('xfShow').onclick=showQR;$('xfScan').onclick=scanQR;
+$('xfShow').onclick=showQR;$('pdfBtn').onclick=pdfClick;$('pdfName').value=store.get('dd-pdfname','');$('xfScan').onclick=scanQR;
 $('statsBody').addEventListener('click',statsClick);$('statsBody').addEventListener('change',statsChange);
 $('btnVoice').onclick=()=>{voice=!voice;store.set('dd-voice',voice);$('btnVoice').setAttribute('aria-pressed',String(voice));if(!voice)try{speechSynthesis.cancel()}catch(e){}};
 $('btnUndo').onclick=undo;

@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-03.2. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-03.3. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -19,7 +19,7 @@ Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) f
 | `og.jpg` | Förhandsbilden som visas när länken delas i chattar och sociala medier |
 | `icons/` | Appikoner för hemskärmen |
 | `fonts/` | Typsnitten, så att appen ser rätt ut även offline |
-| `vendor/` | Hjälpprogram som skapar och läser QR-koder (MIT- och Apache-licens) |
+| `vendor/` | Hjälpprogram som skapar och läser QR-koder och skapar PDF (MIT- och Apache-licens) |
 
 Alla filer och båda mapparna måste laddas upp tillsammans.
 
@@ -143,6 +143,7 @@ Skicka **https://dartduellen.se** till dig själv och till dina kompisar. När l
 
 - **Behåll adressen dartduellen.se.** Statistiken sparas per adress. Byter man adress senare måste alla installera om appen, och statistiken följer inte med.
 - **Statistiken sparas på varje enhet för sig**, men kan flyttas med QR-kod: gå till **Statistik → Visa QR-kod** på enheten där du spelar, och **Statistik → Skanna QR-kod** på den andra. Statistiken läggs ihop och dubbletter hoppas över. Skanningen kräver att appen är öppnad från dartduellen.se.
+- **Statistiken kan sparas som PDF** under **Statistik → Skapa PDF**, med kurvor och de senaste passen. På iPad och telefon öppnas dela-menyn så att den kan mejlas, skrivas ut eller sparas.
 - **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
 - **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
 - **Ingen data skickas någonstans.** Appen körs helt på enheten.
