@@ -245,6 +245,21 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .scanbox video{width:100%;height:100%;object-fit:cover;display:block}
 .scanbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .scanbar i{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+body.noboard .board{display:none}
+body.noboard .game{grid-template-columns:minmax(0,1fr);max-width:920px;margin-inline:auto}
+body.noboard .boardcol{position:static}
+body.noboard .throws{min-height:44px}
+body.noboard .throws .chip{font-size:clamp(20px,3vw,28px);padding:4px 14px}
+body.noboard .throws .label{font-size:12px}
+body.noboard .score{gap:12px}
+body.noboard .pl{padding:clamp(12px,2vw,22px) clamp(14px,2.4vw,26px)}
+body.noboard .rem{font-size:clamp(88px,21vw,200px);line-height:.9}
+body.noboard .pl .name b{font-size:clamp(15px,2.4vw,22px)}
+body.noboard .pl .meta{font-size:clamp(12.5px,2vw,18px)}
+body.noboard .hint .route span{font-size:clamp(20px,3vw,28px)}
+body.noboard .disp .val{font-size:clamp(46px,8vw,76px)}
+body.noboard .quick button{font-size:clamp(22px,3.4vw,32px);padding:clamp(10px,1.8vw,18px) 0}
+body.noboard .keys button{font-size:clamp(28px,4.6vw,42px);padding:clamp(13px,2.4vw,24px) 0}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -275,6 +290,7 @@ img{max-width:100%}
     <div class="tools">
       <button class="tbtn" id="btnStats">Statistik</button>
       <button class="tbtn" id="btnVoice" aria-pressed="true">Uppläsning</button>
+      <button class="tbtn" id="btnBoardTgl" hidden aria-pressed="false">Visa tavla</button>
       <button class="tbtn" id="btnUndo" hidden>Ångra</button>
       <button class="tbtn" id="btnQuit" hidden>Avsluta</button>
     </div>
@@ -339,7 +355,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.5<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.6<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -409,6 +425,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 let cfg=Object.assign({start:501,level:3,legs:3,first:'you',range:'41-80',rounds:10},store.get('dd-cfg',{}));
 if(cfg.start==='atd')cfg.start='c121';
 let voice=store.get('dd-voice',true);
+let showBoard=store.get('dd-showboard',false);
 let S=null, undoStack=[], input='', mode='score', pendingScore=0, cpuToken=0, wakeLock=null;
 
 function newStats(){return {pts:0,darts:0,high:0,c100:0,c140:0,c180:0,bestCO:0,bestLeg:0,dblAtt:0,dblHit:0,f9pts:0,f9darts:0,marks:0,hiMarks:0,m5:0,m7:0,m9:0,tOk:0,tAtt:0,tOkDarts:0,tHits:0,tDarts:0,tBest:0,jDh:0,jDa:0,jSh:0,jT:0}}
@@ -422,7 +439,7 @@ function startMatch(){pendingReplay=null;
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
 }
-function show(v){document.body.dataset.view=v;$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
+function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
 async function requestWake(){try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
 let voiceURI=store.get('dd-voiceuri','');
 function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
@@ -655,6 +672,7 @@ function renderLog(){if(isT())return renderTLog();if(isC())return renderCricketL
 }
 function render(){
   if(!S)return;
+  {const x01=typeof S.cfg.start==='number';document.body.classList.toggle('noboard',x01&&!showBoard);const t=$('btnBoardTgl');t.hidden=!x01;t.textContent=showBoard?'Dölj tavla':'Visa tavla';t.setAttribute('aria-pressed',String(showBoard))}
   $('plYou').className='pl'+(S.turn==='you'&&S.phase==='play'?' on':'');$('plYou').innerHTML=plCard('you');
   $('plCpu').hidden=isT();$('plYou').parentNode.classList.toggle('solo',isT());$('plCpu').className='pl'+(S.turn==='cpu'&&S.phase==='play'?' on':'');$('plCpu').innerHTML=plCard('cpu');
   $('btnUndo').disabled=!undoStack.length;
@@ -1231,6 +1249,7 @@ $('xfShow').onclick=showQR;$('xfScan').onclick=scanQR;
 $('statsBody').addEventListener('click',statsClick);$('statsBody').addEventListener('change',statsChange);
 $('btnVoice').onclick=()=>{voice=!voice;store.set('dd-voice',voice);$('btnVoice').setAttribute('aria-pressed',String(voice));if(!voice)try{speechSynthesis.cancel()}catch(e){}};
 $('btnUndo').onclick=undo;
+$('btnBoardTgl').onclick=()=>{showBoard=!showBoard;store.set('dd-showboard',showBoard);render()};
 let quitArm=0;
 $('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){cpuToken++;S=null;b.textContent='Avsluta';show('setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
