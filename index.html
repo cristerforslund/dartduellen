@@ -35,17 +35,17 @@
 /* Layout: one-screen scorer. Phone = scoreboard / board / keypad stacked; wide = board left, scoring column right. */
 :root{
   --bg:#c6ccc8; --surface:#f7f9f8; --raised:#ffffff; --ink:#111915; --muted:#4a5751; --line:#cdd5d0;
-  --red:#c4122f; --green:#0b7a43; --on-accent:#ffffff; --active:#fdecef; --warn:#a15c00; --bline:#7f8b85; --bshadow:rgba(17,25,21,.16);
+  --red:#c4122f; --green:#0b7a43; --on-accent:#ffffff; --active:#fdecef; --warn:#a15c00; --bline:#7f8b85; --bshadow:rgba(17,25,21,.16); --quick:#f1e8cf; --quick-ink:#3b2f12;
   --b-black:#1a1a1a; --b-cream:#eee2c2; --b-red:#c8102e; --b-green:#0a8a4a; --b-wire:#b8bec3; --b-surround:#111;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0c110f; --surface:#141b18; --raised:#1b2420; --ink:#e6ece9; --muted:#8e9c95; --line:#27322d;
-  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); color-scheme:dark}}
+  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); --quick:#2e2a1c; --quick-ink:#f1e6c6; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c110f; --surface:#141b18; --raised:#1b2420; --ink:#e6ece9; --muted:#8e9c95; --line:#27322d;
-  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); color-scheme:dark}
+  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); --quick:#2e2a1c; --quick-ink:#f1e6c6; color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;
@@ -305,6 +305,7 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .jg span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px;white-space:nowrap}
 .jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
 @media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
+.quick button{background:var(--quick);color:var(--quick-ink)}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -400,7 +401,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.1<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.2<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
