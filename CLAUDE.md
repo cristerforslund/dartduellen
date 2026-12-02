@@ -5,7 +5,8 @@ Dartduellen är en installerbar webbapp (PWA) för dartträning. Den publiceras 
 ## Regler (viktigast)
 
 - **Fråga alltid ägaren innan du pushar till GitHub.** Allt som pushas till `main` publiceras direkt på dartduellen.se för alla användare. Beskriv först vad som ändrats, visa gärna skärmbilder, fråga "Ska jag skicka version X till GitHub?" och vänta på ett uttryckligt ja.
-- En eventuell testversion på claude.ai får uppdateras direkt, så att ändringar kan provas där innan de godkänns.
+- Testversionen på claude.ai, https://claude.ai/artifact/Hz5Eszjrorrv191BKAHbhX, får uppdateras direkt, så att ändringar kan provas där innan de godkänns.
+- **Ge alltid ägaren länken till testversionen efter varje uppdatering**, avslutad med en rad i stil med "Testa här: https://claude.ai/artifact/Hz5Eszjrorrv191BKAHbhX. När du är nöjd, säg till så skickar jag version X till GitHub." Säg också till om dartduellen.se och testversionen skiljer sig åt.
 - Kommunicera på svenska.
 
 ## Struktur
