@@ -229,6 +229,9 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .copy{text-align:center;color:var(--muted);font-size:12px;margin-top:28px;padding-block:8px;line-height:1.6}
 .copy a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .copy a:hover{color:var(--ink)}
+.undoline{width:100%;border:1.5px dashed var(--line);background:transparent;border-radius:10px;padding:11px;font-weight:600;color:var(--ink)}
+.undoline:disabled{opacity:.35;cursor:default}
+.pad.wait .undoline:not(:disabled){pointer-events:auto}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -318,7 +321,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.1<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.2<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script>
@@ -499,17 +502,20 @@ function submit(){
     if(!md){flash(rem+' går inte att checka ut');return}
     pendingScore=v;mode='checkout';input='';renderPad();return;
   }
-  pushUndo();
+  pushUndo(v);
   if(v>rem||rem-v===1){input='';say('Bust');endTurn('you',0,3,true);toast('Bust! Du står kvar på '+rem);return}
   input='';say(String(v));endTurn('you',v,3,false);
 }
-function checkout(n){if(isK())return kCheckout(n);pushUndo();mode='score';say(String(pendingScore));endTurn('you',pendingScore,n,false)}
-function pushUndo(){undoStack.push(JSON.stringify(S));if(undoStack.length>40)undoStack.shift()}
+function checkout(n){if(isK())return kCheckout(n);pushUndo(pendingScore);mode='score';say(String(pendingScore));endTurn('you',pendingScore,n,false)}
+function pushUndo(prev){undoStack.push(JSON.stringify({S,prev:prev??null}));if(undoStack.length>40)undoStack.shift()}
+function lastPrev(){try{const o=JSON.parse(undoStack[undoStack.length-1]);return o&&o.S?o.prev:null}catch(e){return null}}
+function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
 function undo(){
   if(!undoStack.length)return;cpuToken++;
-  S=JSON.parse(undoStack.pop());S.phase='play';S.turn='you';mode='score';input='';if(isATD()||isJ())S.pend=[];$('ov').hidden=true;
+  const o=JSON.parse(undoStack.pop());S=o&&o.S?o.S:o;S.phase='play';S.turn='you';mode='score';input=o&&o.S&&o.prev!=null?String(o.prev):'';if(isATD()||isJ())S.pend=[];$('ov').hidden=true;
   try{speechSynthesis.cancel()}catch(e){}
   render();
+  if(input!=='')toast('Rätta värdet och tryck OK');
 }
 let flashT;
 function flash(m){const d=document.querySelector('.disp');if(!d)return;d.classList.remove('err');void d.offsetWidth;d.classList.add('err');d.querySelector('.msg').textContent=m;clearTimeout(flashT);flashT=setTimeout(()=>{d.classList.remove('err');renderPadMsg()},2200)}
@@ -601,7 +607,7 @@ function renderPad(){
   pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
    <div class="quick">${[0,26,41,45,60,81,85,100,140,180].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
-   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>`;
+   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
   renderDisp();
 }
 function renderLog(){if(isT())return renderTLog();if(isC())return renderCricketLog();
@@ -726,7 +732,7 @@ function renderCricketPad(pad){
   pad.innerHTML=`<div class="disp"><span class="msg">${msg}</span><span class="cpend">${chips}</span></div>
    <div class="mult">${[[1,'Singel'],[2,'Dubbel'],[3,'Trippel']].map(([m,l])=>`<button data-cm="${m}" aria-pressed="${cmult===m}">${l}</button>`).join('')}</div>
    <div class="cnums">${[20,19,18,17,16,15].map(n=>`<button data-cn="${n}" class="${dead(n)}" ${full?'disabled':''}>${n}</button>`).join('')}<button data-cn="25" data-bm="1" class="b25 ${dead(25)}" ${full?'disabled':''} aria-label="Yttre bull, grön, 1 märke">25<small>1 märke</small></button><button data-cn="25" data-bm="2" class="b50 ${dead(25)}" ${full?'disabled':''} aria-label="Bull, röd, 2 märken">Bull<small>2 märken</small></button></div>
-   <div class="keys cact"><button data-k="back" ${S.pend.length?'':'disabled'} aria-label="Ta bort senaste pilen">⌫</button><button data-cn="0" ${full?'disabled':''}>Miss</button><button class="ok" data-k="ok">OK</button></div>`;
+   <div class="keys cact"><button data-k="back" ${S.pend.length?'':'disabled'} aria-label="Ta bort senaste pilen">⌫</button><button data-cn="0" ${full?'disabled':''}>Miss</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
 }
 function renderCricketLog(){
   const y=S.log.filter(l=>l.who==='you'),c=S.log.filter(l=>l.who==='cpu'),n=Math.max(y.length,c.length),rows=[];
@@ -911,14 +917,14 @@ function kSubmit(){
   const v=parseInt(input,10),rem=S.t.rem;
   if(v>180||IMPOSSIBLE.has(v)){flash(v+' går inte att kasta med tre pilar');return}
   if(v===rem){if(!minDarts(rem)){flash(rem+' går inte att checka ut på tre pilar');return}pendingScore=v;mode='checkout';input='';render();return}
-  pushUndo();input='';
+  pushUndo(v);input='';
   const bust=v>rem||rem-v===1;
   S.t.cur.push(bust?'Bust':v);if(!bust)S.t.rem-=v;
   say(bust?'Bust':String(v));
   if(S.t.visit>=3)return kFinish(false,9);
   S.t.visit++;render();
 }
-function kCheckout(n){pushUndo();mode='score';S.t.cur.push(pendingScore);say('Utgång!');kFinish(true,(S.t.visit-1)*3+n)}
+function kCheckout(n){pushUndo(pendingScore);mode='score';S.t.cur.push(pendingScore);say('Utgång!');kFinish(true,(S.t.visit-1)*3+n)}
 function kFinish(ok,darts){
   const st=S.stats.you,t=S.t.target;st.tAtt++;tAdd('you',darts);
   if(ok){st.tOk++;st.tOkDarts+=darts;if(t>S.t.best)S.t.best=t;if(t>st.bestCO)st.bestCO=t}
@@ -940,7 +946,7 @@ function kPad(pad,mine){
   pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
    <div class="quick">${[0,26,41,45,60,81,85,100,140,180].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
-   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>`;
+   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
   renderDisp();
 }
 function kLog(){
@@ -1110,6 +1116,7 @@ $('btnUndo').onclick=undo;
 let quitArm=0;
 $('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){cpuToken++;S=null;b.textContent='Avsluta';show('setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.undo!=null)return undo();
   if(b.dataset.tco!=null)return coUser(+b.dataset.tco);
   if(b.dataset.jm!=null)return jDart(+b.dataset.jm);
   if(b.dataset.atd!=null)return atdDart(b.dataset.atd==='1');
