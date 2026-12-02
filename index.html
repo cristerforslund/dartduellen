@@ -35,17 +35,17 @@
 /* Layout: one-screen scorer. Phone = scoreboard / board / keypad stacked; wide = board left, scoring column right. */
 :root{
   --bg:#c6ccc8; --surface:#f7f9f8; --raised:#ffffff; --ink:#111915; --muted:#4a5751; --line:#cdd5d0;
-  --red:#c4122f; --green:#0b7a43; --on-accent:#ffffff; --active:#fdecef; --warn:#a15c00;
+  --red:#c4122f; --green:#0b7a43; --on-accent:#ffffff; --active:#fdecef; --warn:#a15c00; --bline:#7f8b85; --bshadow:rgba(17,25,21,.16);
   --b-black:#1a1a1a; --b-cream:#eee2c2; --b-red:#c8102e; --b-green:#0a8a4a; --b-wire:#b8bec3; --b-surround:#111;
   --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
   --f-body:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0c110f; --surface:#141b18; --raised:#1b2420; --ink:#e6ece9; --muted:#8e9c95; --line:#27322d;
-  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; color-scheme:dark}}
+  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0c110f; --surface:#141b18; --raised:#1b2420; --ink:#e6ece9; --muted:#8e9c95; --line:#27322d;
-  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; color-scheme:dark}
+  --red:#ec3e59; --green:#33b06d; --on-accent:#ffffff; --active:#2a1519; --warn:#e5a04a; --bline:#607069; --bshadow:rgba(0,0,0,.45); color-scheme:dark}
 [hidden]{display:none!important}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;
@@ -127,8 +127,9 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .disp.err .val{color:var(--warn)}
 .msg{font-size:13px;color:var(--muted);min-height:1.2em}
 .disp.err .msg{color:var(--warn);font-weight:600}
-.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.quick button{border:1px solid var(--line);background:var(--raised);border-radius:8px;padding:7px 0;font-family:var(--f-display);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.quick button:last-child{grid-column:span 2}
+.quick button{border:1px solid var(--line);background:var(--raised);border-radius:9px;padding:10px 0;font-family:var(--f-display);font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
 .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .keys button{border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:13px 0;font-family:var(--f-display);font-size:28px;font-weight:600}
 .keys button:active,.quick button:active{transform:translateY(1px)}
@@ -232,6 +233,9 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .undoline{width:100%;border:1.5px dashed var(--line);background:transparent;border-radius:10px;padding:11px;font-weight:600;color:var(--ink)}
 .undoline:disabled{opacity:.35;cursor:default}
 .pad.wait .undoline:not(:disabled){pointer-events:auto}
+.seg button,.levels button,.quick button,.keys button,.cnums button,.mult button,.co .btns button,.tbtn,.sec,.vrow select,.dfield input{border-color:var(--bline);box-shadow:0 1px 2px var(--bshadow)}
+.undoline{border-color:var(--bline)}
+.seg button:disabled,.keys button:disabled,.cnums button:disabled,.co .btns button:disabled{box-shadow:none}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -321,7 +325,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-02.2<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-02.3<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script>
@@ -605,7 +609,7 @@ function renderPad(){
       <button class="sec" data-k="back">Tillbaka</button></div>`;return;
   }
   pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
-   <div class="quick">${[0,26,41,45,60,81,85,100,140,180].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
+   <div class="quick">${[26,41,45,60,81,85,100].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
    <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
   renderDisp();
@@ -944,7 +948,7 @@ function kPad(pad,mine){
       <div class="btns">${[1,2,3].map(n=>`<button data-co="${n}" ${n<md?'disabled':''}>${n}</button>`).join('')}</div>
       <button class="sec" data-k="back">Tillbaka</button></div>`;return}
   pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
-   <div class="quick">${[0,26,41,45,60,81,85,100,140,180].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
+   <div class="quick">${[26,41,45,60,81,85,100].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
    <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
    <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
   renderDisp();
