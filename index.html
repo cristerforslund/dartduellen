@@ -308,6 +308,12 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
 @media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
 .quick button{background:var(--quick);color:var(--quick-ink)}
+/* Same warm tint on the answer buttons in Bob's 27 and Utgångar and on the Shanghai boxes in JDC. */
+.co .btns button[data-bh],.co .btns button[data-tco],.co .sec[data-tco],.jbox:not(.dbl){background:var(--quick);color:var(--quick-ink)}
+.jbox:not(.dbl) small{color:inherit;opacity:.8}
+/* Darts thrown in 301/501, easier to find. */
+.pl .meta .pd{background:var(--quick);color:var(--quick-ink);border-radius:8px;padding:0 10px;font-weight:600}
+.pl .meta .pd b{color:inherit;font-size:1.3em;font-weight:700}
 .tin{width:100%;padding:10px 12px;border:1px solid var(--bline);border-radius:8px;background:var(--raised);color:var(--ink);font:inherit;box-sizing:border-box}
 #pdfMsg:empty{display:none}
 .copy .nw{white-space:nowrap}
@@ -424,7 +430,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.11<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.12<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -719,7 +725,7 @@ function plCard(who){
   return `${on?`<span class="turnflag">${who==='you'?'Din tur':'Kastar'}</span>`:''}
    <div class="name"><b title="${name}">${name}${starter}</b>${isJ()?gradeBadge(S.t.score[who]):`<span class="legs" aria-label="${S.legsWon[who]} vunna legs">${dots}</span>`}</div>
    <div class="rem">${isB()?S.t.bs:isN()?S.t.total:isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
-   <div class="meta">${isB()?`<span>Mål <b>${bLab(S.t.step)}</b></span><span>Runda <b>${Math.min(S.t.step+1,21)}/21</b></span><span>Träff <b>${pct(st.tHits,st.tDarts)}</b></span>`:isN()?`<span>Runda <b>${Math.min(S.t.round,33)}/33</b></span><span>Snitt <b>${f1(avg(st))}</b></span>`:isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}<span>Pilar <b>${S.legDarts[who]}</b></span></div>`;
+   <div class="meta">${isB()?`<span>Mål <b>${bLab(S.t.step)}</b></span><span>Runda <b>${Math.min(S.t.step+1,21)}/21</b></span><span>Träff <b>${pct(st.tHits,st.tDarts)}</b></span>`:isN()?`<span>Runda <b>${Math.min(S.t.round,33)}/33</b></span><span>Snitt <b>${f1(avg(st))}</b></span>`:isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}<span${typeof S.cfg.start==='number'?' class="pd"':''}>Pilar <b>${S.legDarts[who]}</b></span></div>`;
 }
 function routeHTML(rt){return rt.map(d=>`<span class="${d.m===3?'rt':d.m===2?'rd':'rs'}">${d.l}</span>`).join('')}
 function renderHint(){
