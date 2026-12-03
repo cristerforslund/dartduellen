@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dartduellen">
-<!-- Dartduellen © 2026 Crister Forslund -->
+<!-- Dartduellen. © 2026 Crister Forslund · dartduellen.se. Alla rättigheter förbehållna. -->
 <link rel="canonical" href="https://dartduellen.se/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dartduellen">
@@ -29,7 +29,7 @@
 <meta name="twitter:image" content="https://dartduellen.se/og.jpg">
 <title>Dartduellen</title>
 <meta name="author" content="Crister Forslund">
-<meta name="copyright" content="© 2026 Crister Forslund">
+<meta name="copyright" content="© 2026 Crister Forslund · dartduellen.se. Alla rättigheter förbehållna.">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: one-screen scorer. Phone = scoreboard / board / keypad stacked; wide = board left, scoring column right. */
@@ -308,6 +308,7 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .quick button{background:var(--quick);color:var(--quick-ink)}
 .tin{width:100%;padding:10px 12px;border:1px solid var(--bline);border-radius:8px;background:var(--raised);color:var(--ink);font:inherit;box-sizing:border-box}
 #pdfMsg:empty{display:none}
+.copy .nw{white-space:nowrap}
 .score.solo{grid-template-columns:minmax(0,1fr)}
 .keys.cact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)}
 .cnums button small{display:block;font-family:var(--f-body);font-size:10.5px;font-weight:600;letter-spacing:.02em;opacity:.85;margin-top:1px}
@@ -410,7 +411,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.3<br>© 2026 Crister Forslund<br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.4<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1362,7 +1363,7 @@ function makePDF(name){
   });
   const n=doc.getNumberOfPages();
   for(let i=1;i<=n;i++){doc.setPage(i);doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(110,120,115);
-    doc.text(pdfTxt('Dartduellen · dartduellen.se · © 2026 Crister Forslund'),M,PH-8);doc.text(`Sida ${i} av ${n}`,PW-M,PH-8,{align:'right'})}
+    doc.text(pdfTxt('© 2026 Crister Forslund · dartduellen.se. Alla rättigheter förbehållna.'),M,PH-8);doc.text(`Sida ${i} av ${n}`,PW-M,PH-8,{align:'right'})}
   return doc.output('blob');
 }
 async function pdfClick(){
