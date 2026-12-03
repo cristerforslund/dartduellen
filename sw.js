@@ -1,6 +1,6 @@
 // Dartduellen. © 2026 Crister Forslund · dartduellen.se. Alla rättigheter förbehållna.
 // Service worker: byt VERSION vid varje uppdatering så hämtar enheterna den nya versionen.
-const VERSION='dartduellen-2026-12-03.8';
+const VERSION='dartduellen-2026-12-03.9';
 const FILES=[
  "./",
  "./index.html",
@@ -20,7 +20,8 @@ const FILES=[
  "./icons/icon-512.png",
  "./icons/icon-maskable-512.png"
 ];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES)))});
+// cache:'reload' hämtar varje fil från servern, så att webbläsarens egen cache inte ger gamla filer till en ny version.
+self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSION).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VERSION).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('message',e=>{if(e.data==='skip')self.skipWaiting()});
 self.addEventListener('fetch',e=>{
