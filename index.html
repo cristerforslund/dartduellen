@@ -415,7 +415,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.5<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.6<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1154,6 +1154,14 @@ const MET={cricket:{lab:'MPR',v:x=>x.ya,f:f2},co:{lab:'Utgång %',v:x=>x.ya,f:v=
   jdc:{lab:'Poäng',v:x=>x.you,f:v=>String(Math.round(v))},atd:{lab:'Träff %',v:x=>x.ya,f:v=>Math.round(v)+' %'},x01:{lab:'3-pilssnitt',v:x=>x.ya,f:f1}};
 const met=g=>MET[g]||MET.x01;
 const dpct=d=>d.da?Math.round(d.dh/d.da*100)+' %':'–';
+// Double statistics are the same skill in 301 and 501, so both games are counted together.
+const isX01=g=>g==='301'||g==='501';
+function dblAll(h){
+  let l=h.filter(x=>isX01(String(x.g))&&x.da!=null);
+  if(SV.per==='range'){const a=new Date(SV.from+'T00:00').getTime(),b=new Date(SV.to+'T23:59:59').getTime();l=l.filter(x=>x.t>=a&&x.t<=b)}
+  if(SV.per==='last')l=l.slice(0,SV.n);
+  return l.length?{n:l.length,da:l.reduce((a,x)=>a+x.da,0),dh:l.reduce((a,x)=>a+x.dh,0)}:null;
+}
 const dayStr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 let SV=Object.assign({ex:'',per:'all',n:10,from:dayStr(new Date(Date.now()-29*864e5)),to:dayStr(new Date())},store.get('dd-statsview',{}));
 let delArm=0;
@@ -1172,8 +1180,7 @@ function resText(x){
 function summary(list,g){
   const M=met(g),vals=list.map(M.v);
   const avg=vals.reduce((a,b)=>a+b,0)/vals.length,best=Math.max(...vals);
-  const dl=list.filter(x=>x.da!=null),da=dl.reduce((a,x)=>a+x.da,0),dh=dl.reduce((a,x)=>a+x.dh,0);
-  return {n:list.length,avg,best,wins:list.filter(hWon).length,M,dbl:dl.length?{n:dl.length,da,dh}:null};
+  return {n:list.length,avg,best,wins:list.filter(hWon).length,M};
 }
 function renderStats(){
   chartArgs=null;const body=$('statsBody'),h=store.get('dd-hist',[]);
@@ -1184,7 +1191,7 @@ function renderStats(){
   let list=h.filter(x=>String(x.g)===g);const all=list.length;
   if(SV.per==='range'){const a=new Date(SV.from+'T00:00').getTime(),b=new Date(SV.to+'T23:59:59').getTime();list=list.filter(x=>x.t>=a&&x.t<=b)}
   if(SV.per==='last')list=list.slice(0,SV.n);
-  const sum=list.length?summary(list,g):null,vs=VS(g);
+  const sum=list.length?summary(list,g):null,vs=VS(g),dA=isX01(g)?dblAll(h):null;
   const seg=(attr,items,cur)=>`<div class="seg">${items.map(([v,l])=>`<button data-${attr}="${v}" aria-pressed="${String(v)===String(cur)}">${l}</button>`).join('')}</div>`;
   let html=`<div class="field"><span class="label">Övning</span>${seg('ex',avail.map(e=>[e[0],`${e[1]} <span class="cnt">${h.filter(x=>String(x.g)===e[0]).length}</span>`]),g)}</div>
    <div class="field"><span class="label">Period</span>${seg('per',[['all','Allt'],['week','Per vecka'],['range','Mellan datum'],['last','Senaste pass']],SV.per)}</div>`;
@@ -1192,7 +1199,7 @@ function renderStats(){
   if(SV.per==='last')html+=`<div class="field"><span class="label">Antal pass</span>${seg('n',[[5,'5'],[10,'10'],[20,'20'],[50,'50']],SV.n)}</div>`;
   if(!sum)html+=`<p class="note">Inga pass i ${name} under vald period.</p>`;
   else{
-    html+=`<div class="tiles"><div><span class="label">Pass</span><b>${sum.n}</b></div><div><span class="label">${sum.M.lab} snitt</span><b>${sum.M.f(sum.avg)}</b></div><div><span class="label">${sum.M.lab} bästa</span><b>${sum.M.f(sum.best)}</b>${g==='jdc'?gradeBadge(sum.best):''}</div>${vs?`<div><span class="label">Vinster</span><b>${sum.wins} av ${sum.n}</b></div>`:''}${sum.dbl?`<div><span class="label">Dubbel %</span><b>${dpct(sum.dbl)}</b><span class="muted sub">${sum.dbl.dh} av ${sum.dbl.da} pilar</span></div>`:''}</div>`;
+    html+=`<div class="tiles"><div><span class="label">Pass</span><b>${sum.n}</b></div><div><span class="label">${sum.M.lab} snitt</span><b>${sum.M.f(sum.avg)}</b></div><div><span class="label">${sum.M.lab} bästa</span><b>${sum.M.f(sum.best)}</b>${g==='jdc'?gradeBadge(sum.best):''}</div>${vs?`<div><span class="label">Vinster</span><b>${sum.wins} av ${sum.n}</b></div>`:''}${dA?`<div><span class="label">Dubbel % 301 + 501</span><b>${dpct(dA)}</b><span class="muted sub">${dA.dh} av ${dA.da} pilar · ${dA.n} ${dA.n===1?'match':'matcher'}</span></div>`:''}</div>`;
     let pts;
     if(SV.per==='week'){const wk=new Map();list.forEach(x=>{const k=isoWeek(x.t),key=k.y*100+k.w;if(!wk.has(key))wk.set(key,{k,items:[]});wk.get(key).items.push(x)});
       pts=[...wk.values()].map(({k,items})=>{const d=new Date(items[0].t);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);const s=summary(items,g);
@@ -1376,7 +1383,7 @@ function makePDF(name){
     if(y+need>PH-18){doc.addPage();y=M}
     doc.setFont('helvetica','bold');doc.setFontSize(15);doc.setTextColor(17,25,21);doc.text(pdfTxt(label),M,y+5);
     doc.setDrawColor(196,18,47);doc.setLineWidth(.8);doc.line(M,y+7.5,M+24,y+7.5);y+=13;
-    const tiles=[['Pass',String(s.n)],[M_.lab+' snitt',M_.f(s.avg)],[M_.lab+' bästa',M_.f(s.best)+(g==='jdc'?' ('+jGrade(s.best).name+')':'')]];if(vs)tiles.push(['Vinster',`${s.wins} av ${s.n}`]);if(s.dbl)tiles.push(['Dubbel %',`${dpct(s.dbl)} (${s.dbl.dh}/${s.dbl.da})`]);
+    const tiles=[['Pass',String(s.n)],[M_.lab+' snitt',M_.f(s.avg)],[M_.lab+' bästa',M_.f(s.best)+(g==='jdc'?' ('+jGrade(s.best).name+')':'')]];if(vs)tiles.push(['Vinster',`${s.wins} av ${s.n}`]);const dA=isX01(g)?dblAll(h):null;if(dA)tiles.push(['Dubbel % 301+501',`${dpct(dA)} (${dA.dh}/${dA.da})`]);
     const tw=(PW-2*M-(tiles.length-1)*4)/tiles.length;
     tiles.forEach(([k,v],i)=>{const tx=M+i*(tw+4);doc.setFillColor(244,246,245);doc.roundedRect(tx,y,tw,14,2,2,'F');doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(74,87,81);doc.text(pdfTxt(k.toUpperCase()),tx+3,y+5);doc.setFont('helvetica','bold');doc.setFontSize(13);doc.setTextColor(17,25,21);doc.text(pdfTxt(v),tx+3,y+11.5)});
     y+=18;doc.setFont('helvetica','normal');doc.setFontSize(8);doc.setTextColor(74,87,81);doc.text(pdfTxt(`Utveckling, ${M_.lab}${SV.per==='week'?' per vecka':' per pass'}`),M,y+3);y+=5;
