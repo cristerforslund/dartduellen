@@ -416,7 +416,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.9<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.10<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -491,7 +491,9 @@ let showBoard=store.get('dd-showboard',false);
 let S=null, undoStack=[], input='', mode='score', pendingScore=0, cpuToken=0, wakeLock=null;
 
 function newStats(){return {pts:0,darts:0,high:0,c100:0,c140:0,c180:0,bestCO:0,bestLeg:0,dblAtt:0,dblHit:0,f9pts:0,f9darts:0,marks:0,hiMarks:0,m5:0,m7:0,m9:0,tOk:0,tAtt:0,tOkDarts:0,tHits:0,tDarts:0,tBest:0,jDh:0,jDa:0,jSh:0,jT:0}}
-function startMatch(){pendingReplay=null;
+// Anonymous count of started games per mode in GoatCounter (does nothing offline or if the counter is not loaded).
+function countStart(g){try{const gc=window.goatcounter;if(gc&&gc.count)gc.count({path:'start-'+g,title:'Start '+((EX.find(e=>e[0]===String(g))||[g,g])[1]),event:true})}catch(e){}}
+function startMatch(){pendingReplay=null;countStart(cfg.start);
   let first=cfg.first==='bull'?(Math.random()<.5?'you':'cpu'):cfg.first;
   S={cfg:{...cfg},legsWon:{you:0,cpu:0},legStarter:first,turn:first,rem:{you:cfg.start,cpu:cfg.start},
      stats:{you:newStats(),cpu:newStats()},legDarts:{you:0,cpu:0},log:[],cpuDarts:[],phase:'play',legNo:1,pend:[]};
@@ -1552,5 +1554,6 @@ if('serviceWorker' in navigator){
   });
 }
 </script>
+<script data-goatcounter="https://dartduellen.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-03.9. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-03.10. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -22,6 +22,10 @@ Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) f
 | `vendor/` | Hjälpprogram som skapar och läser QR-koder och skapar PDF (MIT- och Apache-licens) |
 
 Alla filer och båda mapparna måste laddas upp tillsammans.
+
+## Besöksstatistik
+
+Appen räknar besök anonymt med GoatCounter, utan kakor och utan personuppgifter. Statistiken finns på **https://dartduellen.goatcounter.com** (logga in med ditt GoatCounter-konto). Där syns besök per dag, land, mobil eller dator och varifrån besökarna kom. Under **Events** syns hur många gånger varje spel har startats, till exempel `start-501` och `start-b27`. Besök när appen används utan internet räknas inte.
 
 ---
 
