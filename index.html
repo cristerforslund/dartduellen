@@ -337,7 +337,7 @@ img{max-width:100%}
 
 <div class="wrap">
   <header class="top">
-    <h1 class="brand"><img src="logo.png" alt="Dartduellen: spela, tävla, utvecklas" width="900" height="260"></h1>
+    <h1 class="brand"><img src="logo.png" alt="Dartduellen: spela, tävla, utvecklas" width="1577" height="397"></h1>
     <div class="tools">
       <button class="tbtn" id="btnStats">Statistik</button>
       <button class="tbtn" id="btnVoice" aria-pressed="true">Uppläsning</button>
@@ -416,7 +416,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.8<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1372,8 +1372,8 @@ async function xfFinish(z,b64){
 }
 
 /* ---- statistics as PDF ---- */
-let LOGO_DATA=null;
-try{fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>b&&new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>d&&new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#060607';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);res(c.toDataURL('image/jpeg',.88))};im.onerror=()=>res(null);im.src=d})).then(d=>{if(d)LOGO_DATA=d}).catch(()=>{})}catch(e){}
+let LOGO_DATA=null,LOGO_AR=1577/397;
+try{fetch('logo.png').then(r=>r.ok?r.blob():null).then(b=>b&&new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).then(d=>d&&new Promise(res=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const x=c.getContext('2d');x.fillStyle='#060607';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0);LOGO_AR=im.naturalWidth/im.naturalHeight;res(c.toDataURL('image/jpeg',.88))};im.onerror=()=>res(null);im.src=d})).then(d=>{if(d)LOGO_DATA=d}).catch(()=>{})}catch(e){}
 const pdfTxt=t=>String(t).replace(/[–—]/g,'-').replace(/…/g,'...');
 function resPlain(x){
   const g=String(x.g);
@@ -1424,7 +1424,7 @@ function pdfChart(doc,pts,M,ref,x0,y0,w,h){
 function makePDF(name){
   const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'mm',format:'a4',compress:true}),PW=210,PH=297,M=16,h=store.get('dd-hist',[]);
   doc.setFillColor(6,6,7);doc.rect(0,0,PW,30,'F');
-  if(LOGO_DATA){try{doc.addImage(LOGO_DATA,'JPEG',M,5,20*3.46,20)}catch(e){}}
+  if(LOGO_DATA){try{doc.addImage(LOGO_DATA,'JPEG',M,6,18*LOGO_AR,18)}catch(e){}}
   else{doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(20);doc.text('DARTDUELLEN',M,19)}
   doc.setTextColor(255,255,255);doc.setFont('helvetica','bold');doc.setFontSize(15);doc.text('Personlig statistik',PW-M,13,{align:'right'});
   doc.setFont('helvetica','normal');doc.setFontSize(10);
