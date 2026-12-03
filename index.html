@@ -322,6 +322,14 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .disp.err{animation:shake .25s 2}
 @keyframes land{from{r:14;opacity:0}to{opacity:1}}
 .dart circle.hit{animation:land .25s ease-out}
+/* Portrait tablets: big scorer sizes also follow the screen height, so OK and undo stay on screen when the checkout hint shows. */
+@media (orientation:portrait){
+  body.noboard .rem{font-size:clamp(88px,min(21vw,12vh),200px)}
+  body.noboard .hint .route span{font-size:clamp(32px,min(7vw,4vh),72px);padding:clamp(4px,min(.9vw,.5vh),10px) clamp(12px,2.6vw,26px)}
+  body.noboard .disp .val{font-size:clamp(46px,min(8vw,4.2vh),76px)}
+  body.noboard .quick button{padding:clamp(10px,min(1.8vw,.9vh),18px) 0}
+  body.noboard .keys button{font-size:clamp(28px,min(4.6vw,3vh),42px);padding:clamp(13px,min(2.4vw,1.15vh),24px) 0}
+}
 @media (prefers-reduced-motion:reduce){.disp.err{animation:none}.dart circle.hit{animation:none}}
 </style>
 <style>
@@ -416,7 +424,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.10<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.11<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
