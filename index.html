@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Träna dart hemma mot en datormotståndare eller på egen hand: 301, 501, Cricket, Utgångar, 121 Checkout och JDC Challenge.">
+<meta name="description" content="Träna dart hemma mot en datormotståndare eller på egen hand: 301, 501, Cricket, Utgångar, 121 Checkout, JDC Challenge, Bob's 27 och 99 Darts.">
 <meta name="theme-color" content="#c6ccc8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c110f" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,7 +18,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Dartduellen">
 <meta property="og:title" content="Dartduellen">
-<meta property="og:description" content="Träna dart hemma mot en datormotståndare eller på egen hand: 301, 501, Cricket, Utgångar, 121 Checkout och JDC Challenge.">
+<meta property="og:description" content="Träna dart hemma mot en datormotståndare eller på egen hand: 301, 501, Cricket, Utgångar, 121 Checkout, JDC Challenge, Bob's 27 och 99 Darts.">
 <meta property="og:url" content="https://dartduellen.se/">
 <meta property="og:image" content="https://dartduellen.se/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -138,6 +138,7 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .pad.wait{opacity:.55;pointer-events:none}
 .co{display:grid;gap:10px}
 .co .btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.co .btns.b4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .co.dq .btns{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
 .co .btns button{border:1px solid var(--line);background:var(--raised);border-radius:10px;padding:14px 0;font-family:var(--f-display);font-size:26px;font-weight:700}
 .co .btns button:disabled{opacity:.3;cursor:default}
@@ -351,8 +352,8 @@ img{max-width:100%}
       <h2>Ny match mot datorn</h2>
       <div class="field"><span class="label">Spel</span>
         <div class="seg" id="optStart"><button data-v="301">301</button><button data-v="501">501</button><button data-v="cricket">Cricket</button></div>
-        <span class="label">Dubbelträning · utan motståndare</span>
-        <div class="seg" id="optStart2"><button data-v="co">Utgångar</button><button data-v="c121">121 Checkout</button><button data-v="jdc">JDC Challenge</button></div></div>
+        <span class="label">Träning · utan motståndare</span>
+        <div class="seg" id="optStart2"><button data-v="co">Utgångar</button><button data-v="c121">121 Checkout</button><button data-v="jdc">JDC Challenge</button><button data-v="b27">Bob's 27</button><button data-v="d99">99 Darts</button></div></div>
       <div class="field" id="fRange"><span class="label">Utgångar mellan</span>
         <div class="seg" id="optRange"><button data-v="2-40">2–40</button><button data-v="41-80">41–80</button><button data-v="81-120">81–120</button><button data-v="121-170">121–170</button><button data-v="2-170">Blandat</button></div></div>
       <div class="field" id="fRounds"><span class="label">Antal rundor</span>
@@ -415,7 +416,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.6<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
+  <footer class="copy">Dartduellen · version 2026-12-03.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a></footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -495,7 +496,7 @@ function startMatch(){pendingReplay=null;
   S={cfg:{...cfg},legsWon:{you:0,cpu:0},legStarter:first,turn:first,rem:{you:cfg.start,cpu:cfg.start},
      stats:{you:newStats(),cpu:newStats()},legDarts:{you:0,cpu:0},log:[],cpuDarts:[],phase:'play',legNo:1,pend:[]};
   if(S.cfg.start==='cricket'){S.c=newC();S.rem={you:0,cpu:0}}cmult=1;
-  if(isT()){S.turn='you';S.legStarter='you';S.rem={you:0,cpu:0};S.t={round:1,rounds:S.cfg.rounds,pos:{you:0,cpu:0},res:[],cur:null};if(isCO())S.t.target=randCO();if(isJ()){S.t.step=0;S.t.score={you:0,cpu:0};S.t.sec={you:[0,0,0],cpu:[0,0,0]}}if(isK()){S.t.target=121;S.t.best=0;kStartAttempt()}}
+  if(isT()){S.turn='you';S.legStarter='you';S.rem={you:0,cpu:0};S.t={round:1,rounds:S.cfg.rounds,pos:{you:0,cpu:0},res:[],cur:null};if(isCO())S.t.target=randCO();if(isJ()){S.t.step=0;S.t.score={you:0,cpu:0};S.t.sec={you:[0,0,0],cpu:[0,0,0]}}if(isK()){S.t.target=121;S.t.best=0;kStartAttempt()}if(isB()){S.t.step=0;S.t.bs=27;S.t.out=false}if(isN()){S.t.rounds=33;S.t.total=0}}
   undoStack=[];input='';mode='score';dblPend=null;
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
@@ -591,6 +592,7 @@ function cpuTurn(){
 function submit(){
   if(S.turn!=='you'||S.phase!=='play')return;
   if(isK())return kSubmit();
+  if(isN())return nSubmit();
   if(isC())return submitCricket();
   if(input===''){flash('Skriv in summan av dina tre pilar');return}
   const v=parseInt(input,10);const rem=S.rem.you;
@@ -622,7 +624,7 @@ function dblAnswer(k){const p=dblPend;if(!p||k<0||k>p.max)return;dblPend=null;mo
 function dblBack(){const p=dblPend;dblPend=null;if(p&&p.co){mode='checkout';pendingScore=p.v}else{mode='score';input=p?String(p.v):''}renderPad()}
 function pushUndo(prev){undoStack.push(JSON.stringify({S,prev:prev??null}));if(undoStack.length>40)undoStack.shift()}
 function lastPrev(){try{const o=JSON.parse(undoStack[undoStack.length-1]);return o&&o.S?o.prev:null}catch(e){return null}}
-function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()||isJ()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
+function undoBtn(){const pv=lastPrev();return `<button class="undoline" data-undo ${undoStack.length?'':'disabled'}>↶ Ändra ${isC()||isJ()||isB()||isN()?'senaste runda':'senaste kast'}${pv!=null?` (${pv})`:''}</button>`}
 function undo(){
   if(!undoStack.length)return;cpuToken++;
   const cur=S,o=JSON.parse(undoStack.pop()),prev=o&&o.S?o.S:o;
@@ -650,7 +652,7 @@ function flash(m){const d=document.querySelector('.disp');if(!d)return;d.classLi
 function toast(m){setTimeout(()=>{const d=document.querySelector('.disp .msg');if(d)d.textContent=m},30)}
 function key(k){
   if(S?.turn!=='you'||S.phase!=='play')return;
-  if(isT()&&!isK()){if(isJ()&&k==='ok')return jSubmit();if((isATD()||isJ())&&k==='back'){S.pend.pop();render()}if(isCO()&&/^[0-3]$/.test(k)){const b=document.querySelector(`[data-tco="${k}"]`);if(b&&!b.disabled)b.click()}return}
+  if(isT()&&!isK()&&!isN()){if(isB()&&/^[0-3]$/.test(k))return bHit(+k);if(isJ()&&k==='ok')return jSubmit();if((isATD()||isJ())&&k==='back'){S.pend.pop();render()}if(isCO()&&/^[0-3]$/.test(k)){const b=document.querySelector(`[data-tco="${k}"]`);if(b&&!b.disabled)b.click()}return}
   if(isC()){if(k==='back'){S.pend.pop();render()}else if(k==='ok')submitCricket();return}
   if(mode==='checkout'){if(k==='back'){mode='score';input=String(pendingScore);renderPad()}return}
   if(mode==='dbl'){if(k==='back')dblBack();else if(/^[0-3]$/.test(k))dblAnswer(+k);return}
@@ -706,8 +708,8 @@ function plCard(who){
   const starter=!isT()&&S.legStarter===who?' ●':'';
   return `${on?`<span class="turnflag">${who==='you'?'Din tur':'Kastar'}</span>`:''}
    <div class="name"><b title="${name}">${name}${starter}</b>${isJ()?gradeBadge(S.t.score[who]):`<span class="legs" aria-label="${S.legsWon[who]} vunna legs">${dots}</span>`}</div>
-   <div class="rem">${isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
-   <div class="meta">${isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}<span>Pilar <b>${S.legDarts[who]}</b></span></div>`;
+   <div class="rem">${isB()?S.t.bs:isN()?S.t.total:isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
+   <div class="meta">${isB()?`<span>Mål <b>${bLab(S.t.step)}</b></span><span>Runda <b>${Math.min(S.t.step+1,21)}/21</b></span><span>Träff <b>${pct(st.tHits,st.tDarts)}</b></span>`:isN()?`<span>Runda <b>${Math.min(S.t.round,33)}/33</b></span><span>Snitt <b>${f1(avg(st))}</b></span>`:isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}<span>Pilar <b>${S.legDarts[who]}</b></span></div>`;
 }
 function routeHTML(rt){return rt.map(d=>`<span class="${d.m===3?'rt':d.m===2?'rd':'rs'}">${d.l}</span>`).join('')}
 function renderHint(){
@@ -720,7 +722,7 @@ function renderHint(){
 }
 function renderPadMsg(){
   const m=document.querySelector('.disp .msg');if(!m||!S)return;
-  m.textContent=S.phase!=='play'?'':S.turn==='you'?`Kvar efter: ${input===''?'–':Math.max((isK()?S.t.rem:S.rem.you)-(+input),0)}`:'Datorn kastar…';
+  m.textContent=S.phase!=='play'?'':isN()?`Totalt efter: ${S.t.total+(+input||0)}`:S.turn==='you'?`Kvar efter: ${input===''?'–':Math.max((isK()?S.t.rem:S.rem.you)-(+input),0)}`:'Datorn kastar…';
 }
 function renderDisp(){
   const v=document.querySelector('.disp .val');if(!v)return;
@@ -893,13 +895,17 @@ const MODE_NOTES={x01:'Kasta dina tre pilar på riktiga tavlan och skriv in summ
  co:'Varje runda får du en slumpad utgång och tre pilar på dig. Tryck hur många pilar du behövde, eller Missade. Du ser din utgångsprocent och ditt personbästa.',
  atd:'Träffa D1, D2 och vidare upp till D20 och sist bull. Tryck Träff eller Miss för varje pil. Försök bli klar på så få pilar som möjligt.',
   c121:'Börja på 121. Du har tre besök, alltså nio pilar, på dig att checka ut på dubbel. Skriv in summan för varje besök, så räknar appen ned. Klarar du det går du upp ett steg. Missar du står du kvar på samma tal.',
+ b27:"Börja på 27 poäng. Kasta tre pilar på varje dubbel från D1 till D20 och sist bull. Varje träff ger dubbelns värde. Träffar du ingen av de tre pilarna dras dubbelns värde av. Går poängen under noll är spelet slut. Max 1437 poäng.",
+ d99:'Kasta 99 pilar på 20, alltså 33 rundor med tre pilar. Sikta på trippel 20 och skriv in summan för varje runda. Du får totalpoäng, 3-pilssnitt och antal 100+, 140+ och 180.',
  jdc:'57 pilar i tre delar. Shanghai 10–15 med tre pilar per nummer, sedan en pil på varje dubbel från D1 till D20 och bull, sist Shanghai 15–20. Single, dubbel och trippel på samma nummer i en runda ger 100 i bonus. Varje dubbel ger 50 och bull 100. Max 3380 poäng. Färger: vit 0, lila 150, gul 300, grön 450, blå 600, röd 700 och svart 850.'};
-const isCO=()=>!!S&&S.cfg.start==='co',isATD=()=>!!S&&S.cfg.start==='atd',isJ=()=>!!S&&S.cfg.start==='jdc',isK=()=>!!S&&S.cfg.start==='c121',isT=()=>isCO()||isATD()||isJ()||isK();
+const isCO=()=>!!S&&S.cfg.start==='co',isATD=()=>!!S&&S.cfg.start==='atd',isJ=()=>!!S&&S.cfg.start==='jdc',isK=()=>!!S&&S.cfg.start==='c121',isB=()=>!!S&&S.cfg.start==='b27',isN=()=>!!S&&S.cfg.start==='d99',isT=()=>isCO()||isATD()||isJ()||isK()||isB()||isN();
 const tLab=i=>i>=ATD.length?'Klar':ATD[i]===25?'Bull':'D'+ATD[i];
 const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
 function randCO(){const [a,b]=CO_RANGES[S.cfg.range]||[2,170];let r;do{r=a+Math.floor(Math.random()*(b-a+1))}while(!minDarts(r)||(b===40&&r%2));return r}
 function hlDart(){
   if(isJ())return jHlDart();
+  if(isB())return S.t.step<21?{n:BT[S.t.step],m:2}:null;
+  if(isN())return {n:20,m:3};
   if(isATD()){const n=ATD[S.t.pos.you+S.pend.filter(Boolean).length];return n==null?null:{n,m:2}}
   const r=isK()?S.t.rem:isCO()?S.t.target:S.rem.you;const rt=r<=170?route(r,3):null;return rt?rt[0]:null;
 }
@@ -932,7 +938,7 @@ function endRoundT(){if(isJ())return endRoundJ();
 }
 function finishT(){
   const y=S.stats.you,h=store.get('dd-hist',[]);
-  const e=isK()?{g:'c121',you:S.t.best,n:S.t.rounds,ya:y.tAtt?y.tOk/y.tAtt*100:0}:isJ()?{g:'jdc',you:S.t.score.you,ya:S.t.score.you}:isCO()?{g:'co',r:S.cfg.range,n:S.t.rounds,you:y.tOk,ya:y.tAtt?y.tOk/y.tAtt*100:0}:{g:'atd',you:y.tDarts,ya:y.tDarts?y.tHits/y.tDarts*100:0};
+  const e=isB()?{g:'b27',you:S.t.bs,n:bDone(),ya:y.tDarts?y.tHits/y.tDarts*100:0}:isN()?{g:'d99',you:S.t.total,ya:+avg(y).toFixed(1)}:isK()?{g:'c121',you:S.t.best,n:S.t.rounds,ya:y.tAtt?y.tOk/y.tAtt*100:0}:isJ()?{g:'jdc',you:S.t.score.you,ya:S.t.score.you}:isCO()?{g:'co',r:S.cfg.range,n:S.t.rounds,you:y.tOk,ya:y.tAtt?y.tOk/y.tAtt*100:0}:{g:'atd',you:y.tDarts,ya:y.tDarts?y.tHits/y.tDarts*100:0};
   const prev=h.filter(x=>x.g===e.g&&x.w==='solo'&&(e.g!=='co'||(x.r===e.r&&x.n===e.n))&&(e.g!=='c121'||x.n===e.n));
   let pb='Första passet. Nu har du ett resultat att slå.';
   if(prev.length){const low=e.g==='atd',best=low?Math.min(...prev.map(x=>x.you)):Math.max(...prev.map(x=>x.you));
@@ -944,13 +950,13 @@ function finishT(){
 }
 function renderTHint(el){
   if(S.phase!=='play'){el.hidden=true;return}
-  el.hidden=false;if(isK())return kHint(el);if(isJ())return jHint(el);
+  el.hidden=false;if(isB())return bHint(el);if(isN())return nHint(el);if(isK())return kHint(el);if(isJ())return jHint(el);
   if(isCO()){const rt=route(S.t.target,3);
     el.innerHTML=`<span class="label">Runda ${S.t.round} av ${S.t.rounds} · utgång ${S.t.target}</span><span class="route">${routeHTML(rt)}</span>`;return}
   el.innerHTML=`<span class="label">Runda ${S.t.round} · ${S.stats.you.tDarts} pilar hittills</span><span class="route"><span class="dbl">${tLab(S.t.pos.you)}</span></span>`;
 }
 function renderTPad(pad){
-  const mine=S.turn==='you'&&S.phase==='play';if(isK())return kPad(pad,mine);if(isJ())return jPad(pad,mine);
+  const mine=S.turn==='you'&&S.phase==='play';if(isB())return bPad(pad,mine);if(isN())return nPad(pad,mine);if(isK())return kPad(pad,mine);if(isJ())return jPad(pad,mine);
   if(isCO()){const md=minDarts(S.t.target);
     pad.innerHTML=`<div class="disp"><span class="msg">${mine?'Kasta på utgången. Hur gick det?':'Datorn kastar…'}</span><span class="val">${S.t.target}</span></div>
      <div class="co"><span class="label">Utgång på</span><div class="btns">${[1,2,3].map(n=>`<button data-tco="${n}" ${n<md?'disabled':''}>${n} ${n>1?'pilar':'pil'}</button>`).join('')}</div>
@@ -961,13 +967,13 @@ function renderTPad(pad){
    <span class="msg">${mine?`Sikta på ${tLab(pos)}. Tryck för varje pil.`:'Datorn kastar…'}</span>
    <div class="keys cact"><button data-k="back" ${S.pend.length?'':'disabled'} aria-label="Ta bort senaste pilen">⌫</button><button data-atd="0">Miss</button><button class="ok" data-atd="1">Träff</button></div>`;
 }
-function renderTLog(){if(isK())return kLog();if(isJ())return jLog();
+function renderTLog(){if(isB())return bLog();if(isN())return nLog();if(isK())return kLog();if(isJ())return jLog();
   const rows=S.t.res;let head,body;
   if(isCO()){head='<th>#</th><th>Utgång</th><th>Resultat</th>';body=rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.target}</td><td>${r.you.ok?`<span class="sc">${r.you.darts} ${r.you.darts>1?'pilar':'pil'}</span>`:'<span class="bust">Miss</span>'}</td></tr>`)}
   else{head='<th>#</th><th>Träffar</th><th>Nu på</th>';body=rows.map((r,i)=>`<tr><td>${i+1}</td><td class="sc">${r.you.hits}</td><td>${tLab(r.you.pos)}</td></tr>`)}
   $('log').innerHTML=`<thead><tr>${head}</tr></thead><tbody>${body.reverse().join('')||'<tr><td colspan="3" class="muted">Inga kast än</td></tr>'}</tbody>`;
 }
-function tStats(){if(isK())return kStats();if(isJ())return jStats();
+function tStats(){if(isB())return bStats();if(isN())return nStats();if(isK())return kStats();if(isJ())return jStats();
   const y=S.stats.you;
   return soloTable(isCO()?[['Utgångar',`${y.tOk} av ${y.tAtt}`],['Utgång %',pct(y.tOk,y.tAtt)],['Pilar per utgång',y.tOk?f1(y.tOkDarts/y.tOk):'–'],['Högsta utgång',y.bestCO||'–']]
    :[['Pilar',y.tDarts],['Träffar',y.tHits],['Träff %',pct(y.tHits,y.tDarts)],['Bästa runda (träffar)',y.tBest]]);
@@ -975,8 +981,8 @@ function tStats(){if(isK())return kStats();if(isJ())return jStats();
 function soloTable(rows){return `<table class="stats"><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td class="best">${r[1]}</td></tr>`).join('')}</tbody></table>`}
 function showOverlayT(){
   const y=S.stats.you;
-  const lbl=isK()?`121 Checkout Challenge · ${S.t.rounds} försök`:isJ()?'JDC Challenge · max 3380 poäng':isCO()?`Utgångar ${S.cfg.range.replace('-','–')} · ${S.t.rounds} rundor`:'Runt dubblarna';
-  const head=isK()?(S.t.best?`Högsta utgång ${S.t.best}`:'Ingen utgång'):isJ()?`${S.t.score.you} poäng`:isCO()?`${y.tOk} av ${y.tAtt} utgångar`:`Klar på ${y.tDarts} pilar`;
+  const lbl=isB()?"Bob's 27 · max 1437 poäng":isN()?'99 Darts på 20 · 33 rundor':isK()?`121 Checkout Challenge · ${S.t.rounds} försök`:isJ()?'JDC Challenge · max 3380 poäng':isCO()?`Utgångar ${S.cfg.range.replace('-','–')} · ${S.t.rounds} rundor`:'Runt dubblarna';
+  const head=isB()?(S.t.out?`Under noll på ${bLab(S.t.step-1)}`:`${S.t.bs} poäng`):isN()?`${S.t.total} poäng`:isK()?(S.t.best?`Högsta utgång ${S.t.best}`:'Ingen utgång'):isJ()?`${S.t.score.you} poäng`:isCO()?`${y.tOk} av ${y.tAtt} utgångar`:`Klar på ${y.tDarts} pilar`;
   $('ovCard').innerHTML=`<div><span class="label">${lbl}</span><h2 class="win">${head}</h2>${isJ()?`<div class="gline">${gradeBadge(S.t.score.you,true)}<span class="muted">${nextTxt(S.t.score.you)}</span></div>`:''}<p class="note">${S.tPB||''}</p></div>${tStats()}
    <div class="cardbtns"><button class="go" id="ovRematch">Kör igen</button><button class="sec" id="ovHome">Till start</button>${undoStack.length?'<button class="sec" id="ovUndo">Ångra sista rundan</button>':''}</div>`;
   $('ov').hidden=false;setTimeout(()=>{const b=$('ovRematch');b&&b.focus()},50);
@@ -984,9 +990,9 @@ function showOverlayT(){
 function hWon(x){return x.w?x.w==='you':x.you>x.cpu}
 function histRow(x){
   const d=new Date(x.t),solo=x.w==='solo',w=hWon(x),dr=x.w==='draw';
-  const name=x.g==='cricket'?'Cricket':x.g==='co'?'Utgångar '+x.r.replace('-','–'):x.g==='atd'?'Runt dubblarna':x.g==='jdc'?'JDC Challenge':x.g==='c121'?'121 Checkout':x.g;
-  const res=solo?(x.g==='c121'?`högst ${x.you||'–'}`:x.g==='co'?`${x.you} av ${x.n}`:x.g==='atd'?`${x.you} pilar`:''):x.g==='atd'?(x.w==='you'?`${x.you} pilar`:'–'):`${x.you}–${x.cpu}`;
-  const val=x.g==='cricket'?`<b>${f2(x.ya)}</b> <span class="muted">MPR</span>`:x.g==='jdc'?`${gradeDot(x.you)} <b>${x.you}</b>`:(x.g==='co'||x.g==='atd'||x.g==='c121')?`<b>${Math.round(x.ya)} %</b>`:`<b>${f1(x.ya)}</b>`;
+  const name=x.g==='cricket'?'Cricket':x.g==='co'?'Utgångar '+x.r.replace('-','–'):x.g==='atd'?'Runt dubblarna':x.g==='jdc'?'JDC Challenge':x.g==='c121'?'121 Checkout':x.g==='b27'?"Bob's 27":x.g==='d99'?'99 Darts':x.g;
+  const res=solo?(x.g==='b27'?(x.n<21?`ute på ${bLab(x.n)}`:'alla 21'):x.g==='d99'?`snitt ${f1(x.ya)}`:x.g==='c121'?`högst ${x.you||'–'}`:x.g==='co'?`${x.you} av ${x.n}`:x.g==='atd'?`${x.you} pilar`:''):x.g==='atd'?(x.w==='you'?`${x.you} pilar`:'–'):`${x.you}–${x.cpu}`;
+  const val=x.g==='b27'||x.g==='d99'?`<b>${x.you}</b> <span class="muted">p</span>`:x.g==='cricket'?`<b>${f2(x.ya)}</b> <span class="muted">MPR</span>`:x.g==='jdc'?`${gradeDot(x.you)} <b>${x.you}</b>`:(x.g==='co'||x.g==='atd'||x.g==='c121')?`<b>${Math.round(x.ya)} %</b>`:`<b>${f1(x.ya)}</b>`;
   const pill=solo?'<span class="pill l">ÖVNING</span>':`<span class="pill ${w?'w':'l'}">${dr?'LIKA':w?'VINST':'FÖRLUST'}</span>`;
   return `<div class="row">${pill}<span>${name}${solo?'':' mot '+LEVELS[x.lv].name} <span class="muted">· ${d.getDate()}/${d.getMonth()+1}</span></span><span>${res}</span><span>${val}</span></div>`;
 }
@@ -1052,6 +1058,51 @@ function jStats(){const y=S.stats.you,Y=S.t.sec.you;
   return soloTable([['Totalt',S.t.score.you],[JSEC[0],Y[0]],[JSEC[1],Y[1]],[JSEC[2],Y[2]],['Dubbelträffar',`${y.jDh} av ${y.jDa}`],['Shanghai',y.jSh],['Trippelträffar',y.jT]]);
 }
 /* ---- 121 Checkout ---- */
+/* ---- Bob's 27 ---- */
+const BT=[...Array.from({length:20},(_,i)=>i+1),25];
+const bLab=i=>BT[i]===25?'Bull':'D'+BT[i];
+const bVal=i=>BT[i]===25?50:2*BT[i];
+const bDone=()=>S.t.out?S.t.step-1:S.t.step; // doubles completed without dropping below zero
+const bOutTxt=n=>n<21?'Under noll på '+bLab(n):'Klarade alla 21';
+function bHit(h){
+  if(S.turn!=='you'||S.phase!=='play'||S.t.step>=21)return;
+  pushUndo();const st=S.stats.you,i=S.t.step,v=bVal(i),d=h?h*v:-v;
+  S.t.bs+=d;st.tHits+=h;st.tDarts+=3;tAdd('you',3);if(h>st.tBest)st.tBest=h;
+  S.t.res.push({step:i,hits:h,d,score:S.t.bs});S.t.step++;
+  if(S.t.bs<0){S.t.out=true;say('Under noll');return finishT()}
+  if(S.t.step>=21){say(h?'Plus '+d:'Minus '+v);return finishT()}
+  say(h?'Plus '+d:'Minus '+v);render();
+}
+function bHint(el){const i=S.t.step,v=bVal(i);
+  el.innerHTML=`<span class="label">Runda ${i+1} av 21 · träff ger +${v}, ingen träff −${v}</span><span class="route"><span class="rd">${bLab(i)}</span></span>`}
+function bPad(pad,mine){const i=S.t.step;
+  pad.innerHTML=`<div class="disp"><span class="msg">${mine?`Tre pilar på ${bLab(i)}. Hur många träffade?`:''}</span><span class="val">${bLab(i)}</span></div>
+   <div class="co"><span class="label">Antal träffar</span><div class="btns b4">${[0,1,2,3].map(h=>`<button data-bh="${h}">${h}</button>`).join('')}</div></div>${undoBtn()}`}
+function bLog(){
+  $('log').innerHTML=`<thead><tr><th>#</th><th>Mål</th><th>Träffar</th><th>Poäng</th><th>Totalt</th></tr></thead><tbody>${S.t.res.map((r,k)=>`<tr><td>${k+1}</td><td>${bLab(r.step)}</td><td>${r.hits}</td><td class="sc ${r.d<0?'bust':''}">${r.d>0?'+':'−'}${Math.abs(r.d)}</td><td>${r.score}</td></tr>`).reverse().join('')||'<tr><td colspan="5" class="muted">Inga kast än</td></tr>'}</tbody>`}
+function bStats(){const y=S.stats.you;
+  return soloTable([['Poäng',S.t.bs],['Klarade dubblar',`${bDone()} av 21`],['Träffar',`${y.tHits} av ${y.tDarts}`],['Träff %',pct(y.tHits,y.tDarts)],['Bästa runda (träffar)',y.tBest]])}
+/* ---- 99 Darts at 20 ---- */
+function nSubmit(){
+  if(input===''){flash('Skriv in summan av dina tre pilar');return}
+  const v=parseInt(input,10);
+  if(v>180||IMPOSSIBLE.has(v)){flash(v+' går inte att kasta med tre pilar');return}
+  pushUndo(v);input='';addScore('you',v,3);S.t.total+=v;S.t.res.push({v,total:S.t.total});say(String(v));
+  if(S.t.round>=S.t.rounds)return finishT();
+  S.t.round++;render();
+}
+function nHint(el){el.innerHTML=`<span class="label">Runda ${S.t.round} av ${S.t.rounds} · ${S.t.round*3-2}–${S.t.round*3} av 99 pilar</span><span class="route"><span class="rt">T20</span></span>`}
+function nPad(pad,mine){
+  pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
+   <div class="quick">${[26,41,45,60,81,85,100].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
+   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
+   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
+  renderDisp();
+}
+function nLog(){
+  $('log').innerHTML=`<thead><tr><th>Runda</th><th>Poäng</th><th>Totalt</th></tr></thead><tbody>${S.t.res.map((r,k)=>`<tr><td>${k+1}</td><td class="sc">${r.v}</td><td>${r.total}</td></tr>`).reverse().join('')||'<tr><td colspan="3" class="muted">Inga kast än</td></tr>'}</tbody>`}
+function nStats(){const y=S.stats.you;
+  return soloTable([['Totalt',S.t.total],['3-pilssnitt',f1(avg(y))],['Högsta runda',y.high],['100+',y.c100],['140+',y.c140],['180',y.c180]])}
 function kStartAttempt(){S.t.rem=S.t.target;S.t.visit=1;S.t.cur=[]}
 function kSubmit(){
   if(input===''){flash('Skriv in summan av dina tre pilar');return}
@@ -1148,10 +1199,10 @@ function renderHomeChart(h){
 window.addEventListener('resize',()=>{if(!$('statsView').hidden)drawChart();if(!$('setupView').hidden&&homeArgs)drawChart('homeChart',homeArgs)});
 
 /* ---- statistics view ---- */
-const EX=[['501','501'],['301','301'],['701','701'],['cricket','Cricket'],['co','Utgångar'],['c121','121 Checkout'],['jdc','JDC Challenge'],['atd','Runt dubblarna']];
+const EX=[['501','501'],['301','301'],['701','701'],['cricket','Cricket'],['co','Utgångar'],['c121','121 Checkout'],['jdc','JDC Challenge'],['b27',"Bob's 27"],['d99','99 Darts'],['atd','Runt dubblarna']];
 const VS=g=>['301','501','701','cricket'].includes(String(g));
 const MET={cricket:{lab:'MPR',v:x=>x.ya,f:f2},co:{lab:'Utgång %',v:x=>x.ya,f:v=>Math.round(v)+' %'},c121:{lab:'Högsta utgång',v:x=>x.you,f:v=>String(Math.round(v))},
-  jdc:{lab:'Poäng',v:x=>x.you,f:v=>String(Math.round(v))},atd:{lab:'Träff %',v:x=>x.ya,f:v=>Math.round(v)+' %'},x01:{lab:'3-pilssnitt',v:x=>x.ya,f:f1}};
+  jdc:{lab:'Poäng',v:x=>x.you,f:v=>String(Math.round(v))},b27:{lab:'Poäng',v:x=>x.you,f:v=>String(Math.round(v))},d99:{lab:'Poäng',v:x=>x.you,f:v=>String(Math.round(v))},atd:{lab:'Träff %',v:x=>x.ya,f:v=>Math.round(v)+' %'},x01:{lab:'3-pilssnitt',v:x=>x.ya,f:f1}};
 const met=g=>MET[g]||MET.x01;
 const dpct=d=>d.da?Math.round(d.dh/d.da*100)+' %':'–';
 // Double statistics are the same skill in 301 and 501, so both games are counted together.
@@ -1175,6 +1226,8 @@ function resText(x){
   if(g==='c121')return `${x.you?'Högst '+x.you:'Ingen utgång'}<span class="muted sub">${Math.round(x.ya)} % lyckade</span>`;
   if(g==='jdc')return gradeBadge(x.you);
   if(g==='atd')return x.w==='solo'||x.w==='you'?`${x.you} pilar`:'Ej klar';
+  if(g==='b27')return `${bOutTxt(x.n)}<span class="muted sub">${Math.round(x.ya)} % träff</span>`;
+  if(g==='d99')return `Snitt ${f1(x.ya)}<span class="muted sub">99 pilar på 20</span>`;
   return '';
 }
 function summary(list,g){
@@ -1238,7 +1291,7 @@ function statsChange(e){
 
 /* ---- move statistics between devices with QR codes ---- */
 const XF={timer:null,stream:null,poll:null,parts:null,id:null,z:0,frames:null};
-const XG=new Set(['301','501','701','cricket','co','c121','jdc','atd']);
+const XG=new Set(['301','501','701','cricket','co','c121','jdc','atd','b27','d99']);
 function cleanEntry(x){
   if(!x||typeof x!=='object'||!isFinite(x.t)||!XG.has(String(x.g)))return null;
   const num=v=>isFinite(v)?+v:0,g=/^\d+$/.test(String(x.g))?+x.g:String(x.g);
@@ -1329,6 +1382,8 @@ function resPlain(x){
   if(g==='c121')return `${x.you?'Högst '+x.you:'Ingen utgång'}, ${Math.round(x.ya)} % lyckade`;
   if(g==='jdc')return `Färg: ${jGrade(x.you).name}`;
   if(g==='atd')return `${x.you} pilar`;
+  if(g==='b27')return `${bOutTxt(x.n)}, ${Math.round(x.ya)} % träff`;
+  if(g==='d99')return `Snitt ${f1(x.ya)}`;
   return '';
 }
 function pdfPeriod(){
@@ -1419,17 +1474,19 @@ function renderSetup(){
   const mark=(id,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(val))));
   $('optLevel').innerHTML=LEVELS.map((l,i)=>`<button data-v="${i}"><b>${l.name}</b><span>ca ${l.avg} i snitt</span></button>`).join('');
   mark('optStart',cfg.start);mark('optStart2',cfg.start);mark('optRange',cfg.range);mark('optRounds',cfg.rounds);
-  {const tr=cfg.start==='co'||cfg.start==='atd'||cfg.start==='jdc'||cfg.start==='c121';$('fRange').hidden=cfg.start!=='co';$('fRounds').hidden=cfg.start!=='co'&&cfg.start!=='c121';$('fLegs').hidden=$('fFirst').hidden=$('fLevel').hidden=tr;$('fDbl').hidden=typeof cfg.start!=='number';$('modeNote').textContent=MODE_NOTES[typeof cfg.start==='number'?'x01':cfg.start]||'';}
+  {const tr=['co','atd','jdc','c121','b27','d99'].includes(cfg.start);$('fRange').hidden=cfg.start!=='co';$('fRounds').hidden=cfg.start!=='co'&&cfg.start!=='c121';$('fLegs').hidden=$('fFirst').hidden=$('fLevel').hidden=tr;$('fDbl').hidden=typeof cfg.start!=='number';$('modeNote').textContent=MODE_NOTES[typeof cfg.start==='number'?'x01':cfg.start]||'';}
   mark('optDbl',cfg.dbl?1:0);mark('optLegs',cfg.legs);mark('optFirst',cfg.first);mark('optLevel',cfg.level);
   const h=store.get('dd-hist',[]);
   renderHomeChart(h);if(!h.length){$('trend').innerHTML='';$('hist').innerHTML='<p class="note">Här visas dina senaste matcher med snitt och resultat. Spela din första match för att börja följa din utveckling.</p>';return}
-  const x01=h.filter(x=>typeof x.g==='number'),cr=h.filter(x=>x.g==='cricket'),co=h.filter(x=>x.g==='co'),atd=h.filter(x=>x.g==='atd'),jd=h.filter(x=>x.g==='jdc'),k1=h.filter(x=>x.g==='c121'),wins=h.filter(hWon).length;
+  const x01=h.filter(x=>typeof x.g==='number'),cr=h.filter(x=>x.g==='cricket'),co=h.filter(x=>x.g==='co'),atd=h.filter(x=>x.g==='atd'),jd=h.filter(x=>x.g==='jdc'),k1=h.filter(x=>x.g==='c121'),b27=h.filter(x=>x.g==='b27'),d99=h.filter(x=>x.g==='d99'),wins=h.filter(hWon).length;
   const mean=a=>a.reduce((s,x)=>s+x.ya,0)/a.length;let tr='';
   if(x01.length){const l=x01.slice(0,10);tr+=`<div><span class="label">Snitt senaste ${l.length}</span><b>${f1(mean(l))}</b></div><div><span class="label">Bästa snitt</span><b>${f1(Math.max(...x01.map(x=>x.ya)))}</b></div>`}
   {const l=x01.filter(x=>x.da!=null).slice(0,10);if(l.length){const da=l.reduce((a,x)=>a+x.da,0),dh=l.reduce((a,x)=>a+x.dh,0);tr+=`<div><span class="label">Dubbel % 301/501 senaste ${l.length}</span><b>${da?Math.round(dh/da*100):'–'}</b></div>`}}
   if(cr.length){const l=cr.slice(0,10);tr+=`<div><span class="label">MPR senaste ${l.length}</span><b>${f2(mean(l))}</b></div>`}
   if(co.length){const l=co.slice(0,10);tr+=`<div><span class="label">Utgång % senaste ${l.length}</span><b>${Math.round(mean(l))}</b></div>`}
   if(atd.length){const l=atd.slice(0,10);tr+=`<div><span class="label">Dubbel % senaste ${l.length}</span><b>${Math.round(mean(l))}</b></div>`}
+  if(b27.length){tr+=`<div><span class="label">Bob's 27 bästa</span><b>${Math.max(...b27.map(x=>x.you))}</b></div>`}
+  if(d99.length){tr+=`<div><span class="label">99 Darts bästa</span><b>${Math.max(...d99.map(x=>x.you))}</b></div>`}
   if(k1.length){tr+=`<div><span class="label">121 högsta</span><b>${Math.max(...k1.map(x=>x.you))}</b></div>`}
   if(jd.length){tr+=`<div><span class="label">JDC bästa</span><b>${Math.max(...jd.map(x=>x.you))}</b>${gradeBadge(Math.max(...jd.map(x=>x.you)))}</div>`}
   $('trend').innerHTML=tr+(h.some(x=>x.w!=='solo')?`<div><span class="label">Vunna matcher</span><b>${wins}/${h.filter(x=>x.w!=='solo').length}</b></div>`:'');
@@ -1449,6 +1506,7 @@ $('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){quitA
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.undo!=null)return undo();
   if(b.dataset.tco!=null)return coUser(+b.dataset.tco);
+  if(b.dataset.bh!=null)return bHit(+b.dataset.bh);
   if(b.dataset.jm!=null)return jDart(+b.dataset.jm);
   if(b.dataset.jd!=null)return jToggle(+b.dataset.jd);
   if(b.dataset.jreg!=null)return jSubmit();
