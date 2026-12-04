@@ -91,6 +91,16 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .trend{display:flex;gap:14px;flex-wrap:wrap}
 .trend div{display:grid}
 .trend b{font-family:var(--f-display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+/* Welcome text on the start page. Spans both columns on wide screens. */
+.intro{grid-column:1/-1;gap:14px}
+.intro .lead{margin:0;font-size:16px;line-height:1.55;max-width:68ch}
+.pillars{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:820px){.pillars{grid-template-columns:minmax(0,1fr)}}
+.pillars li{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start;line-height:1.45}
+.pillars b{font-family:var(--f-display);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1}
+.pillars li:nth-child(1) b{color:var(--red)}
+.pillars li:nth-child(2) b{color:var(--green)}
+.intro .quote{margin:0;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}
 
 /* game */
 .game{display:grid;gap:14px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
@@ -374,6 +384,16 @@ img{max-width:100%}
   </header>
 
   <section id="setupView" class="setup">
+    <div class="panel intro">
+      <h2>Välkommen till Dartduellen</h2>
+      <p class="lead">Din väg till bättre dart börjar här. Dartduellen är en gratis träningsapp som du har med dig vid tavlan, för dig som är nybörjare, motionär eller tävlingsspelare.</p>
+      <ul class="pillars">
+        <li><b>Spela</b><span>Möt en datormotståndare på din nivå i 301, 501 och Cricket.</span></li>
+        <li><b>Träna</b><span>Vässa precisionen och utgångarna med 121 Checkout, Bob's 27, JDC Challenge med flera.</span></li>
+        <li><b>Utvecklas</b><span>Följ dina framsteg i statistiken, pass för pass.</span></li>
+      </ul>
+      <p class="quote">Det handlar inte om att vara bäst från början. Det handlar om att bli bättre än du var igår.</p>
+    </div>
     <div class="panel">
       <h2>Ny match mot datorn</h2>
       <div class="field"><span class="label">Spel</span>
@@ -444,7 +464,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-04.4<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-04.5<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
