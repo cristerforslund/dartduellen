@@ -25,7 +25,7 @@ Alla filer och båda mapparna måste laddas upp tillsammans.
 
 ## Besöksstatistik
 
-Appen räknar besök anonymt med GoatCounter, utan kakor och utan personuppgifter. Statistiken finns på **https://dartduellen.goatcounter.com** (logga in med ditt GoatCounter-konto). Där syns besök per dag, land, mobil eller dator och varifrån besökarna kom. Under **Events** syns hur många gånger varje spel har startats, till exempel `start-501` och `start-b27`. Besök när appen används utan internet räknas inte.
+Appen räknar besök anonymt med GoatCounter, utan kakor och utan personuppgifter. Statistiken finns på **https://dartduellen.goatcounter.com** (logga in med ditt GoatCounter-konto). Där syns besök per dag, land, mobil eller dator och varifrån besökarna kom. Under **Events** syns hur många gånger varje spel har startats, till exempel `start-501`, `start-b27` och `start-d99s` (99 Darts på 19). Besök när appen används utan internet räknas inte.
 
 ---
 
