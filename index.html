@@ -308,6 +308,10 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
 @media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
 .quick button{background:var(--quick);color:var(--quick-ink)}
+/* 99 Darts: only hits on 20 count, so the score buttons are 0, 20, 40 ... 180. */
+.quick.n20{grid-template-columns:repeat(5,minmax(0,1fr))}
+.disp.n99 .val.ph{visibility:hidden}
+body .pad .quick.n20 button{grid-column:auto;font-size:clamp(26px,4.6vw,42px);padding:clamp(16px,3vw,30px) 0}
 /* Same warm tint on the answer buttons in Bob's 27 and Utgångar and on the Shanghai boxes in JDC. */
 .co .btns button[data-bh],.co .btns button[data-tco],.co .sec[data-tco],.jbox:not(.dbl){background:var(--quick);color:var(--quick-ink)}
 .jbox:not(.dbl) small{color:inherit;opacity:.8}
@@ -430,7 +434,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-03.12<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-04.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -738,7 +742,7 @@ function renderHint(){
 }
 function renderPadMsg(){
   const m=document.querySelector('.disp .msg');if(!m||!S)return;
-  m.textContent=S.phase!=='play'?'':isN()?`Totalt efter: ${S.t.total+(+input||0)}`:S.turn==='you'?`Kvar efter: ${input===''?'–':Math.max((isK()?S.t.rem:S.rem.you)-(+input),0)}`:'Datorn kastar…';
+  m.textContent=S.phase!=='play'?'':isN()?(input===''?'Tryck på poängen för rundan. Bara träffar på 20 räknas.':`Totalt efter: ${S.t.total+(+input||0)}`):S.turn==='you'?`Kvar efter: ${input===''?'–':Math.max((isK()?S.t.rem:S.rem.you)-(+input),0)}`:'Datorn kastar…';
 }
 function renderDisp(){
   const v=document.querySelector('.disp .val');if(!v)return;
@@ -912,7 +916,7 @@ const MODE_NOTES={x01:'Kasta dina tre pilar på riktiga tavlan och skriv in summ
  atd:'Träffa D1, D2 och vidare upp till D20 och sist bull. Tryck Träff eller Miss för varje pil. Försök bli klar på så få pilar som möjligt.',
   c121:'Börja på 121. Du har tre besök, alltså nio pilar, på dig att checka ut på dubbel. Skriv in summan för varje besök, så räknar appen ned. Klarar du det går du upp ett steg. Missar du står du kvar på samma tal.',
  b27:"Börja på 27 poäng. Kasta tre pilar på varje dubbel från D1 till D20 och sist bull. Varje träff ger dubbelns värde. Träffar du ingen av de tre pilarna dras dubbelns värde av. Går poängen under noll är spelet slut. Max 1437 poäng.",
- d99:'Kasta 99 pilar på 20, alltså 33 rundor med tre pilar. Sikta på trippel 20 och skriv in summan för varje runda. Du får totalpoäng, 3-pilssnitt och antal 100+, 140+ och 180.',
+ d99:'Kasta 99 pilar på 20, alltså 33 rundor med tre pilar. Sikta på trippel 20 och tryck på poängen för varje runda. Bara träffar på 20 räknas: singel 20, dubbel 40 och trippel 60. Du får totalpoäng, 3-pilssnitt och antal 100+, 140+ och 180.',
  jdc:'57 pilar i tre delar. Shanghai 10–15 med tre pilar per nummer, sedan en pil på varje dubbel från D1 till D20 och bull, sist Shanghai 15–20. Single, dubbel och trippel på samma nummer i en runda ger 100 i bonus. Varje dubbel ger 50 och bull 100. Max 3380 poäng. Färger: vit 0, lila 150, gul 300, grön 450, blå 600, röd 700 och svart 850.'};
 const isCO=()=>!!S&&S.cfg.start==='co',isATD=()=>!!S&&S.cfg.start==='atd',isJ=()=>!!S&&S.cfg.start==='jdc',isK=()=>!!S&&S.cfg.start==='c121',isB=()=>!!S&&S.cfg.start==='b27',isN=()=>!!S&&S.cfg.start==='d99',isT=()=>isCO()||isATD()||isJ()||isK()||isB()||isN();
 const tLab=i=>i>=ATD.length?'Klar':ATD[i]===25?'Bull':'D'+ATD[i];
@@ -1100,19 +1104,17 @@ function bStats(){const y=S.stats.you;
   return soloTable([['Poäng',S.t.bs],['Klarade dubblar',`${bDone()} av 21`],['Träffar',`${y.tHits} av ${y.tDarts}`],['Träff %',pct(y.tHits,y.tDarts)],['Bästa runda (träffar)',y.tBest]])}
 /* ---- 99 Darts at 20 ---- */
 function nSubmit(){
-  if(input===''){flash('Skriv in summan av dina tre pilar');return}
+  if(input===''){flash('Tryck på poängen för rundan');return}
   const v=parseInt(input,10);
-  if(v>180||IMPOSSIBLE.has(v)){flash(v+' går inte att kasta med tre pilar');return}
+  if(v>180||v%20){input='';renderDisp();flash('Bara träffar på 20 räknas: 0, 20, 40 … 180');return}
   pushUndo(v);input='';addScore('you',v,3);S.t.total+=v;S.t.res.push({v,total:S.t.total});say(String(v));
   if(S.t.round>=S.t.rounds)return finishT();
   S.t.round++;render();
 }
 function nHint(el){el.innerHTML=`<span class="label">Runda ${S.t.round} av ${S.t.rounds} · ${S.t.round*3-2}–${S.t.round*3} av 99 pilar</span><span class="route"><span class="rt">T20</span></span>`}
 function nPad(pad,mine){
-  pad.innerHTML=`<div class="disp"><span class="msg"></span><span class="val ph">0</span></div>
-   <div class="quick">${[26,41,45,60,81,85,100].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>
-   <div class="keys">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}
-   <button data-k="back" aria-label="Radera">⌫</button><button data-k="0">0</button><button class="ok" data-k="ok">OK</button></div>${undoBtn()}`;
+  pad.innerHTML=`<div class="disp n99"><span class="msg"></span><span class="val ph">0</span></div>
+   <div class="quick n20">${[0,20,40,60,80,100,120,140,160,180].map(q=>`<button data-q="${q}">${q}</button>`).join('')}</div>${undoBtn()}`;
   renderDisp();
 }
 function nLog(){
