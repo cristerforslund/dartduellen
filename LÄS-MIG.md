@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-04.6. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-04.7. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 

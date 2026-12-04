@@ -102,6 +102,17 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .pillars li:nth-child(2) b{color:var(--green)}
 .intro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .intro .shead{flex-wrap:nowrap;align-items:flex-start}
+/* Info page: a short guide to each part of the app. */
+#infoView .panel{max-width:820px;margin:0 auto}
+.info{display:grid;gap:22px;line-height:1.5}
+.isec{display:grid;gap:10px}
+.isec h3{margin:0;font-family:var(--f-display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.isec p{margin:0}
+.info dl{margin:0;display:grid;gap:4px 16px}
+.info dt{font-weight:700}
+.info dd{margin:0 0 8px}
+@media (min-width:600px){.info dl{grid-template-columns:150px minmax(0,1fr)}.info dd{margin:0 0 6px}}
+.info a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .intro .quote{margin:0;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}
 
 /* game */
@@ -379,6 +390,7 @@ img{max-width:100%}
     <div class="tools">
       <button class="tbtn" id="btnStats">Statistik</button>
       <button class="tbtn" id="btnAbout" aria-pressed="false">Om</button>
+      <button class="tbtn" id="btnInfo">Info</button>
       <button class="tbtn" id="btnVoice" aria-pressed="true">Uppläsning</button>
       <button class="tbtn" id="btnBoardTgl" hidden aria-pressed="false">Visa tavla</button>
       <button class="tbtn" id="btnUndo" hidden>Ångra</button>
@@ -452,6 +464,54 @@ img{max-width:100%}
     </div>
   </section>
 
+  <section id="infoView" hidden>
+    <div class="panel">
+      <div class="shead"><h2>Info</h2><button class="tbtn" id="btnInfoBack">Tillbaka</button></div>
+      <div class="info">
+        <div class="isec">
+          <h3>Matcher mot datorn</h3>
+          <dl>
+            <dt>301 och 501</dt><dd>Kasta tre pilar på din egen tavla och skriv in summan. Datorn kastar på tavlan i appen. Dubbel ut gäller.</dd>
+            <dt>Cricket</dt><dd>Stäng 20 till 15 och bull med tre märken var. Du matar in varje pil för sig. Träffar på en siffra som du har stängt men inte datorn ger poäng.</dd>
+            <dt>Motståndare</dt><dd>Åtta nivåer, från Nybörjare med cirka 25 i snitt till Världsklass med cirka 105. Datorn kastar med en träffbild som motsvarar nivån.</dd>
+            <dt>Dubbelstatistik</dt><dd>Slå på den i 301 och 501 så får du din dubbelprocent. Appen frågar då hur många pilar du missade på dubbel.</dd>
+          </dl>
+        </div>
+        <div class="isec">
+          <h3>Träning utan motståndare</h3>
+          <dl>
+            <dt>Utgångar</dt><dd>En slumpad utgång per runda och tre pilar på dig. Välj svårighet och antal rundor. Du ser din utgångsprocent.</dd>
+            <dt>121 Checkout</dt><dd>Checka ut 121 på högst nio pilar. Klarar du det går du upp ett steg, annars står du kvar.</dd>
+            <dt>JDC Challenge</dt><dd>57 pilar i tre delar: Shanghai 10–15, en pil på varje dubbel och sist Shanghai 15–20. Max 3380 poäng.</dd>
+            <dt>Bob's 27</dt><dd>Tre pilar på varje dubbel från D1 till bull. Träffar ger poäng och missar drar av. Under noll är spelet slut.</dd>
+            <dt>99 Darts</dt><dd>33 rundor på 20 eller 19 där du siktar på trippeln. Du får trippelprocent, poäng och snitt.</dd>
+          </dl>
+        </div>
+        <div class="isec">
+          <h3>Under spelet</h3>
+          <dl>
+            <dt>Uppläsning</dt><dd>Appen läser upp poängen. Slå av och på med knappen uppe till höger och välj röst på startsidan.</dd>
+            <dt>Visa tavla</dt><dd>Visar datorns pilar på en darttavla. Utan tavlan blir siffrorna större.</dd>
+            <dt>Ångra</dt><dd>Ändrar din senaste inmatning om du har skrivit fel.</dd>
+          </dl>
+        </div>
+        <div class="isec">
+          <h3>Statistik</h3>
+          <dl>
+            <dt>Din utveckling</dt><dd>Startsidan visar dina senaste matcher och hur ditt snitt utvecklas.</dd>
+            <dt>All statistik</dt><dd>Välj spel och period och se dina siffror och utvecklingskurvor. Du kan också skapa en PDF att mejla eller skriva ut.</dd>
+          </dl>
+        </div>
+        <div class="isec">
+          <h3>Din statistik sparas på enheten</h3>
+          <p>Allt sparas bara lokalt i webbläsaren på den enhet du spelar på. Du behöver inget konto och ingenting skickas till någon server. Rensar du webbplatsdata i webbläsaren försvinner statistiken.</p>
+          <p>Vill du ha statistiken på en annan enhet går du till Statistik och väljer <b>Visa QR-kod</b> på enheten där du har spelat. Tryck sedan på <b>Skanna QR-kod</b> i Dartduellen på den andra enheten. Statistiken läggs ihop och inget skrivs över.</p>
+        </div>
+        <p class="note">Har du synpunkter eller förslag på förbättringar? Skriv gärna till <a href="mailto:info@dartduellen.se">info@dartduellen.se</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section id="gameView" class="game" hidden>
     <div class="boardcol">
       <svg class="board" id="board" viewBox="-230 -230 460 460" role="img" aria-label="Darttavla med datorns pilar"></svg>
@@ -468,7 +528,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-04.6<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-04.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -558,7 +618,7 @@ function startMatch(){pendingReplay=null;countStart(gameId(cfg));
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
 }
-function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';$('btnAbout').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
+function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';$('btnAbout').hidden=v!=='setup';$('btnInfo').hidden=v!=='setup';$('infoView').hidden=v!=='info';if(v==='info')window.scrollTo(0,0);if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
 async function requestWake(){try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
 let voiceURI=store.get('dd-voiceuri','');
 function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
@@ -1566,6 +1626,7 @@ function closeIntro(){introSeen=true;store.set('dd-intro',true);setIntro(false)}
 setIntro(!introSeen);
 $('btnAbout').onclick=()=>{if($('intro').hidden){setIntro(true);window.scrollTo({top:0,behavior:'smooth'})}else closeIntro()};
 $('introClose').onclick=closeIntro;
+$('btnInfo').onclick=()=>show('info');$('btnInfoBack').onclick=()=>show('setup');
 $('btnStart').onclick=()=>{closeIntro();startMatch()};
 $('btnStats').onclick=$('btnStats2').onclick=()=>show('stats');$('btnStatsBack').onclick=()=>show('setup');
 $('xfShow').onclick=showQR;$('pdfBtn').onclick=pdfClick;$('pdfName').value=store.get('dd-pdfname','');$('xfScan').onclick=scanQR;
