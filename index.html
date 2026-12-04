@@ -224,6 +224,10 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .sec.danger.armed{background:var(--red);color:var(--on-accent)}
 .chartbox{display:grid;gap:8px}
 .chart{position:relative;width:100%;min-width:0}
+/* 99 Darts: darts left counts down to the right of the score. */
+.rem.nrem{display:flex;justify-content:space-between;align-items:flex-start;gap:.3em}
+.nrem .nleft{color:var(--green);display:flex;flex-direction:column;align-items:flex-end}
+.nrem .nleft small{font-family:var(--f-body);font-size:clamp(11px,.17em,15px);font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-top:.15em}
 /* Quick taps on the pad must not zoom the page on iPad and iPhone. Pinch zoom still works. */
 html,body,button,a,input,select,label{touch-action:manipulation}
 .chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
@@ -440,7 +444,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-04.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-04.3<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -737,8 +741,8 @@ function plCard(who){
   const starter=!isT()&&S.legStarter===who?' ●':'';
   return `${on?`<span class="turnflag">${who==='you'?'Din tur':'Kastar'}</span>`:''}
    <div class="name"><b title="${name}">${name}${starter}</b>${isJ()?gradeBadge(S.t.score[who]):`<span class="legs" aria-label="${S.legsWon[who]} vunna legs">${dots}</span>`}</div>
-   <div class="rem">${isB()?S.t.bs:isN()?S.t.total:isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
-   <div class="meta">${isB()?`<span>Mål <b>${bLab(S.t.step)}</b></span><span>Runda <b>${Math.min(S.t.step+1,21)}/21</b></span><span>Träff <b>${pct(st.tHits,st.tDarts)}</b></span>`:isN()?`<span>Runda <b>${Math.min(S.t.round,33)}/33</b></span><span>Snitt <b>${f1(avg(st))}</b></span>`:isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}<span${typeof S.cfg.start==='number'?' class="pd"':''}>Pilar <b>${S.legDarts[who]}</b></span></div>`;
+   <div class="rem${isN()?' nrem':''}">${isB()?S.t.bs:isN()?`<span>${S.t.total}</span><span class="nleft" aria-label="Pilar kvar">${99-nThrown()-S.pend.length}<small>pilar kvar</small></span>`:isK()?S.t.rem:isJ()?S.t.score[who]:isCO()?S.t.target:isATD()?tLab(S.t.pos[who]):isC()?S.c[who].pts:S.rem[who]}</div>
+   <div class="meta">${isB()?`<span>Mål <b>${bLab(S.t.step)}</b></span><span>Runda <b>${Math.min(S.t.step+1,21)}/21</b></span><span>Träff <b>${pct(st.tHits,st.tDarts)}</b></span>`:isN()?`<span>Runda <b>${Math.min(S.t.round,33)}/33</b></span><span>Snitt <b>${f1(avg(st))}</b></span>`:isK()?`<span>Mål <b>${S.t.target}</b></span><span>Besök <b>${S.t.visit}/3</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isJ()?`<span>Delar <b>${S.t.sec[who].join(' | ')}</b></span><span>Max möjligt <b>${S.t.score[who]+jMaxLeft()}</b></span>`:isCO()?`<span>Runda <b>${S.t.round}/${S.t.rounds}</b></span><span>Lyckade <b>${st.tOk}/${st.tAtt}</b></span>`:isT()?`<span>${isCO()?'Utgång':'Träff'} <b>${isCO()?pct(st.tOk,st.tAtt):pct(st.tHits,st.tDarts)}</b></span>`:isC()?`<span>MPR <b>${f2(mpr(st))}</b></span><span>Senast <b>${last?last.marks+' m':'–'}</b></span>`:`<span>Snitt <b>${f1(avg(st))}</b></span><span>Senast <b>${last?(last.bust?'Bust':last.score):'–'}</b></span>${who==='you'&&S.cfg.dbl?`<span>Dubbel <b>${st.dblAtt?Math.round(st.dblHit/st.dblAtt*100)+' %':'–'}</b></span>`:''}`}${isN()?'':`<span${typeof S.cfg.start==='number'?' class="pd"':''}>Pilar <b>${S.legDarts[who]}</b></span>`}</div>`;
 }
 function routeHTML(rt){return rt.map(d=>`<span class="${d.m===3?'rt':d.m===2?'rd':'rs'}">${d.l}</span>`).join('')}
 function renderHint(){
