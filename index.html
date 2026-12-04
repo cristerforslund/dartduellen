@@ -100,6 +100,8 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .pillars b{font-family:var(--f-display);font-size:22px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;line-height:1}
 .pillars li:nth-child(1) b{color:var(--red)}
 .pillars li:nth-child(2) b{color:var(--green)}
+.intro a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.intro .shead{flex-wrap:nowrap;align-items:flex-start}
 .intro .quote{margin:0;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}
 
 /* game */
@@ -376,6 +378,7 @@ img{max-width:100%}
     <h1 class="brand"><img src="logo.png" alt="Dartduellen: spela, träna, utvecklas" width="1577" height="397"></h1>
     <div class="tools">
       <button class="tbtn" id="btnStats">Statistik</button>
+      <button class="tbtn" id="btnAbout" aria-pressed="false">Om</button>
       <button class="tbtn" id="btnVoice" aria-pressed="true">Uppläsning</button>
       <button class="tbtn" id="btnBoardTgl" hidden aria-pressed="false">Visa tavla</button>
       <button class="tbtn" id="btnUndo" hidden>Ångra</button>
@@ -384,8 +387,8 @@ img{max-width:100%}
   </header>
 
   <section id="setupView" class="setup">
-    <div class="panel intro">
-      <h2>Välkommen till Dartduellen</h2>
+    <div class="panel intro" id="intro" hidden>
+      <div class="shead"><h2>Välkommen till Dartduellen</h2><button class="tbtn" id="introClose">Stäng</button></div>
       <p class="lead">Din väg till bättre dart börjar här. Dartduellen är en gratis träningsapp som du har med dig vid tavlan, för dig som är nybörjare, motionär eller tävlingsspelare.</p>
       <ul class="pillars">
         <li><b>Spela</b><span>Möt en datormotståndare på din nivå i 301, 501 och Cricket.</span></li>
@@ -393,6 +396,7 @@ img{max-width:100%}
         <li><b>Utvecklas</b><span>Följ dina framsteg i statistiken, pass för pass.</span></li>
       </ul>
       <p class="quote">Det handlar inte om att vara bäst från början. Det handlar om att bli bättre än du var igår.</p>
+      <p class="note">Har du synpunkter eller förslag på förbättringar? Skriv gärna till <a href="mailto:info@dartduellen.se">info@dartduellen.se</a>.</p>
     </div>
     <div class="panel">
       <h2>Ny match mot datorn</h2>
@@ -464,7 +468,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-04.5<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-04.6<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -554,7 +558,7 @@ function startMatch(){pendingReplay=null;countStart(gameId(cfg));
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
 }
-function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
+function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';$('btnAbout').hidden=v!=='setup';if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
 async function requestWake(){try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
 let voiceURI=store.get('dd-voiceuri','');
 function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
@@ -1555,7 +1559,14 @@ function renderSetup(){
 }
 function bindSeg(id,keyName,num){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg[keyName]=num&&!isNaN(+b.dataset.v)?+b.dataset.v:b.dataset.v;store.set('dd-cfg',cfg);renderSetup()})}
 bindSeg('optStart','start',1);bindSeg('optLegs','legs',1);bindSeg('optFirst','first',0);bindSeg('optLevel','level',1);bindSeg('optStart2','start',1);bindSeg('optRange','range',0);bindSeg('optRounds','rounds',1);bindSeg('optNum','dn',1);$('optDbl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg.dbl=b.dataset.v==='1';store.set('dd-cfg',cfg);renderSetup()});
-$('btnStart').onclick=startMatch;
+// Welcome text: shown by itself only to new users (no saved games, never closed). Otherwise it opens with the "Om" button.
+let introSeen=store.get('dd-intro',false)||store.get('dd-hist',[]).length>0;
+function setIntro(open){$('intro').hidden=!open;$('btnAbout').setAttribute('aria-pressed',String(open))}
+function closeIntro(){introSeen=true;store.set('dd-intro',true);setIntro(false)}
+setIntro(!introSeen);
+$('btnAbout').onclick=()=>{if($('intro').hidden){setIntro(true);window.scrollTo({top:0,behavior:'smooth'})}else closeIntro()};
+$('introClose').onclick=closeIntro;
+$('btnStart').onclick=()=>{closeIntro();startMatch()};
 $('btnStats').onclick=$('btnStats2').onclick=()=>show('stats');$('btnStatsBack').onclick=()=>show('setup');
 $('xfShow').onclick=showQR;$('pdfBtn').onclick=pdfClick;$('pdfName').value=store.get('dd-pdfname','');$('xfScan').onclick=scanQR;
 $('statsBody').addEventListener('click',statsClick);$('statsBody').addEventListener('change',statsChange);
