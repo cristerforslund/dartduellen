@@ -371,12 +371,6 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
   body.noboard .quick button{padding:clamp(10px,min(1.8vw,.9vh),18px) 0}
   body.noboard .keys button{font-size:clamp(28px,min(4.6vw,3vh),42px);padding:clamp(13px,min(2.4vw,1.15vh),24px) 0}
 }
-@media (prefers-reduced-motion:reduce){.disp.err{animation:none}.dart circle.hit{animation:none}}
-</style>
-<style>
-:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;-webkit-text-size-adjust:100%}
-img{max-width:100%}
 /* Training Academy: weekly plan, 8 Week Challenge, benchmark and coach. */
 .acad .wide{grid-column:1/-1}
 .acol{display:grid;gap:18px;align-content:start;min-width:0}
@@ -434,6 +428,12 @@ img{max-width:100%}
 .stats.rep td,.stats.rep th{padding:6px 3px}
 .acad .road{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5}
 .acad .quote{margin:0;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){.disp.err{animation:none}.dart circle.hit{animation:none}}
+</style>
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;-webkit-text-size-adjust:100%}
+img{max-width:100%}
 .updbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:var(--ink);color:var(--bg);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:600}
 .updbar button{background:var(--green);color:var(--on-accent);border:0;border-radius:8px;padding:9px 14px;font-weight:700}
@@ -600,7 +600,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-05.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-05.3<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
