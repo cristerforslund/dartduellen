@@ -516,7 +516,7 @@ img{max-width:100%}
       </div>
       <div class="xfer">
         <h3>Flytta statistik till en annan enhet</h3>
-        <p class="note">Visa QR-koden på enheten där du spelar och skanna den med Dartduellen på den andra enheten, till exempel din telefon. Statistiken läggs ihop och inget skrivs över.</p>
+        <p class="note">Visa QR-koden på enheten där du spelar och skanna den med Dartduellen på den andra enheten, till exempel din telefon. Statistiken läggs ihop och inget skrivs över. Din träningsplan och 8 Week Challenge följer med.</p>
         <div class="cardbtns"><button class="sec" id="xfShow">Visa QR-kod</button><button class="sec" id="xfScan">Skanna QR-kod</button></div>
       </div>
     </div>
@@ -556,6 +556,7 @@ img{max-width:100%}
             <dt>Benchmark</dt><dd>Fem tester, 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout, som du gör vecka 1, 4 och 8. Appen jämför snittet för varje vecka.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
             <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu.</dd>
+            <dt>Flera enheter</dt><dd>Tränar du på flera enheter tar du med planen och resultaten med en QR-kod, under Academy eller Statistik.</dd>
           </dl>
         </div>
         <div class="isec">
@@ -576,7 +577,7 @@ img{max-width:100%}
         <div class="isec">
           <h3>Din statistik sparas på enheten</h3>
           <p>Allt sparas bara lokalt i webbläsaren på den enhet du spelar på. Du behöver inget konto och ingenting skickas till någon server. Rensar du webbplatsdata i webbläsaren försvinner statistiken.</p>
-          <p>Vill du ha statistiken på en annan enhet går du till Statistik och väljer <b>Visa QR-kod</b> på enheten där du har spelat. Tryck sedan på <b>Skanna QR-kod</b> i Dartduellen på den andra enheten. Statistiken läggs ihop och inget skrivs över.</p>
+          <p>Vill du ha statistiken på en annan enhet går du till Statistik och väljer <b>Visa QR-kod</b> på enheten där du har spelat. Tryck sedan på <b>Skanna QR-kod</b> i Dartduellen på den andra enheten. Statistiken läggs ihop och inget skrivs över. Din träningsplan och 8 Week Challenge följer med. Det går också att göra under Academy.</p>
         </div>
         <p class="note">Har du synpunkter eller förslag på förbättringar? Skriv gärna till <a href="mailto:info@dartduellen.se">info@dartduellen.se</a>.</p>
       </div>
@@ -599,7 +600,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-05.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-05.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1502,8 +1503,21 @@ function mergeHist(inc){
   h.sort((a,b)=>b.t-a.t);store.set('dd-hist',h.slice(0,2000));
   return {add,dup:(Array.isArray(inc)?inc.length:0)-add-bad};
 }
+// Training plan: the newest ambition choice wins. A challenge is taken over if this device has none; if both have one, the most recently started is kept.
+function mergePlan(inc){
+  if(!inc||typeof inc!=='object')return '';
+  const okT=t=>isFinite(t)&&t>1.6e12&&t<Date.now()+864e5,msg=[];
+  const ch=inc.ch&&okT(inc.ch.start)?{start:+inc.ch.start}:null,iat=okT(inc.at)?+inc.at:0;
+  const past=new Set([...(plan.past||[]),...(Array.isArray(inc.past)?inc.past.filter(okT).map(Number):[])]);
+  if(AMB[inc.amb]&&inc.amb!==plan.amb&&iat>(plan.at||0)){plan.amb=inc.amb;msg.push('Träningsambitionen är nu '+AMB[inc.amb].name+'.')}
+  if(ch&&(!plan.ch||ch.start>plan.ch.start)){if(plan.ch)past.add(plan.ch.start);plan.ch=ch;msg.push('8 Week Challenge som startade '+fmtD(ch.start)+' följde med.')}
+  else if(ch&&plan.ch&&ch.start<plan.ch.start)past.add(ch.start);
+  if(plan.ch)past.delete(plan.ch.start);
+  plan.past=[...past].sort((a,b)=>a-b).slice(-20);plan.at=Math.max(plan.at||0,iat);store.set('dd-plan',plan);
+  return msg.join(' ');
+}
 async function packData(){
-  let bytes=new TextEncoder().encode(JSON.stringify({v:1,h:store.get('dd-hist',[])})),z=0;
+  let bytes=new TextEncoder().encode(JSON.stringify({v:1,h:store.get('dd-hist',[]),p:store.get('dd-plan',null)})),z=0;
   if(window.CompressionStream){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z=1}catch(e){}}
   let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);
   return {z,b64:btoa(bin)};
@@ -1518,12 +1532,12 @@ function xfStop(){clearInterval(XF.timer);XF.timer=null;clearTimeout(XF.poll);XF
 function xfClose(){xfStop();$('ov').hidden=true}
 async function showQR(){
   const h=store.get('dd-hist',[]);
-  if(!h.length){xfCard(`<div><span class="label">Flytta statistik</span><h2>Ingen statistik än</h2><p class="note">Spela ett pass på den här enheten först, så finns det något att flytta.</p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);return}
+  if(!h.length&&!plan.ch){xfCard(`<div><span class="label">Flytta statistik</span><h2>Ingen statistik än</h2><p class="note">Spela ett pass på den här enheten först, så finns det något att flytta.</p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);return}
   if(typeof qrcode!=='function'){xfCard(`<div><span class="label">Flytta statistik</span><h2>QR-koden kunde inte skapas</h2><p class="note">Öppna appen med internet en gång och försök igen.</p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);return}
   const {z,b64}=await packData(),id=Math.random().toString(36).slice(2,7),CH=600,n=Math.max(1,Math.ceil(b64.length/CH));
   XF.frames=Array.from({length:n},(_,i)=>`DD2|${id}|${i+1}|${n}|${z}|${b64.slice(i*CH,(i+1)*CH)}`);
-  xfCard(`<div><span class="label">Flytta statistik · ${h.length} pass</span><h2>Skanna med den andra enheten</h2>
-    <p class="note">Öppna Dartduellen på den andra enheten, gå till <b>Statistik</b> och tryck <b>Skanna QR-kod</b>. Rikta kameran mot koden${n>1?' tills alla bilder är inlästa':''}.</p></div>
+  xfCard(`<div><span class="label">Flytta statistik · ${h.length} pass${plan.ch?' · träningsplan':''}</span><h2>Skanna med den andra enheten</h2>
+    <p class="note">Öppna Dartduellen på den andra enheten, gå till <b>Statistik</b> eller <b>Academy</b> och tryck <b>Skanna QR-kod</b>. Rikta kameran mot koden${n>1?' tills alla bilder är inlästa':''}.</p></div>
     <div class="qrbox" id="qrImg" role="img" aria-label="QR-kod med statistik"></div>
     <p class="note qrstep">${n>1?`Bild <b id="qrI">1</b> av ${n}. Koderna byts automatiskt.`:'En bild.'}</p>
     <div class="cardbtns"><button class="go" id="xfDone">Klar</button></div>`);
@@ -1558,12 +1572,13 @@ function xfFrame(d){
 }
 async function xfFinish(z,b64){
   let txt;
-  try{const data=await unpackData(z,b64),r=mergeHist(data&&data.h);
-    txt=r.add?`${r.add} ${r.add===1?'nytt pass':'nya pass'} har lagts till.${r.dup>0?` ${r.dup} fanns redan och hoppades över.`:''}`:'Allt fanns redan på den här enheten. Inget behövde läggas till.'}
+  try{const data=await unpackData(z,b64),r=mergeHist(data&&data.h),pm=mergePlan(data&&data.p);
+    txt=(r.add?`${r.add} ${r.add===1?'nytt pass':'nya pass'} har lagts till.${r.dup>0?` ${r.dup} fanns redan och hoppades över.`:''}`:pm?'All statistik fanns redan på den här enheten.':'Allt fanns redan på den här enheten. Inget behövde läggas till.')+(pm?' '+pm:'')}
   catch(e){txt='Överföringen gick inte att läsa. Försök igen.'}
   xfCard(`<div><span class="label">Flytta statistik</span><h2 class="win">Klart</h2><p class="note" id="xfRes"></p></div><div class="cardbtns"><button class="go" id="xfDone">Stäng</button></div>`);
   $('xfRes').textContent=txt;
   if(!$('statsView').hidden)renderStats();
+  if(!$('academyView').hidden)renderAcademy();
 }
 
 /* ---- statistics as PDF ---- */
@@ -1668,6 +1683,7 @@ async function pdfClick(){
 // Everything here builds on the existing exercises and dd-hist. The plan itself is stored in dd-plan.
 let plan=Object.assign({amb:'club',ch:null,past:[]},store.get('dd-plan',{}));
 let acadRet=false,chArm=0;
+function savePlan(){plan.at=Date.now();store.set('dd-plan',plan)}
 const DAY=864e5,WD=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
 const AMB={pub:{name:'Motionären',d:'För dig som vill komma igång och träna lite varje vecka.',days:[0,3,6],n:1,f:.75},
   club:{name:'Klubbspelaren',d:'För dig som spelar regelbundet och vill se en tydlig utveckling.',days:[0,1,3,4,6],n:1,f:1},
@@ -1817,6 +1833,9 @@ function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(D
     <p class="note">Ett pass bockas av när du har spelat övningen samma dag. Motståndare och antal legs i matcherna väljer du på startsidan.</p></div>
    ${coachHTML(X)}</div>
    <div class="acol">${challengeHTML(X)}</div>
+   <div class="panel wide"><div class="shead"><h2>Träna på flera enheter</h2></div>
+    <p class="note">Ta med träningsplanen, din 8 Week Challenge och alla resultat till en annan enhet, till exempel från iPaden vid tavlan till telefonen. Visa QR-koden på enheten du har tränat på och skanna den med Dartduellen på den andra. Statistiken läggs ihop och inget skrivs över. Gör det gärna efter varje träningspass, så har du samma läge på båda enheterna.</p>
+    <div class="cardbtns"><button class="sec" data-xfshow>Visa QR-kod</button><button class="sec" data-xfscan>Skanna QR-kod</button></div></div>
    <div class="panel wide"><div class="shead"><h2>Din väg till bättre dart</h2></div>
     <p class="lead">Vill du bli en bättre dartspelare räcker det inte att bara kasta fler pilar. Du behöver träna med ett syfte. Med korta, fokuserade träningspass, regelbundna tester och uppföljning ser du hur dina färdigheter förändras över tid.</p>
     <ol class="road"><li>Analysera ditt nuläge.</li><li>Sätt dina individuella mål.</li><li>Följ ditt träningsprogram.</li><li>Mät dina framsteg.</li><li>Utveckla dina svagheter.</li><li>Utmana dig själv på nytt.</li></ol>
@@ -1835,10 +1854,12 @@ function runPass(id,k){const p=P(id,ctx());if(!p)return;const a=p.alts[k]||p.alt
 function acadClick(e){const b=e.target.closest('button');if(!b)return;
   if(b.dataset.run)return runPass(b.dataset.run,+b.dataset.alt||0);
   if(b.dataset.open!=null)return show('academy');
+  if(b.dataset.xfshow!=null)return showQR();
+  if(b.dataset.xfscan!=null)return scanQR();
   if(b.dataset.back!=null)return show('setup');
-  if(b.dataset.amb){plan.amb=b.dataset.amb;store.set('dd-plan',plan);return renderAcademy()}
-  if(b.dataset.chstart!=null||b.dataset.chnew!=null){if(plan.ch)plan.past=[...(plan.past||[]),plan.ch.start].slice(-20);plan.ch={start:d0(Date.now())};chArm=0;store.set('dd-plan',plan);renderAcademy();window.scrollTo(0,0);return}
-  if(b.dataset.chstop!=null){if(chArm&&Date.now()-chArm<4000){plan.ch=null;chArm=0;store.set('dd-plan',plan)}else{chArm=Date.now();setTimeout(()=>{if(!$('academyView').hidden)renderAcademy()},4100)}return renderAcademy()}
+  if(b.dataset.amb){plan.amb=b.dataset.amb;savePlan();return renderAcademy()}
+  if(b.dataset.chstart!=null||b.dataset.chnew!=null){if(plan.ch)plan.past=[...(plan.past||[]),plan.ch.start].slice(-20);plan.ch={start:d0(Date.now())};chArm=0;savePlan();renderAcademy();window.scrollTo(0,0);return}
+  if(b.dataset.chstop!=null){if(chArm&&Date.now()-chArm<4000){plan.ch=null;chArm=0;savePlan()}else{chArm=Date.now();setTimeout(()=>{if(!$('academyView').hidden)renderAcademy()},4100)}return renderAcademy()}
 }
 $('academyView').addEventListener('click',acadClick);$('acadHome').addEventListener('click',acadClick);
 
