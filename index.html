@@ -377,6 +377,63 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0;-webkit-text-size-adjust:100%}
 img{max-width:100%}
+/* Training Academy: weekly plan, 8 Week Challenge, benchmark and coach. */
+.acad .wide{grid-column:1/-1}
+.acol{display:grid;gap:18px;align-content:start;min-width:0}
+.acadhome{grid-column:1/-1;gap:12px}
+.acad .lead{margin:0;font-size:16px;line-height:1.55;max-width:70ch}
+.acad h3,.acadhome h3{margin:0;font-family:var(--f-display);font-size:20px;text-transform:uppercase;letter-spacing:.02em}
+.ambdesc{display:grid;gap:4px}
+.ambfacts{display:flex;gap:18px;flex-wrap:wrap}
+.ambfacts div{display:grid}
+.ambfacts b{font-family:var(--f-display);font-size:28px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+.week{display:grid}
+.day{display:grid;grid-template-columns:118px minmax(0,1fr);gap:6px 12px;padding:10px 8px;border-bottom:1px solid var(--line);align-items:start}
+.day:last-child{border-bottom:0}
+.day.today{background:var(--raised);border:1.5px solid var(--ink);border-radius:12px}
+.day .dh{display:grid;gap:2px}
+.day .dh b{font-family:var(--f-display);font-size:19px;font-weight:700;text-transform:uppercase;line-height:1.1}
+.day.restd .dh b,.day.restd .dp{color:var(--muted)}
+@media (max-width:520px){.day{grid-template-columns:minmax(0,1fr)}}
+.dp{display:grid;gap:8px;min-width:0}
+.ps{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.ps .pn{flex:1 1 140px;min-width:0;line-height:1.35}
+.ps .pn small{display:block;font-size:12px;color:var(--muted)}
+.ps .tbtn{font-weight:600;padding:7px 12px}
+.ck{width:22px;height:22px;border-radius:50%;border:2px solid var(--bline);display:inline-grid;place-items:center;font-size:12px;font-weight:800;flex:none;color:transparent}
+.ps.done .ck{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.ps.done .pn{color:var(--muted)}
+.wsum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.prog{height:8px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--green);border-radius:99px}
+.wks{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:wk}
+.wks li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.wks li:last-child{border-bottom:0}
+.wks li .wn{font-family:var(--f-display);font-size:20px;font-weight:700;text-align:center;border-radius:8px;line-height:1.3}
+.wks li.cur .wn{background:var(--red);color:var(--on-accent)}
+.wks li.past{color:var(--muted)}
+.wks li .bm{font-size:11px;font-weight:700;letter-spacing:.05em;border:1px solid var(--line);border-radius:999px;padding:1px 7px;color:var(--muted)}
+.focus{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.focus b.ft{font-family:var(--f-display);font-size:22px;font-weight:700;text-transform:uppercase;line-height:1.1}
+.coach{display:grid;gap:10px}
+.crec{background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:8px}
+.crec .ch{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.crec .ch b{font-family:var(--f-display);font-size:20px;font-weight:700;text-transform:uppercase}
+.crec .prio{font-size:11px;font-weight:700;letter-spacing:.05em;border-radius:999px;padding:2px 8px;background:var(--red);color:var(--on-accent)}
+.crec .prio.ok{background:var(--green)}
+.crec .cardbtns button{flex:0 1 auto}
+.ctests{display:flex;gap:6px;flex-wrap:wrap}
+.ctests span{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;background:var(--raised)}
+.ctests span.on{background:var(--green);border-color:var(--green);color:var(--on-accent)}
+.rep td .sub{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.rep td.up,.rep td.dn,.rep td:last-child{white-space:nowrap}
+.rep td.up{color:var(--green);font-weight:700}
+.rep td.dn{color:var(--red);font-weight:700}
+.tscroll.rep{max-height:none}
+.stats.rep{font-size:14px}
+.stats.rep td,.stats.rep th{padding:6px 3px}
+.acad .road{margin:0;padding-left:20px;display:grid;gap:4px;line-height:1.5}
+.acad .quote{margin:0;font-family:var(--f-display);font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}
 .updbar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;
   background:var(--ink);color:var(--bg);padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));font-weight:600}
 .updbar button{background:var(--green);color:var(--on-accent);border:0;border-radius:8px;padding:9px 14px;font-weight:700}
@@ -389,6 +446,7 @@ img{max-width:100%}
     <h1 class="brand"><img src="logo.png" alt="Dartduellen: spela, träna, utvecklas" width="1577" height="397"></h1>
     <div class="tools">
       <button class="tbtn" id="btnStats">Statistik</button>
+      <button class="tbtn" id="btnAcad">Academy</button>
       <button class="tbtn" id="btnInfo">Info</button>
       <button class="tbtn" id="btnVoice" aria-pressed="true">Uppläsning</button>
       <button class="tbtn" id="btnBoardTgl" hidden aria-pressed="false">Visa tavla</button>
@@ -409,6 +467,7 @@ img{max-width:100%}
       <p class="quote">Det handlar inte om att vara bäst från början. Det handlar om att bli bättre än du var igår.</p>
       <p class="note">Du hittar den här texten och en guide till appen under Info. Har du synpunkter eller förslag på förbättringar? Skriv gärna till <a href="mailto:info@dartduellen.se">info@dartduellen.se</a>.</p>
     </div>
+    <div class="panel acadhome" id="acadHome"></div>
     <div class="panel">
       <h2>Ny match mot datorn</h2>
       <div class="field"><span class="label">Spel</span>
@@ -463,6 +522,8 @@ img{max-width:100%}
     </div>
   </section>
 
+  <section id="academyView" class="setup acad" hidden></section>
+
   <section id="infoView" hidden>
     <div class="panel">
       <div class="shead"><h2>Info</h2><button class="tbtn" id="btnInfoBack">Tillbaka</button></div>
@@ -485,6 +546,16 @@ img{max-width:100%}
             <dt>JDC Challenge</dt><dd>57 pilar i tre delar: Shanghai 10–15, en pil på varje dubbel och sist Shanghai 15–20. Max 3380 poäng.</dd>
             <dt>Bob's 27</dt><dd>Tre pilar på varje dubbel från D1 till bull. Träffar ger poäng och missar drar av. Under noll är spelet slut.</dd>
             <dt>99 Darts</dt><dd>33 rundor på 20 eller 19 där du siktar på trippeln. Du får trippelprocent, poäng och snitt.</dd>
+          </dl>
+        </div>
+        <div class="isec">
+          <h3>Training Academy</h3>
+          <dl>
+            <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
+            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Du följer veckoschemat och lägger extra vikt vid veckans fokus.</dd>
+            <dt>Benchmark</dt><dd>Fem tester, 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout, som du gör vecka 1, 4 och 8. Appen jämför snittet för varje vecka.</dd>
+            <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
+            <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu.</dd>
           </dl>
         </div>
         <div class="isec">
@@ -528,7 +599,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-04.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-05.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -618,7 +689,7 @@ function startMatch(){pendingReplay=null;countStart(gameId(cfg));
   show('game');requestWake();render();
   if(S.turn==='cpu')cpuTurn();
 }
-function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';$('btnInfo').hidden=v!=='setup';$('infoView').hidden=v!=='info';if(v==='info')window.scrollTo(0,0);if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
+function show(v){document.body.dataset.view=v;if(v!=='game'){document.body.classList.remove('noboard','crk');$('btnBoardTgl').hidden=true}$('setupView').hidden=v!=='setup';$('statsView').hidden=v!=='stats';$('btnStats').hidden=v!=='setup';$('btnInfo').hidden=v!=='setup';$('infoView').hidden=v!=='info';$('btnAcad').hidden=v!=='setup';$('academyView').hidden=v!=='academy';if(v==='info'||v==='academy')window.scrollTo(0,0);if(v==='academy')renderAcademy();if(v!=='game'&&v!=='academy')acadRet=false;if(v==='stats'){delArm=0;renderStats()}$('gameView').hidden=v!=='game';$('btnUndo').hidden=v!=='game';$('btnQuit').hidden=v!=='game';if(v==='setup')renderSetup();}
 async function requestWake(){try{if(navigator.wakeLock)wakeLock=await navigator.wakeLock.request('screen')}catch(e){}}
 let voiceURI=store.get('dd-voiceuri','');
 function voices(){try{return speechSynthesis.getVoices()||[]}catch(e){return []}}
@@ -894,7 +965,7 @@ function showOverlay(){if(isT())return showOverlayT();
   const head=m?(w?'Du vann matchen!':'Datorn vann matchen'):(w?'Du vann legget':'Datorn tog legget');
   $('ovCard').innerHTML=`<div><span class="label">${m?'Matchen är slut':'Leg '+S.legNo} · ${S.legsWon.you}–${S.legsWon.cpu}</span><h2 class="${w?'win':'loss'}">${head}</h2>
     <p class="note">${w?'Du':'Datorn'} ${isC()?'stängde allt':'checkade ut'} på ${S.lastLegDarts} pilar.</p></div>${statsTable()}
-    <div class="cardbtns">${m?`<button class="go" id="ovRematch">Revansch</button><button class="sec" id="ovHome">Till start</button>`:`<button class="go" id="ovNext">Nästa leg</button>`}
+    <div class="cardbtns">${m?`<button class="go" id="ovRematch">Revansch</button><button class="sec" id="ovHome">${acadRet?'Till Academy':'Till start'}</button>`:`<button class="go" id="ovNext">Nästa leg</button>`}
     ${undoStack.length&&w?`<button class="sec" id="ovUndo">Ångra sista rundan</button>`:''}</div>`;
   $('ov').hidden=false;
   setTimeout(()=>{const b=$('ovNext')||$('ovRematch');b&&b.focus()},50);
@@ -1101,7 +1172,7 @@ function showOverlayT(){
   const lbl=isB()?"Bob's 27 · max 1437 poäng":isN()?`99 Darts på ${dnum()} · 33 rundor`:isK()?`121 Checkout Challenge · ${S.t.rounds} försök`:isJ()?'JDC Challenge · max 3380 poäng':isCO()?`Utgångar ${S.cfg.range.replace('-','–')} · ${S.t.rounds} rundor`:'Runt dubblarna';
   const head=isB()?(S.t.out?`Under noll på ${bLab(S.t.step-1)}`:`${S.t.bs} poäng`):isN()?`${S.t.cnt[3]} ${S.t.cnt[3]===1?'trippel':'tripplar'} · ${S.t.total} poäng`:isK()?(S.t.best?`Högsta utgång ${S.t.best}`:'Ingen utgång'):isJ()?`${S.t.score.you} poäng`:isCO()?`${y.tOk} av ${y.tAtt} utgångar`:`Klar på ${y.tDarts} pilar`;
   $('ovCard').innerHTML=`<div><span class="label">${lbl}</span><h2 class="win">${head}</h2>${isJ()?`<div class="gline">${gradeBadge(S.t.score.you,true)}<span class="muted">${nextTxt(S.t.score.you)}</span></div>`:''}<p class="note">${S.tPB||''}</p></div>${tStats()}
-   <div class="cardbtns"><button class="go" id="ovRematch">Kör igen</button><button class="sec" id="ovHome">Till start</button>${undoStack.length?'<button class="sec" id="ovUndo">Ångra sista rundan</button>':''}</div>`;
+   <div class="cardbtns"><button class="go" id="ovRematch">Kör igen</button><button class="sec" id="ovHome">${acadRet?'Till Academy':'Till start'}</button>${undoStack.length?'<button class="sec" id="ovUndo">Ångra sista rundan</button>':''}</div>`;
   $('ov').hidden=false;setTimeout(()=>{const b=$('ovRematch');b&&b.focus()},50);
 }
 function hWon(x){return x.w?x.w==='you':x.you>x.cpu}
@@ -1593,6 +1664,184 @@ async function pdfClick(){
   setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},10000);msg.textContent='PDF:en har laddats ned.';
 }
 
+/* ---- Training Academy ---- */
+// Everything here builds on the existing exercises and dd-hist. The plan itself is stored in dd-plan.
+let plan=Object.assign({amb:'club',ch:null,past:[]},store.get('dd-plan',{}));
+let acadRet=false,chArm=0;
+const DAY=864e5,WD=['Måndag','Tisdag','Onsdag','Torsdag','Fredag','Lördag','Söndag'];
+const AMB={pub:{name:'Motionären',d:'För dig som vill komma igång och träna lite varje vecka.',days:[0,3,6],n:1,f:.75},
+  club:{name:'Klubbspelaren',d:'För dig som spelar regelbundet och vill se en tydlig utveckling.',days:[0,1,3,4,6],n:1,f:1},
+  comp:{name:'Tävlingsspelaren',d:'För dig som satsar fullt och vill köra två pass per träningsdag, med 5–10 minuters paus mellan passen.',days:[0,1,3,4,6],n:2,f:1.25}};
+const amb=()=>AMB[plan.amb]||AMB.club;
+const DAYS=[{f:'Scoring',goal:'Öka trepilssnittet och minska antalet låga rundor.',p:['s20','s19']},
+  {f:'Dubblar',goal:'Förbättra träffsäkerheten på dubblar.',p:['b27','coLow']},
+  {rest:'Vilodag'},
+  {f:'Checkout',goal:'Bli säkrare på att välja och genomföra utgångar.',p:['coInd','c121']},
+  {f:'Matchträning',goal:'Omsätt det du tränat i matchsituationer.',p:['m501','m301c']},
+  {rest:'Vilodag eller tävlingsspel'},
+  {f:'Veckotest',goal:'Mät utvecklingen och planera nästa vecka.',p:['jdc','weak']}];
+const CO4=['2-40','41-80','81-120','121-170'],CO_NEED=[50,40,30];
+const coRng=r=>r.replace('-','–');
+const isG=(...g)=>x=>g.includes(String(x.g));
+const coIn=(...r)=>x=>x.g==='co'&&r.includes(x.r);
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+// The checkout range that fits the player: the first range where the last three sessions are below the target success rate.
+function coLevel(h){for(let i=0;i<3;i++){const l=h.filter(coIn(CO4[i])).slice(0,3);if(!l.length||mean(l.map(x=>x.ya))<CO_NEED[i])return CO4[i]}return CO4[3]}
+const one=(lab,c)=>[{lab,cfg:c}];
+function P(id,X){
+  const co=r=>({lab:'Utgångar '+coRng(r),alts:one('Starta',{start:'co',range:r,rounds:20}),m:coIn(r)});
+  switch(id){
+    case 's20':return {lab:'99 Darts – 20',alts:one('Starta',{start:'d99',dn:20}),m:isG('d99')};
+    case 's19':return {lab:'99 Darts – 19',alts:one('Starta',{start:'d99',dn:19}),m:isG('d99s')};
+    case 'b27':return {lab:"Bob's 27",alts:one('Starta',{start:'b27'}),m:isG('b27')};
+    case 'coLow':return {lab:'Utgångar 2–40 och 41–80',sub:'20 rundor, välj en av dem eller kör båda',alts:[{lab:'2–40',cfg:{start:'co',range:'2-40',rounds:20}},{lab:'41–80',cfg:{start:'co',range:'41-80',rounds:20}}],m:coIn('2-40','41-80')};
+    case 'coInd':{const r=coLevel(X.h);return {lab:'Utgångar '+coRng(r),sub:'Din nivå just nu, efter dina senaste resultat',alts:one('Starta',{start:'co',range:r,rounds:20}),m:isG('co')}}
+    case 'co3':return co('81-120');
+    case 'co4':return co('121-170');
+    case 'c121':return {lab:'121 Checkout',sub:'20 försök',alts:one('Starta',{start:'c121',rounds:20}),m:isG('c121')};
+    case 'm501':return {lab:'501 mot datorn',sub:'Mot '+LEVELS[cfg.level].name,alts:one('Starta',{start:501}),m:isG('501')};
+    case 'm301c':return {lab:'301 eller Cricket mot datorn',sub:'Mot '+LEVELS[cfg.level].name,alts:[{lab:'301',cfg:{start:301}},{lab:'Cricket',cfg:{start:'cricket'}}],m:isG('301','cricket')};
+    case 'cric':return {lab:'Cricket mot datorn',alts:one('Starta',{start:'cricket'}),m:isG('cricket')};
+    case 'jdc':return {lab:'JDC Challenge',alts:one('Starta',{start:'jdc'}),m:isG('jdc')};
+    case 'weak':{const w=X.C.weak,p=P(w.pass[0],X);return {...p,lab:'Ditt utvecklingsområde: '+w.short,sub:p.lab+(p.sub?' · '+p.sub:'')}}
+  }
+}
+// Rule based coach. Each area is compared with a guide value for the chosen ambition; the lowest ratio is the biggest need.
+function coach(h){
+  const f=amb().f,out=[],last=(fn,n=10)=>h.filter(fn).slice(0,n);
+  const part=(l,v,t,fm,what)=>l.length?{r:Math.min(2,mean(l.map(v))/t),t:`${what} ${fm(mean(l.map(v)))}, riktvärde ${fm(t)}`}:null;
+  const R0=v=>String(Math.round(v)),PC=v=>Math.round(v)+' %';
+  const add=(id,short,lab,pass,parts)=>{parts=parts.filter(Boolean);out.push(parts.length?{id,short,lab,pass,r:Math.min(...parts.map(p=>p.r)),txt:parts.map(p=>p.t).join(' · ')}:{id,short,lab,pass,none:true})};
+  const x01=last(x=>isX01(String(x.g))&&x.w!=='solo');
+  let cons=null;if(x01.length>=5){const v=x01.map(x=>x.ya),m=mean(v),sd=Math.sqrt(mean(v.map(a=>(a-m)**2)));if(m&&sd/m>.2)cons={r:.85,t:'Ojämnt snitt mellan matcherna'}}
+  add('score','Scoring','Lågt eller ojämnt trepilssnitt',['s20','s19'],[part(x01,x=>x.ya,Math.round(45*f),R0,'3-pilssnitt i match'),part(last(x=>x.g==='d99'&&x.n!=null,5),x=>x.n,Math.round(15*f),R0,'T20 i 99 Darts'),part(last(x=>x.g==='d99s'&&x.n!=null,5),x=>x.n,Math.round(13*f),R0,'T19 i 99 Darts'),cons]);
+  const dl=x01.filter(x=>x.da);let dp=null;if(dl.length){const da=dl.reduce((a,x)=>a+x.da,0),dh=dl.reduce((a,x)=>a+x.dh,0);dp={r:Math.min(2,dh/da*100/Math.round(30*f)),t:`Dubbel % i match ${Math.round(dh/da*100)} %, riktvärde ${Math.round(30*f)} %`}}
+  add('dbl','Dubblar','Låg träffprocent på dubblar',['b27'],[part(last(isG('b27'),5),x=>x.you,Math.round(250*f),R0,"Bob's 27"),dp]);
+  add('coS','Korta utgångar','Korta utgångar',['coLow'],[part(last(coIn('2-40'),5),x=>x.ya,Math.round(50*f),PC,'Utgångar 2–40'),part(last(coIn('41-80'),5),x=>x.ya,Math.round(35*f),PC,'Utgångar 41–80')]);
+  add('coM','Kombinationsutgångar','Kombinationsutgångar',['co3'],[part(last(coIn('81-120'),5),x=>x.ya,Math.round(20*f),PC,'Utgångar 81–120')]);
+  add('coH','Höga utgångar','Höga utgångar',['co4'],[part(last(coIn('121-170'),5),x=>x.ya,Math.round(8*f),PC,'Utgångar 121–170')]);
+  add('k121','Utgång på få pilar','Utgång med begränsat antal pilar',['c121'],[part(last(isG('c121'),5),x=>x.ya,Math.round(35*f),PC,'Lyckade i 121 Checkout')]);
+  add('field','Precision','Träffa olika fält',['jdc','cric'],[part(last(isG('jdc'),5),x=>x.you,Math.round(450*f),R0,'JDC Challenge'),part(last(isG('cricket')),x=>x.ya,+(1.8*f).toFixed(2),f2,'MPR i Cricket')]);
+  const tr=out.filter(a=>!a.none),trAvg=tr.length?mean(tr.map(a=>a.r)):0;
+  const mt=last(x=>VS(x.g)&&x.w!=='solo');
+  const mp=mt.length>=3?{r:Math.min(2,mt.filter(hWon).length/mt.length/.5),t:`${mt.filter(hWon).length} vinster av ${mt.length} senaste matcherna`}:null;
+  if(mp&&trAvg<1)mp.r=Math.max(mp.r,1); // weak training comes first; then match play
+  add('match','Matchspel','Bra träningsresultat men svagt matchspel',['m501','m301c'],[mp]);
+  const have=out.filter(a=>!a.none).sort((a,b)=>a.r-b.r),none=out.filter(a=>a.none);
+  const weak=have.find(a=>a.r<1)||none.find(a=>a.id!=='match')||have[0]||out[0];
+  return {have,none,weak};
+}
+const ctx=()=>{const h=store.get('dd-hist',[]);return {h,C:coach(h)}};
+const d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const addDays=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()};
+const monday=t=>{const d=new Date(d0(t));return addDays(d.getTime(),-((d.getDay()+6)%7))};
+const dayPasses=i=>{const D=DAYS[i];return D.p&&amb().days.includes(i)?D.p.slice(0,amb().n):[]};
+// A pass is done when the same exercise was played that day. Each saved session ticks off one pass.
+function doneFor(X,day,ids){const a=day,b=addDays(day,1),l=X.h.filter(x=>x.t>=a&&x.t<b),used=new Set();
+  return ids.map(id=>{const p=P(id,X),i=l.findIndex((x,k)=>!used.has(k)&&p.m(x));if(i<0)return false;used.add(i);return true})}
+function passHTML(id,X,done){const p=P(id,X);
+  return `<div class="ps${done?' done':''}"><span class="ck" aria-label="${done?'Klart':'Inte klart'}">✓</span><span class="pn">${esc(p.lab)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</span>${p.alts.map((a,k)=>`<button class="tbtn" data-run="${id}" data-alt="${k}">${esc(a.lab)}</button>`).join('')}</div>`}
+function dayHTML(i,X,mon,today){const D=DAYS[i],day=addDays(mon,i),ids=dayPasses(i),isT=day===today;
+  if(!ids.length)return `<div class="day restd${isT?' today':''}"><div class="dh"><b>${WD[i]}</b>${isT?'<span class="label">Idag</span>':''}</div><div class="dp">${D.rest||'Vilodag'}${D.p?` <span class="muted">· ${D.f} ingår inte i din ambition</span>`:''}</div></div>`;
+  const dn=doneFor(X,day,ids);
+  return `<div class="day${isT?' today':''}"><div class="dh"><b>${WD[i]}</b><span class="label">${isT?'Idag · ':''}${D.f}</span></div><div class="dp">${isT?`<p class="note">${D.goal} 20–30 minuter per pass med uppvärmning. Avsluta tidigare vid behov.</p>`:''}${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div></div>`}
+function weekCount(X,mon){let n=0,d=0;for(let i=0;i<7;i++){const ids=dayPasses(i);if(!ids.length)continue;n+=ids.length;d+=doneFor(X,addDays(mon,i),ids).filter(Boolean).length}return {n,d}}
+/* 8 Week Challenge and benchmark */
+const WEEKS=[['Nulägesanalys och individuella mål','Gör Dartduellens Benchmark under veckan, gärna fördelat på flera pass. Resultaten blir dina startvärden och appen föreslår mål.',null,1],
+  ['Precision och scoring','Lägg extra vikt vid 99 Darts. Ett extra pass på 20 gör stor skillnad.','s20'],
+  ['Dubblar',"Lägg extra vikt vid Bob's 27 och korta utgångar.",'b27'],
+  ['Checkout och halvtidsavstämning','Gör Benchmark igen och jämför med vecka 1. Lägg extra tid på utgångar på din nivå.','coInd',1],
+  ['Ditt svagaste område','Min Dartcoach väljer det område där du har mest att vinna.','weak'],
+  ['Jämnhet och stabilitet','Spela samma övningar som tidigare och försök höja dina sämsta resultat. Målet är en högre lägstanivå.','s19'],
+  ['Matchspel och prestationspress','Spela matcher och 121 Checkout. Välj gärna en motståndare som är en nivå starkare än vanligt.','m501'],
+  ['Sluttest och utvärdering','Gör Benchmark en sista gång och se hur du har utvecklats under 56 dagar.',null,1]];
+const BENCH=[{id:'s20',lab:'99 Darts – 20',area:'Scoring',m:isG('d99'),v:x=>x.n,ok:x=>x.n!=null,u:'T20'},
+  {id:'s19',lab:'99 Darts – 19',area:'Alternativ scoring',m:isG('d99s'),v:x=>x.n,ok:x=>x.n!=null,u:'T19'},
+  {id:'b27',lab:"Bob's 27",area:'Dubblar',m:isG('b27'),v:x=>x.you,u:'poäng'},
+  {id:'jdc',lab:'JDC Challenge',area:'Allroundförmåga',m:isG('jdc'),v:x=>x.you,u:'poäng'},
+  {id:'c121',lab:'121 Checkout',area:'Utgångsförmåga',m:isG('c121'),v:x=>x.you,u:'högsta nivå',lvl:1}];
+const chWeek=()=>plan.ch?Math.floor(Math.round((d0(Date.now())-plan.ch.start)/DAY)/7):-1; // 0-based
+function benchWeek(h,start,w){const a=addDays(start,w*7),b=addDays(start,w*7+7);
+  return BENCH.map(B=>{const l=h.filter(x=>x.t>=a&&x.t<b&&B.m(x)&&(!B.ok||B.ok(x)));
+    return l.length?{n:l.length,v:mean(l.map(B.v)),ok:B.lvl?mean(l.map(x=>x.ya)):null}:null})}
+const bfmt=(B,r)=>r?(B.lvl?String(Math.round(r.v)):nfmt(Math.round(r.v*10)/10)):'–';
+const goalOf=(B,r)=>r?(B.lvl?Math.round(r.v)+5:Math.ceil(r.v*1.1)):null;
+function chg(B,a,b){if(!a||!b)return '';const d=b.v-a.v;
+  if(B.lvl){const n=Math.round(d);return `<td class="${n>0?'up':n<0?'dn':''}">${n>0?'+':''}${n} ${Math.abs(n)===1?'nivå':'nivåer'}</td>`}
+  const p=a.v?d/a.v*100:0;return `<td class="${p>0.05?'up':p<-0.05?'dn':''}">${p>0?'+':''}${f1(p)} %</td>`}
+function reportHTML(h,ch){const W=[0,3,7].map(w=>benchWeek(h,ch.start,w)),cur=chWeek();
+  if(!W.flat().some(Boolean))return '<p class="note">När du har gjort testerna vecka 1 visas dina startvärden och dina mål här.</p>';
+  const rows=BENCH.map((B,i)=>{const s=W[0][i],m=W[1][i],e=W[2][i],last=e||m,g=goalOf(B,s);
+    const cell=(r,w)=>`<td>${bfmt(B,r)}${r?`<span class="sub">${r.n>1?'snitt av '+r.n:'1 pass'}${B.lvl&&r.ok!=null?' · '+Math.round(r.ok)+' % lyckade':''}</span>`:w<=cur?'<span class="sub">ej gjort</span>':''}</td>`;
+    return `<tr><td><b>${B.lab}</b><span class="sub">${B.u}</span></td>${cell(s,0)}<td>${g!=null?g:'–'}</td>${cell(m,3)}${cell(e,7)}${chg(B,s,last)||'<td>–</td>'}</tr>`}).join('');
+  return `<div class="tscroll rep"><table class="stats sv rep"><thead><tr><th>Test</th><th>Start</th><th>Mål</th><th>V 4</th><th>V 8</th><th>Utv.</th></tr></thead><tbody>${rows}</tbody></table></div>
+   <p class="note">V 4 och V 8 är vecka 4 och 8, och Utv. är utvecklingen från start. Appen jämför snittet av alla pass du gör av varje test under vecka 1, 4 och 8, inte enskilda personbästan. Målet är 10 procent bättre än startvärdet, och 5 nivåer högre i 121 Checkout. För 121 Checkout visas också hur stor andel försök som lyckades, eftersom högsta nivån påverkas mycket av dagsformen.</p>`}
+function challengeHTML(X){const ch=plan.ch;
+  if(!ch)return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2></div>
+    <p class="lead">Följ din utveckling under 56 dagar. Du kör ditt vanliga veckoschema och lägger extra vikt vid veckans fokusområde. Vecka 1, 4 och 8 gör du Dartduellens Benchmark, så att du kan se hur du har utvecklats.</p>
+    <ol class="wks">${WEEKS.map((w,i)=>`<li><span class="wn">${i+1}</span><span>${w[0]}</span>${w[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol>
+    <button class="go" data-chstart>Starta 8 Week Challenge</button></div>`;
+  const w=chWeek(),over=w>7,W=WEEKS[Math.min(w,7)],day=Math.round((d0(Date.now())-ch.start)/DAY)+1;
+  let focus='';
+  if(over)focus=`<div class="focus"><span class="label">Challengen är klar</span><b class="ft">Bra jobbat!</b><p class="note">Du har genomfört 56 dagar. Se din utveckling nedan och starta en ny challenge med nya mål, utgående från din nya nivå.</p><div class="cardbtns"><button class="go" data-chnew>Starta en ny 8 Week Challenge</button></div></div>`;
+  else{const bw=W[3]?benchWeek(X.h,ch.start,w):null;
+    focus=`<div class="focus"><span class="label">Vecka ${w+1} av 8 · dag ${day} av 56</span><b class="ft">${W[0]}</b><p class="note">${W[1]}</p>
+     ${bw?`<span class="label">Benchmark denna vecka</span><div class="ctests">${BENCH.map((B,i)=>`<span class="${bw[i]?'on':''}">${bw[i]?'✓ ':''}${B.lab}</span>`).join('')}</div><div class="dp">${BENCH.map((B,i)=>bw[i]?'':passHTML(B.id,X,false)).join('')}</div>`:''}
+     ${W[2]?`<span class="label">Extra pass för veckans fokus</span>${passHTML(W[2],X,false)}`:''}</div>`}
+  return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2><button class="tbtn" data-chstop>${chArm&&Date.now()-chArm<4000?'Tryck igen för att avbryta':'Avbryt challenge'}</button></div>
+   <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="56" aria-valuenow="${Math.min(56,day)}"><i style="width:${Math.min(100,day/56*100)}%"></i></div>
+   ${focus}
+   <ol class="wks">${WEEKS.map((x,i)=>`<li class="${i===w?'cur':i<w?'past':''}"><span class="wn">${i+1}</span><span>${x[0]}<span class="muted"> · ${fmtD(addDays(ch.start,i*7))}</span></span>${x[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol></div>
+   <div class="panel"><div class="shead"><h2>Min utveckling</h2></div><p class="note">Dartduellens Benchmark: fem standardiserade tester av dina färdigheter.</p>${reportHTML(X.h,ch)}</div>`}
+function coachHTML(X){const C=X.C;
+  const rec=(a,k)=>{const p=P(a.pass[0],X),need=a.r<1;
+    return `<div class="crec"><div class="ch">${need?`<span class="prio">PRIORITET ${k+1}</span>`:'<span class="prio ok">PÅ RÄTT NIVÅ</span>'}<b>${a.short}</b></div><p class="note">${esc(a.txt)}.</p>
+     <div class="ps"><span class="pn">Rekommenderad träning: ${a.pass.map(id=>esc(P(id,X).lab)).join(' och ')}</span></div>
+     <div class="cardbtns">${a.pass.flatMap(id=>P(id,X).alts.map((al,j)=>`<button class="sec" data-run="${id}" data-alt="${j}">${esc(P(id,X).alts.length>1?al.lab:P(id,X).lab)}</button>`)).join('')}</div></div>`};
+  const need=C.have.filter(a=>a.r<1).slice(0,3),ok=C.have.filter(a=>a.r>=1);
+  return `<div class="panel"><div class="shead"><h2>Min Dartcoach</h2></div>
+   <p class="note">Coachen jämför dina senaste resultat med riktvärden för ${amb().name.toLowerCase()} och föreslår vad du har mest att vinna på att träna.</p>
+   ${C.have.length?'':'<p class="note"><b>Coachen behöver mer statistik.</b> Gör Dartduellens Benchmark eller spela några av övningarna, så kommer dina första rekommendationer.</p>'}
+   <div class="coach">${need.map(rec).join('')}${!need.length&&C.have.length?'<p class="note">Du ligger på eller över riktvärdet i allt du har spelat. Höj ambitionen för tuffare riktvärden.</p>':''}</div>
+   ${ok.length?`<span class="label">På rätt nivå</span><div class="ctests">${ok.map(a=>`<span class="on">${a.short}</span>`).join('')}</div>`:''}
+   ${C.none.length?`<span class="label">Inte testat än</span><div class="ctests">${C.none.map(a=>`<span>${a.short}</span>`).join('')}</div>`:''}</div>`}
+function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(Date.now()),wc=weekCount(X,mon),wk=isoWeek(Date.now()).w;
+  const per=A.days.length*A.n;
+  $('academyView').innerHTML=`<div class="panel wide"><div class="shead"><h2>Dartduellen Training Academy</h2><button class="tbtn" data-back>Tillbaka</button></div>
+   <p class="lead">Spela – Träna – Utvecklas. Ett strukturerat träningsprogram som binder ihop appens övningar. Välj din ambition, följ veckoschemat och mät dina framsteg. Träna koncentrerat i 20–30 minuter, ta en paus och fortsätt när du är redo.</p>
+   <div class="field"><span class="label">Din träningsambition</span><div class="seg">${Object.entries(AMB).map(([k,a])=>`<button data-amb="${k}" aria-pressed="${k===plan.amb}">${a.name}</button>`).join('')}</div></div>
+   <div class="ambdesc"><p class="note">${A.d}</p><div class="ambfacts"><div><span class="label">Pass per vecka</span><b>${per}</b></div><div><span class="label">Träningstid per vecka</span><b>${per*25} min</b></div></div><p class="note">Beräknat på 25 minuter per pass, utan pauser.</p></div></div>
+   <div class="acol"><div class="panel"><div class="shead"><h2>Min träningsplan</h2><span class="label">Vecka ${wk}</span></div>
+    <div class="wsum"><span class="note">${wc.d} av ${wc.n} pass klara den här veckan</span></div><div class="prog"><i style="width:${wc.n?wc.d/wc.n*100:0}%"></i></div>
+    <div class="week">${[0,1,2,3,4,5,6].map(i=>dayHTML(i,X,mon,today)).join('')}</div>
+    <p class="note">Ett pass bockas av när du har spelat övningen samma dag. Motståndare och antal legs i matcherna väljer du på startsidan.</p></div>
+   ${coachHTML(X)}</div>
+   <div class="acol">${challengeHTML(X)}</div>
+   <div class="panel wide"><div class="shead"><h2>Din väg till bättre dart</h2></div>
+    <p class="lead">Vill du bli en bättre dartspelare räcker det inte att bara kasta fler pilar. Du behöver träna med ett syfte. Med korta, fokuserade träningspass, regelbundna tester och uppföljning ser du hur dina färdigheter förändras över tid.</p>
+    <ol class="road"><li>Analysera ditt nuläge.</li><li>Sätt dina individuella mål.</li><li>Följ ditt träningsprogram.</li><li>Mät dina framsteg.</li><li>Utveckla dina svagheter.</li><li>Utmana dig själv på nytt.</li></ol>
+    <p class="note">Utveckling handlar inte om att slå personligt rekord varje dag, utan om att successivt höja din genomsnittliga nivå och göra dina bästa prestationer allt vanligare.</p>
+    <p class="quote">Målet är inte bara att höja din högstanivå, utan framför allt att höja din lägstanivå.</p></div>`;
+}
+function renderAcadHome(){const X=ctx(),i=(new Date().getDay()+6)%7,ids=dayPasses(i),D=DAYS[i],today=d0(Date.now()),w=chWeek();
+  const dn=ids.length?doneFor(X,today,ids):[];
+  $('acadHome').innerHTML=`<div class="shead"><h2>Dagens träning</h2><button class="tbtn" data-open>Training Academy</button></div>
+   ${plan.ch?`<span class="label">${w>7?'8 Week Challenge är klar · se din utveckling':`8 Week Challenge · vecka ${w+1} av 8 · ${WEEKS[w][0]}`}</span>`:''}
+   ${ids.length?`<p class="note"><b>${WD[i]} · ${D.f}.</b> ${D.goal}</p><div class="dp">${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div>`
+     :`<p class="note"><b>${WD[i]} · ${D.rest||'Vilodag'}.</b> Vila ger också utveckling. Vill du ändå träna kan du köra det Min Dartcoach föreslår.</p><div class="dp">${passHTML('weak',X,false)}</div>`}`;
+}
+function runPass(id,k){const p=P(id,ctx());if(!p)return;const a=p.alts[k]||p.alts[0];
+  acadRet=!$('academyView').hidden;Object.assign(cfg,a.cfg);store.set('dd-cfg',cfg);closeIntro();startMatch()}
+function acadClick(e){const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.run)return runPass(b.dataset.run,+b.dataset.alt||0);
+  if(b.dataset.open!=null)return show('academy');
+  if(b.dataset.back!=null)return show('setup');
+  if(b.dataset.amb){plan.amb=b.dataset.amb;store.set('dd-plan',plan);return renderAcademy()}
+  if(b.dataset.chstart!=null||b.dataset.chnew!=null){if(plan.ch)plan.past=[...(plan.past||[]),plan.ch.start].slice(-20);plan.ch={start:d0(Date.now())};chArm=0;store.set('dd-plan',plan);renderAcademy();window.scrollTo(0,0);return}
+  if(b.dataset.chstop!=null){if(chArm&&Date.now()-chArm<4000){plan.ch=null;chArm=0;store.set('dd-plan',plan)}else{chArm=Date.now();setTimeout(()=>{if(!$('academyView').hidden)renderAcademy()},4100)}return renderAcademy()}
+}
+$('academyView').addEventListener('click',acadClick);$('acadHome').addEventListener('click',acadClick);
+
 /* ---- setup screen ---- */
 function renderSetup(){
   const mark=(id,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v==String(val))));
@@ -1600,6 +1849,7 @@ function renderSetup(){
   mark('optStart',cfg.start);mark('optStart2',cfg.start);mark('optRange',cfg.range);mark('optRounds',cfg.rounds);
   {const tr=['co','atd','jdc','c121','b27','d99'].includes(cfg.start);$('fRange').hidden=cfg.start!=='co';$('fNum').hidden=cfg.start!=='d99';$('fRounds').hidden=cfg.start!=='co'&&cfg.start!=='c121';$('fLegs').hidden=$('fFirst').hidden=$('fLevel').hidden=tr;$('fDbl').hidden=typeof cfg.start!=='number';$('modeNote').textContent=MODE_NOTES[typeof cfg.start==='number'?'x01':cfg.start]||'';}
   mark('optDbl',cfg.dbl?1:0);mark('optNum',cfg.dn===19?19:20);mark('optLegs',cfg.legs);mark('optFirst',cfg.first);mark('optLevel',cfg.level);
+  renderAcadHome();
   const h=store.get('dd-hist',[]);
   renderHomeChart(h);if(!h.length){$('trend').innerHTML='';$('hist').innerHTML='<p class="note">Här visas dina senaste matcher med snitt och resultat. Spela din första match för att börja följa din utveckling.</p>';return}
   const x01=h.filter(x=>typeof x.g==='number'),cr=h.filter(x=>x.g==='cricket'),co=h.filter(x=>x.g==='co'),atd=h.filter(x=>x.g==='atd'),jd=h.filter(x=>x.g==='jdc'),k1=h.filter(x=>x.g==='c121'),b27=h.filter(x=>x.g==='b27'),d99=h.filter(x=>x.g==='d99'),d99s=h.filter(x=>x.g==='d99s'),wins=h.filter(hWon).length;
@@ -1626,8 +1876,8 @@ function closeIntro(){introSeen=true;store.set('dd-intro',true);setIntro(false)}
 setIntro(!introSeen);
 $('infoWelcome').innerHTML='<h3>Välkommen till Dartduellen</h3>'+[...$('intro').querySelectorAll('.lead,.pillars,.quote')].map(e=>e.outerHTML).join('');
 $('introClose').onclick=closeIntro;
-$('btnInfo').onclick=()=>show('info');$('btnInfoBack').onclick=()=>show('setup');
-$('btnStart').onclick=()=>{closeIntro();startMatch()};
+$('btnInfo').onclick=()=>show('info');$('btnAcad').onclick=()=>show('academy');$('btnInfoBack').onclick=()=>show('setup');
+$('btnStart').onclick=()=>{closeIntro();acadRet=false;startMatch()};
 $('btnStats').onclick=$('btnStats2').onclick=()=>show('stats');$('btnStatsBack').onclick=()=>show('setup');
 $('xfShow').onclick=showQR;$('pdfBtn').onclick=pdfClick;$('pdfName').value=store.get('dd-pdfname','');$('xfScan').onclick=scanQR;
 $('statsBody').addEventListener('click',statsClick);$('statsBody').addEventListener('change',statsChange);
@@ -1635,7 +1885,7 @@ $('btnVoice').onclick=()=>{voice=!voice;store.set('dd-voice',voice);$('btnVoice'
 $('btnUndo').onclick=undo;
 $('btnBoardTgl').onclick=()=>{showBoard=!showBoard;store.set('dd-showboard',showBoard);render()};
 let quitArm=0;
-$('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){quitArm=0;cpuToken++;S=null;b.textContent='Avsluta';show('setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
+$('btnQuit').onclick=()=>{const b=$('btnQuit');if(Date.now()-quitArm<3000){quitArm=0;cpuToken++;S=null;b.textContent='Avsluta';show(acadRet?'academy':'setup');return}quitArm=Date.now();b.textContent='Tryck igen';setTimeout(()=>b.textContent='Avsluta',3000)};
 $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.undo!=null)return undo();
   if(b.dataset.tco!=null)return coUser(+b.dataset.tco);
@@ -1652,7 +1902,7 @@ $('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   if(b.dataset.q!=null){if(S.turn!=='you'||mode!=='score')return;input=b.dataset.q;renderDisp();return submit()}
   if(b.dataset.k)key(b.dataset.k)});
 $('ov').addEventListener('click',e=>{const id=e.target.id;
-  if(id==='ovNext')nextLeg();else if(id==='ovRematch'){$('ov').hidden=true;startMatch()}else if(id==='ovHome'){$('ov').hidden=true;S=null;show('setup')}else if(id==='ovUndo')undo();else if(id==='xfDone')xfClose()});
+  if(id==='ovNext')nextLeg();else if(id==='ovRematch'){$('ov').hidden=true;startMatch()}else if(id==='ovHome'){$('ov').hidden=true;S=null;show(acadRet?'academy':'setup')}else if(id==='ovUndo')undo();else if(id==='xfDone')xfClose()});
 document.addEventListener('keydown',e=>{
   if(!S||$('gameView').hidden)return;
   if(!$('ov').hidden){if(e.key==='Enter'){const b=$('ovNext')||$('ovRematch');if(b&&document.activeElement!==b){e.preventDefault();b.click()}}return}
