@@ -329,12 +329,13 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .jtip{text-align:center;margin:0}
 .keys.cact.jact{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr);align-items:center}
 .jnow{text-align:center;font-family:var(--f-display);font-weight:700;font-size:clamp(20px,3.6vw,34px)}
-.jladder{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.jladder{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
 .jg{display:grid;justify-items:center;gap:2px;padding:6px 2px;border-radius:8px;opacity:.5;text-align:center;min-width:0}
 .jg i{width:clamp(18px,3vw,28px);aspect-ratio:1;border-radius:50%;border:1.5px solid var(--muted)}
 .jg b{font-size:12px}
 .jg span{color:var(--muted);font-variant-numeric:tabular-nums;font-size:10.5px;white-space:nowrap}
 .jg.cur{opacity:1;background:var(--active);box-shadow:inset 0 0 0 2px var(--red)}
+.pad .jladder{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media (max-width:560px){.jladder{gap:2px}.jg{padding:5px 0}.jg span{font-size:8.5px;letter-spacing:-.02em}.jg b{font-size:11px}}
 .quick button{background:var(--quick);color:var(--quick-ink)}
 /* 99 Darts: only hits on 20 count, so the score buttons are 0, 20, 40 ... 180. */
@@ -600,7 +601,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-05.6<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-05.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1086,7 +1087,7 @@ const MODE_NOTES={x01:'Kasta dina tre pilar på riktiga tavlan och skriv in summ
   c121:'Börja på 121. Du har tre besök, alltså nio pilar, på dig att checka ut på dubbel. Skriv in summan för varje besök, så räknar appen ned. Klarar du det går du upp ett steg. Missar du står du kvar på samma tal.',
  b27:"Börja på 27 poäng. Kasta tre pilar på varje dubbel från D1 till D20 och sist bull. Varje träff ger dubbelns värde. Träffar du ingen av de tre pilarna dras dubbelns värde av. Går poängen under noll är spelet slut. Max 1437 poäng.",
  d99:'Kasta 99 pilar på 20 eller 19, alltså 33 rundor med tre pilar. Sikta på trippeln och tryck för varje pil: Miss, Singel, Dubbel eller Trippel. Efter tre pilar räknas rundan in. Du får antal tripplar och trippelprocent, och dessutom dubblar, singlar, poäng och 3-pilssnitt.',
- jdc:'57 pilar i tre delar. Shanghai 10–15 med tre pilar per nummer, sedan en pil på varje dubbel från D1 till D20 och bull, sist Shanghai 15–20. Single, dubbel och trippel på samma nummer i en runda ger 100 i bonus. Varje dubbel ger 50 och bull 100. Max 3380 poäng. Färger: vit 0, lila 150, gul 300, grön 450, blå 600, röd 700 och svart 850.'};
+ jdc:'57 pilar i tre delar. Shanghai 10–15 med tre pilar per nummer, sedan en pil på varje dubbel från D1 till D20 och bull, sist Shanghai 15–20. Single, dubbel och trippel på samma nummer i en runda ger 100 i bonus. Varje dubbel ger 50 och bull 100. Max 3380 poäng. Färger: vit 0, lila 150, gul 300, grön 450, blå 600, röd 700, svart 850, brons 1000, silver 1150 och guld 1300.'};
 const isCO=()=>!!S&&S.cfg.start==='co',isATD=()=>!!S&&S.cfg.start==='atd',isJ=()=>!!S&&S.cfg.start==='jdc',isK=()=>!!S&&S.cfg.start==='c121',isB=()=>!!S&&S.cfg.start==='b27',isN=()=>!!S&&S.cfg.start==='d99',isT=()=>isCO()||isATD()||isJ()||isK()||isB()||isN();
 const tLab=i=>i>=ATD.length?'Klar':ATD[i]===25?'Bull':'D'+ATD[i];
 const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';
@@ -1190,7 +1191,7 @@ const JSTEPS=[...[10,11,12,13,14,15].map(n=>({k:'sh',n})),...[0,1,2,3,4,5,6].map
 const JSEC=['Shanghai 10–15','Dubblar','Shanghai 15–20'];
 const jSec=i=>i<6?0:i<13?1:2;
 const dl=n=>n===25?'Bull':'D'+n;
-const JGRADES=[[0,'Vit','#f5f5f2'],[150,'Lila','#7b3fa0'],[300,'Gul','#f3c613'],[450,'Grön','#1f9a4e'],[600,'Blå','#1f63c6'],[700,'Röd','#d0202f'],[850,'Svart','#111111']];
+const JGRADES=[[0,'Vit','#f5f5f2'],[150,'Lila','#7b3fa0'],[300,'Gul','#f3c613'],[450,'Grön','#1f9a4e'],[600,'Blå','#1f63c6'],[700,'Röd','#d0202f'],[850,'Svart','#111111'],[1000,'Brons','linear-gradient(135deg,#e3a46c,#a0612c 55%,#6e3d17)'],[1150,'Silver','linear-gradient(135deg,#ffffff,#c4c7cb 50%,#8a8e93)'],[1300,'Guld','linear-gradient(135deg,#fff1a8,#e2b331 50%,#a87b0c)']];
 function jGrade(p){let i=0;JGRADES.forEach((g,k)=>{if(p>=g[0])i=k});return {i,name:JGRADES[i][1],col:JGRADES[i][2],next:JGRADES[i+1]}}
 function gradeBadge(p,big){const g=jGrade(p);return `<span class="grade${big?' big':''}"><i style="background:${g.col}"></i>${g.name}</span>`}
 function gradeDot(p){const g=jGrade(p);return `<i class="gdot" style="background:${g.col}" title="${g.name}"></i>`}
