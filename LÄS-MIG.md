@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-05.4. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-05.5. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -189,7 +189,7 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 
 När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån som utgångspunkt. En challenge kan avbrytas med **Avbryt challenge**. Man trycker två gånger för att det inte ska ske av misstag.
 
-**Dartduellens Benchmark.** Fem tester som görs vecka 1, 4 och 8, gärna fördelade på flera pass under veckan.
+**Dartduellens Benchmark.** Fem tester som visar var spelaren står. De finns alltid i rutan **Dartduellens Benchmark** under Academy, med en Starta-knapp för varje test. Där bockas ett test av när det har gjorts de senaste sju dagarna, eller under Benchmark-veckan om en challenge pågår. I 8 Week Challenge görs testerna vecka 1, 4 och 8, gärna fördelade på flera pass under veckan. Har coachen för lite statistik visar den en knapp som leder till Benchmark.
 
 | Test | Mäter | Mått |
 |---|---|---|
