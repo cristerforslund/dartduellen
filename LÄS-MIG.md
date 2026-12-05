@@ -145,7 +145,7 @@ Skicka **https://dartduellen.se** till dig själv och till dina kompisar. När l
 
 ## Training Academy
 
-Dartduellen Training Academy är ett träningsprogram som binder ihop appens befintliga övningar till en plan. Det finns inga nya spel, utan Academy talar om vad man ska träna, när och varför, och följer upp resultaten. Man öppnar den med knappen **Academy** uppe till höger på startsidan.
+Dartduellen Training Academy är ett träningsprogram som binder ihop appens befintliga övningar till en plan. Det finns inga nya spel, utan Academy talar om vad man ska träna, när och varför, och följer upp resultaten. Man öppnar den med knappen **Academy** uppe till höger på startsidan. Info-sidan har ett avsnitt om Training Academy med en kort beskrivning av varje del: Min träningsplan, 8 Week Challenge, Benchmark, Min utveckling, Min Dartcoach och hur man tränar på flera enheter.
 
 **Dagens träning.** Överst på startsidan visas dagens pass med en Starta-knapp. På vilodagar visas i stället det som Min Dartcoach föreslår.
 
@@ -189,7 +189,7 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 
 När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån som utgångspunkt. En challenge kan avbrytas med **Avbryt challenge**. Man trycker två gånger för att det inte ska ske av misstag.
 
-**Dartduellens Benchmark.** Fem tester som visar var spelaren står. De finns alltid i rutan **Dartduellens Benchmark** under Academy, med en Starta-knapp för varje test. Där bockas ett test av när det har gjorts de senaste sju dagarna, eller under Benchmark-veckan om en challenge pågår. I 8 Week Challenge görs testerna vecka 1, 4 och 8, gärna fördelade på flera pass under veckan. Har coachen för lite statistik visar den en knapp som leder till Benchmark.
+**Dartduellens Benchmark.** Fem tester som visar var spelaren står. De finns alltid i rutan **Dartduellens Benchmark** under Academy, med en Starta-knapp för varje test. Där bockas ett test av när det har gjorts de senaste sju dagarna, eller under Benchmark-veckan om en challenge pågår. I 8 Week Challenge görs testerna vecka 1, 4 och 8, gärna fördelade på flera pass under veckan. Testerna görs gärna när man börjar träna med Academy, så att Min Dartcoach har något att gå på.
 
 | Test | Mäter | Mått |
 |---|---|---|
@@ -201,7 +201,7 @@ När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån 
 
 **Min utveckling.** Visar testresultaten från start (vecka 1), halvtid (vecka 4) och slut (vecka 8) sida vid sida, och förändringen från start. Appen jämför snittet av alla pass av ett test under veckan, inte enskilda personbästan. Målet är 10 % bättre än startvärdet, och 5 nivåer högre i 121 Checkout.
 
-**Min Dartcoach.** En regelbaserad coach, utan AI, som läser statistiken och jämför de senaste resultaten med riktvärden. Den visar upp till tre prioriterade områden med Starta-knappar, vilka områden som ligger på rätt nivå och vad som inte har testats än.
+**Min Dartcoach.** En regelbaserad coach, utan AI, som läser statistiken och jämför de senaste resultaten med riktvärden. Den visar upp till tre prioriterade områden med Starta-knappar, vilka områden som ligger på rätt nivå och vad som inte har testats än. Har coachen för lite statistik visar den knappen **Till Dartduellens Benchmark**, som leder ner till testerna.
 
 | Område | Underlag | Riktvärde för Klubbspelaren | Rekommenderad träning |
 |---|---|---|---|
