@@ -143,10 +143,93 @@ Skicka **https://dartduellen.se** till dig själv och till dina kompisar. När l
 
 ---
 
+## Training Academy
+
+Dartduellen Training Academy är ett träningsprogram som binder ihop appens befintliga övningar till en plan. Det finns inga nya spel, utan Academy talar om vad man ska träna, när och varför, och följer upp resultaten. Man öppnar den med knappen **Academy** uppe till höger på startsidan.
+
+**Dagens träning.** Överst på startsidan visas dagens pass med en Starta-knapp. På vilodagar visas i stället det som Min Dartcoach föreslår.
+
+**Träningsambition.** Spelaren väljer hur mycket tid hen vill lägga, och veckoschemat anpassas efter det. Tiden är beräknad på 25 minuter per pass, utan pauser.
+
+| Ambition | Träningsdagar | Pass per vecka | Tid per vecka |
+|---|---|---|---|
+| Motionären | måndag, torsdag, söndag | 3 | 75 min |
+| Klubbspelaren | måndag, tisdag, torsdag, fredag, söndag | 5 | 125 min |
+| Tävlingsspelaren | som Klubbspelaren, två pass per dag | 10 | 250 min |
+
+**Min träningsplan.** Veckoschemat har fem träningsdagar och två vilodagar. Motionären och Klubbspelaren kör pass 1, och Tävlingsspelaren kör båda passen.
+
+| Dag | Fokus | Pass 1 | Pass 2 |
+|---|---|---|---|
+| Måndag | Scoring | 99 Darts – 20 | 99 Darts – 19 |
+| Tisdag | Dubblar | Bob's 27 | Utgångar 2–40 eller 41–80 |
+| Onsdag | Vilodag | | |
+| Torsdag | Checkout | Utgångar på spelarens nivå | 121 Checkout |
+| Fredag | Matchträning | 501 mot datorn | 301 eller Cricket mot datorn |
+| Lördag | Vilodag eller tävlingsspel | | |
+| Söndag | Veckotest | JDC Challenge | Spelarens utvecklingsområde |
+
+- Starta-knappen öppnar rätt övning med rätt inställningar. Utgångar och 121 Checkout körs med 20 rundor eller försök. Motståndare och antal legs i matcherna väljer man på startsidan.
+- Ett pass bockas av automatiskt när övningen har spelats samma dag.
+- **Utgångar på spelarens nivå** på torsdagar är det lägsta intervallet där de tre senaste passen ligger under 50 % lyckade (2–40), 40 % (41–80) eller 30 % (81–120). Har man inte spelat ett intervall väljs det.
+- **Spelarens utvecklingsområde** på söndagar är det område som Min Dartcoach prioriterar högst.
+
+**8 Week Challenge.** Ett program på 56 dagar som startar den dag man trycker på knappen. Man följer sitt vanliga veckoschema och lägger extra vikt vid veckans fokus. Varje vecka har ett förslag på extra pass.
+
+| Vecka | Fokus |
+|---|---|
+| 1 | Nulägesanalys och individuella mål (Benchmark) |
+| 2 | Precision och scoring |
+| 3 | Dubblar |
+| 4 | Checkout och halvtidsavstämning (Benchmark) |
+| 5 | Spelarens svagaste område |
+| 6 | Jämnhet och stabilitet |
+| 7 | Matchspel och prestationspress |
+| 8 | Sluttest och utvärdering (Benchmark) |
+
+När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån som utgångspunkt. En challenge kan avbrytas med **Avbryt challenge**. Man trycker två gånger för att det inte ska ske av misstag.
+
+**Dartduellens Benchmark.** Fem tester som görs vecka 1, 4 och 8, gärna fördelade på flera pass under veckan.
+
+| Test | Mäter | Mått |
+|---|---|---|
+| 99 Darts – 20 | Scoring | Antal T20 |
+| 99 Darts – 19 | Alternativ scoring | Antal T19 |
+| Bob's 27 | Dubblar | Poäng |
+| JDC Challenge | Allroundförmåga | Poäng |
+| 121 Checkout | Utgångsförmåga | Högsta nivå och andel lyckade försök |
+
+**Min utveckling.** Visar testresultaten från start (vecka 1), halvtid (vecka 4) och slut (vecka 8) sida vid sida, och förändringen från start. Appen jämför snittet av alla pass av ett test under veckan, inte enskilda personbästan. Målet är 10 % bättre än startvärdet, och 5 nivåer högre i 121 Checkout.
+
+**Min Dartcoach.** En regelbaserad coach, utan AI, som läser statistiken och jämför de senaste resultaten med riktvärden. Den visar upp till tre prioriterade områden med Starta-knappar, vilka områden som ligger på rätt nivå och vad som inte har testats än.
+
+| Område | Underlag | Riktvärde för Klubbspelaren | Rekommenderad träning |
+|---|---|---|---|
+| Scoring | 3-pilssnitt i 301/501, tripplar i 99 Darts, jämnhet mellan matcherna | snitt 45, 15 × T20, 13 × T19 | 99 Darts – 20 och 19 |
+| Dubblar | Bob's 27, dubbelprocent i match | 250 poäng, 30 % | Bob's 27 |
+| Korta utgångar | Utgångar 2–40 och 41–80 | 50 % och 35 % | Utgångar 2–40 och 41–80 |
+| Kombinationsutgångar | Utgångar 81–120 | 20 % | Utgångar 81–120 |
+| Höga utgångar | Utgångar 121–170 | 8 % | Utgångar 121–170 |
+| Utgång på få pilar | Andel lyckade i 121 Checkout | 35 % | 121 Checkout |
+| Precision | JDC Challenge, MPR i Cricket | 450 poäng, MPR 1,8 | JDC Challenge och Cricket |
+| Matchspel | Vinster i de senaste matcherna | 50 % | 501, 301 och Cricket mot datorn |
+
+För Motionären är riktvärdena 25 % lägre, och för Tävlingsspelaren 25 % högre. Matchspel prioriteras först när träningsresultaten ligger på rätt nivå.
+
+**Träna på flera enheter.** Planen, ambitionen och 8 Week Challenge följer med när statistiken flyttas med QR-kod, under **Academy** eller **Statistik**. Resultaten i Min utveckling och avbockningarna räknas fram ur statistiken, så de blir likadana på båda enheterna. Om enheterna skiljer sig åt gäller detta:
+
+- **Ambition:** det senaste valet gäller.
+- **Challenge:** saknar en enhet challenge tas den andras över. Har båda varsin behålls den som startades senast.
+- **Avbruten challenge:** följer inte med till den andra enheten.
+
+Planen sparas lokalt under nyckeln `dd-plan`, bredvid statistiken i `dd-hist`.
+
+---
+
 ## Bra att veta
 
 - **Behåll adressen dartduellen.se.** Statistiken sparas per adress. Byter man adress senare måste alla installera om appen, och statistiken följer inte med.
-- **Statistiken sparas på varje enhet för sig**, men kan flyttas med QR-kod: gå till **Statistik → Visa QR-kod** på enheten där du spelar, och **Statistik → Skanna QR-kod** på den andra. Statistiken läggs ihop och dubbletter hoppas över. Skanningen kräver att appen är öppnad från dartduellen.se.
+- **Statistiken sparas på varje enhet för sig**, men kan flyttas med QR-kod: gå till **Statistik → Visa QR-kod** på enheten där du spelar, och **Statistik → Skanna QR-kod** på den andra. Statistiken läggs ihop och dubbletter hoppas över. Träningsplanen och 8 Week Challenge följer med, och samma knappar finns under **Academy**. Skanningen kräver att appen är öppnad från dartduellen.se.
 - **Statistiken kan sparas som PDF** under **Statistik → Skapa PDF**, med kurvor och de senaste passen. På iPad och telefon öppnas dela-menyn så att den kan mejlas, skrivas ut eller sparas.
 - **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
 - **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
