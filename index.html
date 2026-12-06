@@ -424,6 +424,10 @@ body.noboard .hint .route span{font-size:clamp(32px,7vw,72px);padding:clamp(4px,
 .rep td.up,.rep td.dn,.rep td:last-child{white-space:nowrap}
 .rep td.up{color:var(--green);font-weight:700}
 .rep td.dn{color:var(--red);font-weight:700}
+.medal{display:flex;gap:14px;align-items:center;background:var(--raised);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.medal svg{width:64px;height:82px;flex:none}
+.medal b.ft{font-family:var(--f-display);font-size:22px;font-weight:700;text-transform:uppercase;line-height:1.1;display:block}
+.medal .note{margin:4px 0 0}
 .tscroll.rep{max-height:none}
 .stats.rep{font-size:14px}
 .stats.rep td,.stats.rep th{padding:6px 3px}
@@ -553,7 +557,7 @@ img{max-width:100%}
           <h3>Training Academy</h3>
           <dl>
             <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
-            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Vecka 2 och 3 tränar du dina två svagaste områden enligt Benchmark vecka 1, och vecka 5 och 6 de två svagaste enligt Benchmark vecka 4. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
+            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Efter sluttestet vecka 8 får du brons, silver eller guld beroende på hur mycket du har utvecklats sedan vecka 1. Ingen utveckling ger ingen medalj. Vecka 2 och 3 tränar du dina två svagaste områden enligt Benchmark vecka 1, och vecka 5 och 6 de två svagaste enligt Benchmark vecka 4. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
             <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Tester från de sju dagarna innan du startade challengen räknas som vecka 1, så du behöver inte göra om dem. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
             <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu. Har du för lite statistik leder en knapp dig till Benchmark.</dd>
@@ -601,7 +605,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-06.3<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-06.4<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1809,12 +1813,28 @@ const goalOf=(B,r)=>r?(B.lvl?Math.round(r.v)+5:Math.ceil(r.v*1.1)):null;
 function chg(B,a,b){if(!a||!b)return '';const d=b.v-a.v;
   if(B.lvl){const n=Math.round(d);return `<td class="${n>0?'up':n<0?'dn':''}">${n>0?'+':''}${n} ${Math.abs(n)===1?'nivå':'nivåer'}</td>`}
   const p=a.v?d/a.v*100:0;return `<td class="${p>0.05?'up':p<-0.05?'dn':''}">${p>0?'+':''}${f1(p)} %</td>`}
+// Medal after the final benchmark: the mean improvement from week 1 to week 8 over the tests done both weeks (at least three).
+// One level in 121 Checkout counts as 2 %, so the goal of 5 levels equals the goal of 10 % in the other tests.
+const MEDALS=[[3,'Brons',7],[6,'Silver',8],[10,'Guld',9]];
+function medalOf(h,ch){const s=benchWeek(h,ch.start,0),e=benchWeek(h,ch.start,7);
+  const d=BENCH.map((B,i)=>s[i]&&e[i]?(B.lvl?(e[i].v-s[i].v)*2:s[i].v?(e[i].v-s[i].v)/s[i].v*100:null):null).filter(v=>v!=null);
+  if(d.length<3)return {n:d.length};const p=mean(d);let m=-1;MEDALS.forEach((x,k)=>{if(p>=x[0])m=k});return {n:d.length,p,m}}
+let medN=0;
+function medalSVG(k){const c=JGRADES[MEDALS[k][2]][2],g='med'+(++medN);
+  return `<svg viewBox="0 0 64 82" aria-hidden="true"><path d="M18 0h12l8 30H26z" fill="var(--red)"/><path d="M34 0h12l-8 30H26z" fill="var(--green)"/><defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1">${c.map((s,i)=>`<stop offset="${i/(c.length-1)}" stop-color="${s}"/>`).join('')}</linearGradient></defs><circle cx="32" cy="52" r="26" fill="url(#${g})" stroke="${c[2]}" stroke-width="2"/><circle cx="32" cy="52" r="19" fill="none" stroke="${c[2]}" stroke-width="1.2" opacity=".6"/><text x="32" y="61" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="26" fill="${c[2]}">8</text></svg>`}
+function medalHTML(h,ch){const M=medalOf(h,ch),fin=chWeek()>7,pre=fin?'':'Preliminärt. ';
+  const lim='Brons från +3 %, silver från +6 % och guld från +10 % i snitt, där 1 nivå i 121 Checkout räknas som 2 %.';
+  if(M.p==null)return `<div class="medal"><div><b class="ft">Din medalj</b><p class="note">${fin?'Du gjorde för få tester vecka 8 för att få en medalj.':'Gör minst tre av testerna både vecka 1 och vecka 8, så visas din medalj här.'} ${lim}</p></div></div>`;
+  const u=(M.p>0?'+':'')+f1(M.p)+' %';
+  if(M.m<0)return `<div class="medal"><div><b class="ft">Ingen medalj ${fin?'den här gången':'än'}</b><p class="note">${pre}Din utveckling är ${u} i snitt på ${M.n} tester. ${lim}</p></div></div>`;
+  const nm=MEDALS[M.m][1];
+  return `<div class="medal" role="img" aria-label="${nm}medalj">${medalSVG(M.m)}<div><b class="ft">${nm}medalj</b><p class="note">${pre}Din utveckling är ${u} i snitt på ${M.n} tester. ${lim}</p></div></div>`}
 function reportHTML(h,ch){const W=[0,3,7].map(w=>benchWeek(h,ch.start,w)),cur=chWeek();
   if(!W.flat().some(Boolean))return '<p class="note">När du har gjort testerna vecka 1 visas dina startvärden och dina mål här.</p>';
   const rows=BENCH.map((B,i)=>{const s=W[0][i],m=W[1][i],e=W[2][i],last=e||m,g=goalOf(B,s);
     const cell=(r,w)=>`<td>${bfmt(B,r)}${r?`<span class="sub">${r.n>1?'snitt av '+r.n:'1 pass'}${B.lvl&&r.ok!=null?' · '+Math.round(r.ok)+' % lyckade':''}</span>`:w<=cur?'<span class="sub">ej gjort</span>':''}</td>`;
     return `<tr><td><b>${B.lab}</b><span class="sub">${B.u}</span></td>${cell(s,0)}<td>${g!=null?g:'–'}</td>${cell(m,3)}${cell(e,7)}${chg(B,s,last)||'<td>–</td>'}</tr>`}).join('');
-  return `<div class="tscroll rep"><table class="stats sv rep"><thead><tr><th>Test</th><th>Start</th><th>Mål</th><th>V 4</th><th>V 8</th><th>Utv.</th></tr></thead><tbody>${rows}</tbody></table></div>
+  return `${cur===7?medalHTML(h,ch):''}<div class="tscroll rep"><table class="stats sv rep"><thead><tr><th>Test</th><th>Start</th><th>Mål</th><th>V 4</th><th>V 8</th><th>Utv.</th></tr></thead><tbody>${rows}</tbody></table></div>
    <p class="note">V 4 och V 8 är vecka 4 och 8, och Utv. är utvecklingen från start. Appen jämför snittet av alla pass du gör av varje test under vecka 1, 4 och 8, inte enskilda personbästan. Tester från de sju dagarna innan challengen startade räknas till vecka 1. Målet är 10 procent bättre än startvärdet, och 5 nivåer högre i 121 Checkout. För 121 Checkout visas också hur stor andel försök som lyckades, eftersom högsta nivån påverkas mycket av dagsformen.</p>`}
 function challengeHTML(X){const ch=plan.ch;
   if(!ch)return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2></div>
@@ -1823,7 +1843,7 @@ function challengeHTML(X){const ch=plan.ch;
     <button class="go" data-chstart>Starta 8 Week Challenge</button></div>`;
   const w=chWeek(),over=w>7,WK=chWeeks(X.h),W=WK[Math.min(w,7)],day=Math.round((d0(Date.now())-ch.start)/DAY)+1;
   let focus='';
-  if(over)focus=`<div class="focus"><span class="label">Challengen är klar</span><b class="ft">Bra jobbat!</b><p class="note">Du har genomfört 56 dagar. Se din utveckling nedan och starta en ny challenge med nya mål, utgående från din nya nivå.</p><div class="cardbtns"><button class="go" data-chnew>Starta en ny 8 Week Challenge</button></div></div>`;
+  if(over)focus=`<div class="focus"><span class="label">Challengen är klar</span><b class="ft">Bra jobbat!</b>${medalHTML(X.h,ch)}<p class="note">Du har genomfört 56 dagar. Se din utveckling nedan och starta en ny challenge med nya mål, utgående från din nya nivå.</p><div class="cardbtns"><button class="go" data-chnew>Starta en ny 8 Week Challenge</button></div></div>`;
   else{const bw=W[3]?benchWeek(X.h,ch.start,w):null;
     focus=`<div class="focus"><span class="label">Vecka ${w+1} av 8 · dag ${day} av 56</span><b class="ft">${W[0]}</b><p class="note">${W[1]}</p>
      ${bw?`<span class="label">Benchmark denna vecka</span><div class="ctests">${BENCH.map((B,i)=>`<span class="${bw[i]?'on':''}">${bw[i]?'✓ ':''}${B.lab}</span>`).join('')}</div><div class="dp">${BENCH.map((B,i)=>bw[i]?'':passHTML(B.id,X,false)).join('')}</div>`:''}

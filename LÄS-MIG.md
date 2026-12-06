@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-06.3. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-06.4. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -197,6 +197,17 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 | Utgång på få pilar | 121 Checkout | 35 % lyckade | 121 Checkout |
 
 Veckans tema visas när föregående Benchmark-vecka är slut. Saknas testresultat används ordningen Scoring, Dubblar. Saknas Benchmark vecka 4 används resultaten från vecka 1.
+
+**Medalj.** Efter sluttestet vecka 8 får spelaren en medalj efter hur mycket hen har utvecklats sedan vecka 1. Appen räknar snittet av utvecklingen i de tester som gjorts både vecka 1 och vecka 8, och minst tre tester krävs. I 121 Checkout räknas 1 nivå som 2 %, så att målet 5 nivåer motsvarar målet 10 % i de andra testerna.
+
+| Medalj | Utveckling i snitt |
+|---|---|
+| Brons | minst +3 % |
+| Silver | minst +6 % |
+| Guld | minst +10 % |
+| Ingen medalj | under +3 % |
+
+Under vecka 8 visas medaljen som preliminär under Min utveckling. När challengen är klar visas den i rutan *Challengen är klar*.
 
 När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån som utgångspunkt. En challenge kan avbrytas med **Avbryt challenge**. Man trycker två gånger för att det inte ska ske av misstag.
 
