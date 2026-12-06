@@ -554,7 +554,7 @@ img{max-width:100%}
           <dl>
             <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
             <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Du följer veckoschemat och lägger extra vikt vid veckans fokus.</dd>
-            <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
+            <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Tester från de sju dagarna innan du startade challengen räknas som vecka 1, så du behöver inte göra om dem. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
             <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu. Har du för lite statistik leder en knapp dig till Benchmark.</dd>
             <dt>Flera enheter</dt><dd>Tränar du på flera enheter tar du med planen och resultaten med en QR-kod, under Academy eller Statistik.</dd>
@@ -601,7 +601,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-05.7<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-06.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1782,7 +1782,9 @@ const BENCH=[{id:'s20',lab:'99 Darts – 20',area:'Scoring',m:isG('d99'),v:x=>x.
   {id:'jdc',lab:'JDC Challenge',area:'Allroundförmåga',m:isG('jdc'),v:x=>x.you,u:'poäng'},
   {id:'c121',lab:'121 Checkout',area:'Utgångsförmåga',m:isG('c121'),v:x=>x.you,u:'högsta nivå',lvl:1}];
 const chWeek=()=>plan.ch?Math.floor(Math.round((d0(Date.now())-plan.ch.start)/DAY)/7):-1; // 0-based
-function benchWeek(h,start,w){const a=addDays(start,w*7),b=addDays(start,w*7+7);
+// Week 1 also counts tests from the seven days before the challenge started, so a fresh benchmark need not be redone.
+const benchFrom=(start,w)=>addDays(start,w?w*7:-7);
+function benchWeek(h,start,w){const a=benchFrom(start,w),b=addDays(start,w*7+7);
   return BENCH.map(B=>{const l=h.filter(x=>x.t>=a&&x.t<b&&B.m(x)&&(!B.ok||B.ok(x)));
     return l.length?{n:l.length,v:mean(l.map(B.v)),ok:B.lvl?mean(l.map(x=>x.ya)):null}:null})}
 const bfmt=(B,r)=>r?(B.lvl?String(Math.round(r.v)):nfmt(Math.round(r.v*10)/10)):'–';
@@ -1796,7 +1798,7 @@ function reportHTML(h,ch){const W=[0,3,7].map(w=>benchWeek(h,ch.start,w)),cur=ch
     const cell=(r,w)=>`<td>${bfmt(B,r)}${r?`<span class="sub">${r.n>1?'snitt av '+r.n:'1 pass'}${B.lvl&&r.ok!=null?' · '+Math.round(r.ok)+' % lyckade':''}</span>`:w<=cur?'<span class="sub">ej gjort</span>':''}</td>`;
     return `<tr><td><b>${B.lab}</b><span class="sub">${B.u}</span></td>${cell(s,0)}<td>${g!=null?g:'–'}</td>${cell(m,3)}${cell(e,7)}${chg(B,s,last)||'<td>–</td>'}</tr>`}).join('');
   return `<div class="tscroll rep"><table class="stats sv rep"><thead><tr><th>Test</th><th>Start</th><th>Mål</th><th>V 4</th><th>V 8</th><th>Utv.</th></tr></thead><tbody>${rows}</tbody></table></div>
-   <p class="note">V 4 och V 8 är vecka 4 och 8, och Utv. är utvecklingen från start. Appen jämför snittet av alla pass du gör av varje test under vecka 1, 4 och 8, inte enskilda personbästan. Målet är 10 procent bättre än startvärdet, och 5 nivåer högre i 121 Checkout. För 121 Checkout visas också hur stor andel försök som lyckades, eftersom högsta nivån påverkas mycket av dagsformen.</p>`}
+   <p class="note">V 4 och V 8 är vecka 4 och 8, och Utv. är utvecklingen från start. Appen jämför snittet av alla pass du gör av varje test under vecka 1, 4 och 8, inte enskilda personbästan. Tester från de sju dagarna innan challengen startade räknas till vecka 1. Målet är 10 procent bättre än startvärdet, och 5 nivåer högre i 121 Checkout. För 121 Checkout visas också hur stor andel försök som lyckades, eftersom högsta nivån påverkas mycket av dagsformen.</p>`}
 function challengeHTML(X){const ch=plan.ch;
   if(!ch)return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2></div>
     <p class="lead">Följ din utveckling under 56 dagar. Du kör ditt vanliga veckoschema och lägger extra vikt vid veckans fokusområde. Vecka 1, 4 och 8 gör du Dartduellens Benchmark, så att du kan se hur du har utvecklats.</p>
@@ -1828,12 +1830,12 @@ function coachHTML(X){const C=X.C;
    ${C.none.length?`<span class="label">Inte testat än</span><div class="ctests">${C.none.map(a=>`<span>${a.short}</span>`).join('')}</div>`:''}</div>`}
 // The benchmark can be done at any time. In a challenge's benchmark week (1, 4 or 8) a test counts if it was played that week, otherwise if it was played in the last seven days.
 function benchHTML(X){const w=chWeek(),inW=plan.ch&&w>=0&&w<=7&&WEEKS[w][3],today=d0(Date.now());
-  const a=inW?addDays(plan.ch.start,w*7):addDays(today,-6),b=addDays(inW?a:today,inW?7:1);
+  const a=inW?benchFrom(plan.ch.start,w):addDays(today,-6),b=inW?addDays(plan.ch.start,w*7+7):addDays(today,1);
   const done=BENCH.map(B=>X.h.some(x=>x.t>=a&&x.t<b&&B.m(x)&&(!B.ok||B.ok(x)))),n=done.filter(Boolean).length;
   return `<div class="panel" id="benchPanel"><div class="shead"><h2>Dartduellens Benchmark</h2><span class="label">${n} av 5 klara</span></div>
    <p class="note">Fem standardiserade tester som visar var du står i scoring, dubblar, allroundförmåga och utgångar. Gör dem när du börjar träna med Academy, gärna fördelade på flera pass. I 8 Week Challenge gör du dem vecka 1, 4 och 8 och följer resultaten under Min utveckling.</p>
    <div class="dp">${BENCH.map((B,i)=>passHTML(B.id,X,done[i]).replace('</span><button',` <small>${B.area}</small></span><button`)).join('')}</div>
-   <p class="note">${inW?`Ett test bockas av när du har gjort det under vecka ${w+1} av din challenge.`:'Ett test bockas av när du har gjort det de senaste sju dagarna.'}</p></div>`}
+   <p class="note">${inW?`Ett test bockas av när du har gjort det under vecka ${w+1} av din challenge${w?'':' eller de sju dagarna innan du startade den'}.`:'Ett test bockas av när du har gjort det de senaste sju dagarna.'}</p></div>`}
 function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(Date.now()),wc=weekCount(X,mon),wk=isoWeek(Date.now()).w;
   const per=A.days.length*A.n;
   $('academyView').innerHTML=`<div class="panel wide"><div class="shead"><h2>Dartduellen Training Academy</h2><button class="tbtn" data-back>Tillbaka</button></div>

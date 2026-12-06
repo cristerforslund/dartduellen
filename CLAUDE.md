@@ -6,6 +6,7 @@ Dartduellen är en installerbar webbapp (PWA) för dartträning, utan server ell
 
 1. **Fråga alltid ägaren innan du pushar till GitHub.** Allt på `main` publiceras direkt för alla användare. Beskriv ändringen, visa gärna skärmbilder och fråga "Ska jag skicka version X till GitHub?". Vänta på ett uttryckligt ja.
 2. **Testversionen** på https://claude.ai/artifact/Hz5Eszjrorrv191BKAHbhX får uppdateras direkt (verktyget `claude-artifacts`, `read_artifact`/`publish_files` med `index.html` och övriga filer), så att ändringar kan provas där först.
+   Testversionen är en egen variant av `index.html` (typsnitt från Google Fonts, QR- och PDF-bibliotek från CDN, ingen service worker, inget versionsnummer i sidfoten). Ersätt den aldrig med repo-filen; för över samma ändringar med `edit_version`. Den är publik, så ange `shared_live: "public"` och `artifact_title: "Dartduellen"`.
 3. **Avsluta varje uppdatering med länken**: "Testa här: https://claude.ai/artifact/Hz5Eszjrorrv191BKAHbhX. När du är nöjd, säg till så skickar jag version X till GitHub." Säg till om dartduellen.se och testversionen skiljer sig åt.
 4. Ändra en sak i taget, en commit per version, med svensk commit-text i stil med `Område: vad som ändrats (version ÅÅÅÅ-MM-DD.n)`.
 5. Skriv kort och enkelt för ägaren, som inte är programmerare. Användartexter i appen skrivs på enkel svenska utan anglicismer (utom etablerade namn som Cricket, Checkout, Benchmark).
