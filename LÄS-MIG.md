@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-06.2. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-06.3. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -179,13 +179,24 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 | Vecka | Fokus |
 |---|---|
 | 1 | Nulägesanalys och individuella mål (Benchmark) |
-| 2 | Precision och scoring |
-| 3 | Dubblar |
+| 2 | Ditt svagaste område enligt Benchmark vecka 1 |
+| 3 | Ditt näst svagaste område enligt Benchmark vecka 1 |
 | 4 | Checkout och halvtidsavstämning (Benchmark) |
-| 5 | Spelarens svagaste område |
-| 6 | Jämnhet och stabilitet |
+| 5 | Svagast vid halvtid, enligt Benchmark vecka 4 |
+| 6 | Näst svagast vid halvtid, enligt Benchmark vecka 4 |
 | 7 | Matchspel och prestationspress |
 | 8 | Sluttest och utvärdering (Benchmark) |
+
+**Veckoteman efter Benchmark.** Vecka 2, 3, 5 och 6 väljs efter spelarens egna testresultat. Appen jämför varje område med ett riktvärde och väljer de två som ligger längst under. Riktvärdena är desamma som för Klubbspelaren hos Min Dartcoach. Ordningen blir densamma oavsett ambition, eftersom alla riktvärden ändras lika mycket.
+
+| Område | Test | Riktvärde | Extra pass |
+|---|---|---|---|
+| Scoring | 99 Darts – 20 och 19 | 15 × T20, 13 × T19 | 99 Darts – 20 |
+| Dubblar | Bob's 27 | 250 poäng | Bob's 27 |
+| Precision | JDC Challenge | 450 poäng | JDC Challenge |
+| Utgång på få pilar | 121 Checkout | 35 % lyckade | 121 Checkout |
+
+Veckans tema visas när föregående Benchmark-vecka är slut. Saknas testresultat används ordningen Scoring, Dubblar. Saknas Benchmark vecka 4 används resultaten från vecka 1.
 
 När de 56 dagarna har gått kan man starta en ny challenge, med den nya nivån som utgångspunkt. En challenge kan avbrytas med **Avbryt challenge**. Man trycker två gånger för att det inte ska ske av misstag.
 

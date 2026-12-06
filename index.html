@@ -553,7 +553,7 @@ img{max-width:100%}
           <h3>Training Academy</h3>
           <dl>
             <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
-            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
+            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Vecka 2 och 3 tränar du dina två svagaste områden enligt Benchmark vecka 1, och vecka 5 och 6 de två svagaste enligt Benchmark vecka 4. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
             <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Tester från de sju dagarna innan du startade challengen räknas som vecka 1, så du behöver inte göra om dem. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
             <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu. Har du för lite statistik leder en knapp dig till Benchmark.</dd>
@@ -601,7 +601,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-06.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-06.3<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1771,11 +1771,11 @@ function dayHTML(i,X,mon,today){const D=DAYS[i],day=addDays(mon,i),ids=dayPasses
 function weekCount(X,mon){let n=0,d=0;for(let i=0;i<7;i++){const ids=dayPasses(i);if(!ids.length)continue;n+=ids.length;d+=doneFor(X,addDays(mon,i),ids).filter(Boolean).length}return {n,d}}
 /* 8 Week Challenge and benchmark */
 const WEEKS=[['Nulägesanalys och individuella mål','Gör Dartduellens Benchmark under veckan, gärna fördelat på flera pass. Resultaten blir dina startvärden och appen föreslår mål.',null,1],
-  ['Precision och scoring','Lägg extra vikt vid 99 Darts. Ett extra pass på 20 gör stor skillnad.','s20'],
-  ['Dubblar',"Lägg extra vikt vid Bob's 27 och korta utgångar.",'b27'],
+  ['Ditt svagaste område','Väljs efter din Benchmark vecka 1.',null],
+  ['Ditt näst svagaste område','Väljs efter din Benchmark vecka 1.',null],
   ['Checkout och halvtidsavstämning','Gör Benchmark igen och jämför med vecka 1. Lägg extra tid på utgångar på din nivå.','coInd',1],
-  ['Ditt svagaste område','Min Dartcoach väljer det område där du har mest att vinna.','weak'],
-  ['Jämnhet och stabilitet','Spela samma övningar som tidigare och försök höja dina sämsta resultat. Målet är en högre lägstanivå.','s19'],
+  ['Svagast vid halvtid','Väljs efter din Benchmark vecka 4.',null],
+  ['Näst svagast vid halvtid','Väljs efter din Benchmark vecka 4.',null],
   ['Matchspel och prestationspress','Spela matcher och 121 Checkout. Välj gärna en motståndare som är en nivå starkare än vanligt.','m501'],
   ['Sluttest och utvärdering','Gör Benchmark en sista gång och se hur du har utvecklats under 56 dagar.',null,1]];
 const BENCH=[{id:'s20',lab:'99 Darts – 20',area:'Scoring',m:isG('d99'),v:x=>x.n,ok:x=>x.n!=null,u:'T20'},
@@ -1789,6 +1789,21 @@ const benchFrom=(start,w)=>addDays(start,w?w*7:-7);
 function benchWeek(h,start,w){const a=benchFrom(start,w),b=addDays(start,w*7+7);
   return BENCH.map(B=>{const l=h.filter(x=>x.t>=a&&x.t<b&&B.m(x)&&(!B.ok||B.ok(x)));
     return l.length?{n:l.length,v:mean(l.map(B.v)),ok:B.lvl?mean(l.map(x=>x.ya)):null}:null})}
+// Weeks 2-3 train the two weakest areas from the week 1 benchmark, weeks 5-6 the two weakest from week 4.
+// Each area is compared with its guide value (the same for all ambitions, so the order does not depend on the ambition).
+const AREA={score:{t:'Scoring',d:'Lägg extra vikt vid 99 Darts. Ett extra pass på 20 gör stor skillnad.',p:'s20'},
+  dbl:{t:'Dubblar',d:"Lägg extra vikt vid Bob's 27 och korta utgångar.",p:'b27'},
+  field:{t:'Precision',d:'Lägg extra vikt vid JDC Challenge och Cricket, där du ska träffa många olika fält.',p:'jdc'},
+  k121:{t:'Utgång på få pilar',d:'Lägg extra vikt vid 121 Checkout och planera utgången innan du kastar.',p:'c121'}};
+function rankB(bw){const q=(r,v,t)=>r&&v!=null?v/t:null,R={score:[q(bw[0],bw[0]&&bw[0].v,15),q(bw[1],bw[1]&&bw[1].v,13)],dbl:[q(bw[2],bw[2]&&bw[2].v,250)],field:[q(bw[3],bw[3]&&bw[3].v,450)],k121:[q(bw[4],bw[4]&&bw[4].ok,35)]};
+  const have=Object.keys(R).map(k=>({k,r:R[k].filter(v=>v!=null)})).filter(a=>a.r.length).map(a=>({k:a.k,r:mean(a.r)})).sort((a,b)=>a.r-b.r).map(a=>a.k);
+  return have.length?[...have,...Object.keys(AREA).filter(k=>!have.includes(k))]:null}
+function chWeeks(h){const ch=plan.ch;if(!ch)return WEEKS;const cur=chWeek(),W=WEEKS.map(w=>w.slice());
+  const r1=cur>=1?rankB(benchWeek(h,ch.start,0)):null,r4=cur>=4?rankB(benchWeek(h,ch.start,3)):null,def=Object.keys(AREA);
+  const set=(i,r,j,named=!!r)=>{const a=AREA[(r||def)[j]];W[i]=[named?W[i][0]+': '+a.t:a.t,a.d,a.p]}; // without benchmark results a fixed order is used
+  if(cur>=1){set(1,r1,0);set(2,r1,1)}
+  if(cur>=4){set(4,r4||r1,0,!!r4);set(5,r4||r1,1,!!r4)}
+  return W}
 const bfmt=(B,r)=>r?(B.lvl?String(Math.round(r.v)):nfmt(Math.round(r.v*10)/10)):'–';
 const goalOf=(B,r)=>r?(B.lvl?Math.round(r.v)+5:Math.ceil(r.v*1.1)):null;
 function chg(B,a,b){if(!a||!b)return '';const d=b.v-a.v;
@@ -1803,10 +1818,10 @@ function reportHTML(h,ch){const W=[0,3,7].map(w=>benchWeek(h,ch.start,w)),cur=ch
    <p class="note">V 4 och V 8 är vecka 4 och 8, och Utv. är utvecklingen från start. Appen jämför snittet av alla pass du gör av varje test under vecka 1, 4 och 8, inte enskilda personbästan. Tester från de sju dagarna innan challengen startade räknas till vecka 1. Målet är 10 procent bättre än startvärdet, och 5 nivåer högre i 121 Checkout. För 121 Checkout visas också hur stor andel försök som lyckades, eftersom högsta nivån påverkas mycket av dagsformen.</p>`}
 function challengeHTML(X){const ch=plan.ch;
   if(!ch)return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2></div>
-    <p class="lead">Följ din utveckling under 56 dagar. Du kör ditt vanliga veckoschema och lägger extra vikt vid veckans fokusområde. Vecka 1, 4 och 8 gör du Dartduellens Benchmark, så att du kan se hur du har utvecklats.</p>
-    <ol class="wks">${WEEKS.map((w,i)=>`<li><span class="wn">${i+1}</span><span>${w[0]}</span>${w[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol>
+    <p class="lead">Följ din utveckling under 56 dagar. Du kör ditt vanliga veckoschema och lägger extra vikt vid veckans fokusområde. Vecka 1, 4 och 8 gör du Dartduellens Benchmark, så att du kan se hur du har utvecklats. Benchmark avgör också vilka områden du fokuserar på vecka 2, 3, 5 och 6.</p>
+    <ol class="wks">${chWeeks(X.h).map((w,i)=>`<li><span class="wn">${i+1}</span><span>${w[0]}</span>${w[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol>
     <button class="go" data-chstart>Starta 8 Week Challenge</button></div>`;
-  const w=chWeek(),over=w>7,W=WEEKS[Math.min(w,7)],day=Math.round((d0(Date.now())-ch.start)/DAY)+1;
+  const w=chWeek(),over=w>7,WK=chWeeks(X.h),W=WK[Math.min(w,7)],day=Math.round((d0(Date.now())-ch.start)/DAY)+1;
   let focus='';
   if(over)focus=`<div class="focus"><span class="label">Challengen är klar</span><b class="ft">Bra jobbat!</b><p class="note">Du har genomfört 56 dagar. Se din utveckling nedan och starta en ny challenge med nya mål, utgående från din nya nivå.</p><div class="cardbtns"><button class="go" data-chnew>Starta en ny 8 Week Challenge</button></div></div>`;
   else{const bw=W[3]?benchWeek(X.h,ch.start,w):null;
@@ -1816,7 +1831,7 @@ function challengeHTML(X){const ch=plan.ch;
   return `<div class="panel"><div class="shead"><h2>8 Week Challenge</h2><button class="tbtn" data-chstop>${chArm&&Date.now()-chArm<4000?'Tryck igen för att avbryta':'Avbryt challenge'}</button></div>
    <div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="56" aria-valuenow="${Math.min(56,day)}"><i style="width:${Math.min(100,day/56*100)}%"></i></div>
    ${focus}
-   <ol class="wks">${WEEKS.map((x,i)=>`<li class="${i===w?'cur':i<w?'past':''}"><span class="wn">${i+1}</span><span>${x[0]}<span class="muted"> · ${fmtD(addDays(ch.start,i*7))}</span></span>${x[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol></div>
+   <ol class="wks">${WK.map((x,i)=>`<li class="${i===w?'cur':i<w?'past':''}"><span class="wn">${i+1}</span><span>${x[0]}<span class="muted"> · ${fmtD(addDays(ch.start,i*7))}</span></span>${x[3]?'<span class="bm">BENCHMARK</span>':'<span></span>'}</li>`).join('')}</ol></div>
    <div class="panel"><div class="shead"><h2>Min utveckling</h2></div><p class="note">Dartduellens Benchmark: fem standardiserade tester av dina färdigheter.</p>${reportHTML(X.h,ch)}</div>`}
 function coachHTML(X){const C=X.C;
   const rec=(a,k)=>{const p=P(a.pass[0],X),need=a.r<1;
@@ -1862,7 +1877,7 @@ function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(D
 function renderAcadHome(){const X=ctx(),i=(new Date().getDay()+6)%7,ids=dayPasses(i),D=DAYS[i],today=d0(Date.now()),w=chWeek();
   const dn=ids.length?doneFor(X,today,ids):[];
   $('acadHome').innerHTML=`<div class="shead"><h2>Dagens träning</h2><button class="tbtn" data-open>Training Academy</button></div>
-   ${plan.ch?`<span class="label">${w>7?'8 Week Challenge är klar · se din utveckling':`8 Week Challenge · vecka ${w+1} av 8 · ${WEEKS[w][0]}`}</span>`:''}
+   ${plan.ch?`<span class="label">${w>7?'8 Week Challenge är klar · se din utveckling':`8 Week Challenge · vecka ${w+1} av 8 · ${chWeeks(X.h)[w][0]}`}</span>`:''}
    ${ids.length?`<p class="note"><b>${WD[i]} · ${D.f}.</b> ${D.goal}</p><div class="dp">${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div>`
      :`<p class="note"><b>${WD[i]} · ${D.rest||'Vilodag'}.</b> Vila ger också utveckling. Vill du ändå träna kan du köra det Min Dartcoach föreslår.</p><div class="dp">${passHTML('weak',X,false)}</div>`}`;
 }
