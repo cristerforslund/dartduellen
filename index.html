@@ -553,7 +553,7 @@ img{max-width:100%}
           <h3>Training Academy</h3>
           <dl>
             <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
-            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Du följer veckoschemat och lägger extra vikt vid veckans fokus.</dd>
+            <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
             <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Tester från de sju dagarna innan du startade challengen räknas som vecka 1, så du behöver inte göra om dem. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
             <dt>Min Dartcoach</dt><dd>Läser din statistik och föreslår vad du bör träna mest på just nu. Har du för lite statistik leder en knapp dig till Benchmark.</dd>
@@ -601,7 +601,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-06.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-06.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1756,7 +1756,9 @@ const ctx=()=>{const h=store.get('dd-hist',[]);return {h,C:coach(h)}};
 const d0=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
 const addDays=(t,n)=>{const d=new Date(t);d.setDate(d.getDate()+n);return d.getTime()};
 const monday=t=>{const d=new Date(d0(t));return addDays(d.getTime(),-((d.getDay()+6)%7))};
-const dayPasses=i=>{const D=DAYS[i];return D.p&&amb().days.includes(i)?D.p.slice(0,amb().n):[]};
+// During an 8 Week Challenge every ambition also gets Sunday's second pass, the player's weakest area.
+const chOn=()=>{const w=chWeek();return w>=0&&w<=7};
+const dayPasses=i=>{const D=DAYS[i];return D.p&&amb().days.includes(i)?D.p.slice(0,i===6&&chOn()?2:amb().n):[]};
 // A pass is done when the same exercise was played that day. Each saved session ticks off one pass.
 function doneFor(X,day,ids){const a=day,b=addDays(day,1),l=X.h.filter(x=>x.t>=a&&x.t<b),used=new Set();
   return ids.map(id=>{const p=P(id,X),i=l.findIndex((x,k)=>!used.has(k)&&p.m(x));if(i<0)return false;used.add(i);return true})}
@@ -1837,11 +1839,11 @@ function benchHTML(X){const w=chWeek(),inW=plan.ch&&w>=0&&w<=7&&WEEKS[w][3],toda
    <div class="dp">${BENCH.map((B,i)=>passHTML(B.id,X,done[i]).replace('</span><button',` <small>${B.area}</small></span><button`)).join('')}</div>
    <p class="note">${inW?`Ett test bockas av när du har gjort det under vecka ${w+1} av din challenge${w?'':' eller de sju dagarna innan du startade den'}.`:'Ett test bockas av när du har gjort det de senaste sju dagarna.'}</p></div>`}
 function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(Date.now()),wc=weekCount(X,mon),wk=isoWeek(Date.now()).w;
-  const per=A.days.length*A.n;
+  const xtra=chOn()&&A.n<2,per=A.days.length*A.n+(xtra?1:0);
   $('academyView').innerHTML=`<div class="panel wide"><div class="shead"><h2>Dartduellen Training Academy</h2><button class="tbtn" data-back>Tillbaka</button></div>
    <p class="lead">Spela – Träna – Utvecklas. Ett strukturerat träningsprogram som binder ihop appens övningar. Välj din ambition, följ veckoschemat och mät dina framsteg. Träna koncentrerat i 20–30 minuter, ta en paus och fortsätt när du är redo.</p>
    <div class="field"><span class="label">Din träningsambition</span><div class="seg">${Object.entries(AMB).map(([k,a])=>`<button data-amb="${k}" aria-pressed="${k===plan.amb}">${a.name}</button>`).join('')}</div></div>
-   <div class="ambdesc"><p class="note">${A.d}</p><div class="ambfacts"><div><span class="label">Pass per vecka</span><b>${per}</b></div><div><span class="label">Träningstid per vecka</span><b>${per*25} min</b></div></div><p class="note">Beräknat på 25 minuter per pass, utan pauser.</p></div></div>
+   <div class="ambdesc"><p class="note">${A.d}</p><div class="ambfacts"><div><span class="label">Pass per vecka</span><b>${per}</b></div><div><span class="label">Träningstid per vecka</span><b>${per*25} min</b></div></div><p class="note">Beräknat på 25 minuter per pass, utan pauser.${xtra?' Under 8 Week Challenge ingår ett extra pass på söndagar: ditt utvecklingsområde.':''}</p></div></div>
    <div class="acol"><div class="panel"><div class="shead"><h2>Min träningsplan</h2><span class="label">Vecka ${wk}</span></div>
     <div class="wsum"><span class="note">${wc.d} av ${wc.n} pass klara den här veckan</span></div><div class="prog"><i style="width:${wc.n?wc.d/wc.n*100:0}%"></i></div>
     <div class="week">${[0,1,2,3,4,5,6].map(i=>dayHTML(i,X,mon,today)).join('')}</div>
