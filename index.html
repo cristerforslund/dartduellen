@@ -223,7 +223,9 @@ body[data-view="game"] .brand img{height:clamp(40px,6vw,60px)}
 .trend .grade{margin-top:4px}
 .keys button:disabled{opacity:.3;cursor:default}
 .vrow{display:flex;gap:8px;align-items:stretch}
-.vrow select{flex:1;min-width:0;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink);font:inherit}
+/* A long voice name (common on Android) must not widen the page: the list shrinks to the row and grid items may be narrower than their content. */
+.panel>*,.field>*{min-width:0}
+.vrow select{flex:1;width:0;min-width:0;text-overflow:ellipsis;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--raised);color:var(--ink);font:inherit}
 .vrow .tbtn{flex:none}
 #voiceNote:empty{display:none}
 .shead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
@@ -605,7 +607,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-06.4<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-09.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
