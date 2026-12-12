@@ -558,7 +558,7 @@ img{max-width:100%}
         <div class="isec">
           <h3>Training Academy</h3>
           <dl>
-            <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag.</dd>
+            <dt>Min träningsplan</dt><dd>Ett veckoschema med fem träningsdagar och två vilodagar. Välj ambition, Motionären, Klubbspelaren eller Tävlingsspelaren, så anpassas antalet pass. Tryck Starta så öppnas rätt övning. Ett pass bockas av när du har spelat övningen samma dag. Har du missat ett pass kan du köra det i efterhand, upp till tre dagar senare i samma vecka, med Starta-knappen på den dagen.</dd>
             <dt>8 Week Challenge</dt><dd>Ett program på 56 dagar med ett fokusområde per vecka. Efter sluttestet vecka 8 får du brons, silver eller guld beroende på hur mycket du har utvecklats sedan vecka 1. Ingen utveckling ger ingen medalj. Vecka 2 och 3 tränar du dina två svagaste områden enligt Benchmark vecka 1, och vecka 5 och 6 de två svagaste enligt Benchmark vecka 4. Du följer veckoschemat och lägger extra vikt vid veckans fokus. Under challengen kör alla ett andra pass på söndagar med sitt utvecklingsområde, som Min Dartcoach väljer.</dd>
             <dt>Benchmark</dt><dd>Fem tester som visar var du står: 99 Darts 20 och 19, Bob's 27, JDC Challenge och 121 Checkout. De finns i rutan Dartduellens Benchmark under Academy, med en Starta-knapp för varje test. Ett test bockas av när du har gjort det de senaste sju dagarna. I 8 Week Challenge gör du testerna vecka 1, 4 och 8, och då räknas den veckan. Tester från de sju dagarna innan du startade challengen räknas som vecka 1, så du behöver inte göra om dem. Gör dem gärna när du börjar, så har Min Dartcoach något att gå på.</dd>
             <dt>Min utveckling</dt><dd>Visar dina testresultat från start, halvtid och slut sida vid sida, och dina mål.</dd>
@@ -607,7 +607,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-09.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-12.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1765,16 +1765,21 @@ const monday=t=>{const d=new Date(d0(t));return addDays(d.getTime(),-((d.getDay(
 // During an 8 Week Challenge every ambition also gets Sunday's second pass, the player's weakest area.
 const chOn=()=>{const w=chWeek();return w>=0&&w<=7};
 const dayPasses=i=>{const D=DAYS[i];return D.p&&amb().days.includes(i)?D.p.slice(0,i===6&&chOn()?2:amb().n):[]};
-// A pass is done when the same exercise was played that day. Each saved session ticks off one pass.
-function doneFor(X,day,ids){const a=day,b=addDays(day,1),l=X.h.filter(x=>x.t>=a&&x.t<b),used=new Set();
-  return ids.map(id=>{const p=P(id,X),i=l.findIndex((x,k)=>!used.has(k)&&p.m(x));if(i<0)return false;used.add(i);return true})}
+// A pass is done when the same exercise was played that day, or up to LATE days later in the same week (the plan shows one week). Each saved session ticks off one pass.
+// Same-day sessions are matched first, so a session never leaves its own day to make up for an earlier one.
+const LATE=3;
+function weekDone(X,mon){const l=X.h.filter(x=>x.t>=mon&&x.t<addDays(mon,7)),used=new Set(),R=[...Array(7)].map((_,i)=>dayPasses(i).map(()=>false));
+  const take=(i,a,b)=>dayPasses(i).forEach((id,k)=>{if(R[i][k])return;const p=P(id,X),j=l.findIndex((x,n)=>!used.has(n)&&x.t>=a&&x.t<b&&p.m(x));if(j>=0){used.add(j);R[i][k]=true}});
+  for(let i=0;i<7;i++){const d=addDays(mon,i);take(i,d,addDays(d,1))}
+  for(let i=0;i<7;i++){const d=addDays(mon,i);take(i,addDays(d,1),addDays(d,1+LATE))}
+  return R}
 function passHTML(id,X,done){const p=P(id,X);
   return `<div class="ps${done?' done':''}"><span class="ck" aria-label="${done?'Klart':'Inte klart'}">✓</span><span class="pn">${esc(p.lab)}${p.sub?`<small>${esc(p.sub)}</small>`:''}</span>${p.alts.map((a,k)=>`<button class="tbtn" data-run="${id}" data-alt="${k}">${esc(a.lab)}</button>`).join('')}</div>`}
 function dayHTML(i,X,mon,today){const D=DAYS[i],day=addDays(mon,i),ids=dayPasses(i),isT=day===today;
   if(!ids.length)return `<div class="day restd${isT?' today':''}"><div class="dh"><b>${WD[i]}</b>${isT?'<span class="label">Idag</span>':''}</div><div class="dp">${D.rest||'Vilodag'}${D.p?` <span class="muted">· ${D.f} ingår inte i din ambition</span>`:''}</div></div>`;
-  const dn=doneFor(X,day,ids);
-  return `<div class="day${isT?' today':''}"><div class="dh"><b>${WD[i]}</b><span class="label">${isT?'Idag · ':''}${D.f}</span></div><div class="dp">${isT?`<p class="note">${D.goal} 20–30 minuter per pass med uppvärmning. Avsluta tidigare vid behov.</p>`:''}${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div></div>`}
-function weekCount(X,mon){let n=0,d=0;for(let i=0;i<7;i++){const ids=dayPasses(i);if(!ids.length)continue;n+=ids.length;d+=doneFor(X,addDays(mon,i),ids).filter(Boolean).length}return {n,d}}
+  const dn=weekDone(X,mon)[i],gap=Math.round((today-day)/DAY),late=gap>=1&&gap<=LATE&&dn.some(v=>!v);
+  return `<div class="day${isT?' today':''}"><div class="dh"><b>${WD[i]}</b><span class="label">${isT?'Idag · ':''}${D.f}</span></div><div class="dp">${isT?`<p class="note">${D.goal} 20–30 minuter per pass med uppvärmning. Avsluta tidigare vid behov.</p>`:''}${late?`<p class="note">Missat? Du kan köra passet i efterhand till och med ${WD[Math.min(i+LATE,6)].toLowerCase()}.</p>`:''}${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div></div>`}
+function weekCount(X,mon){const R=weekDone(X,mon);return {n:R.flat().length,d:R.flat().filter(Boolean).length}}
 /* 8 Week Challenge and benchmark */
 const WEEKS=[['Nulägesanalys och individuella mål','Gör Dartduellens Benchmark under veckan, gärna fördelat på flera pass. Resultaten blir dina startvärden och appen föreslår mål.',null,1],
   ['Ditt svagaste område','Väljs efter din Benchmark vecka 1.',null],
@@ -1884,7 +1889,7 @@ function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(D
    <div class="acol"><div class="panel"><div class="shead"><h2>Min träningsplan</h2><span class="label">Vecka ${wk}</span></div>
     <div class="wsum"><span class="note">${wc.d} av ${wc.n} pass klara den här veckan</span></div><div class="prog"><i style="width:${wc.n?wc.d/wc.n*100:0}%"></i></div>
     <div class="week">${[0,1,2,3,4,5,6].map(i=>dayHTML(i,X,mon,today)).join('')}</div>
-    <p class="note">Ett pass bockas av när du har spelat övningen samma dag. Motståndare och antal legs i matcherna väljer du på startsidan.</p></div>
+    <p class="note">Ett pass bockas av när du har spelat övningen samma dag eller upp till tre dagar senare i samma vecka. Motståndare och antal legs i matcherna väljer du på startsidan.</p></div>
    ${coachHTML(X)}${benchHTML(X)}</div>
    <div class="acol">${challengeHTML(X)}</div>
    <div class="panel wide"><div class="shead"><h2>Träna på flera enheter</h2></div>
@@ -1897,7 +1902,7 @@ function renderAcademy(){const X=ctx(),A=amb(),mon=monday(Date.now()),today=d0(D
     <p class="quote">Målet är inte bara att höja din högstanivå, utan framför allt att höja din lägstanivå.</p></div>`;
 }
 function renderAcadHome(){const X=ctx(),i=(new Date().getDay()+6)%7,ids=dayPasses(i),D=DAYS[i],today=d0(Date.now()),w=chWeek();
-  const dn=ids.length?doneFor(X,today,ids):[];
+  const dn=ids.length?weekDone(X,monday(today))[i]:[];
   $('acadHome').innerHTML=`<div class="shead"><h2>Dagens träning</h2><button class="tbtn" data-open>Training Academy</button></div>
    ${plan.ch?`<span class="label">${w>7?'8 Week Challenge är klar · se din utveckling':`8 Week Challenge · vecka ${w+1} av 8 · ${chWeeks(X.h)[w][0]}`}</span>`:''}
    ${ids.length?`<p class="note"><b>${WD[i]} · ${D.f}.</b> ${D.goal}</p><div class="dp">${ids.map((id,k)=>passHTML(id,X,dn[k])).join('')}</div>`

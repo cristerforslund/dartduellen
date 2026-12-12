@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-09.1. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-12.1. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -170,7 +170,7 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 | Söndag | Veckotest | JDC Challenge | Spelarens utvecklingsområde |
 
 - Starta-knappen öppnar rätt övning med rätt inställningar. Utgångar och 121 Checkout körs med 20 rundor eller försök. Motståndare och antal legs i matcherna väljer man på startsidan.
-- Ett pass bockas av automatiskt när övningen har spelats samma dag.
+- Ett pass bockas av automatiskt när övningen har spelats samma dag. Ett missat pass kan köras i efterhand, upp till tre dagar senare i samma vecka (till och med söndag), med Starta-knappen på den dagen. Pass som spelas på sin egen dag räknas alltid först till den dagen.
 - **Utgångar på spelarens nivå** på torsdagar är det lägsta intervallet där de tre senaste passen ligger under 50 % lyckade (2–40), 40 % (41–80) eller 30 % (81–120). Har man inte spelat ett intervall väljs det.
 - **Spelarens utvecklingsområde** på söndagar är det område som Min Dartcoach prioriterar högst. Under 8 Week Challenge kör alla ambitioner det passet, även Motionären och Klubbspelaren.
 
