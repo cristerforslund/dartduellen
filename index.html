@@ -573,7 +573,7 @@ img{max-width:100%}
         <div class="isec">
           <h3>Under spelet</h3>
           <dl>
-            <dt>Uppläsning</dt><dd>Appen läser upp poängen. Slå av och på med knappen uppe till höger och välj röst på startsidan.</dd>
+            <dt>Uppläsning</dt><dd>Appen läser upp poängen. Efter JDC Challenge, 99 Darts och Bob's 27 läser den upp resultatet och om det är bättre än förra gången. Slå av och på med knappen uppe till höger och välj röst på startsidan.</dd>
             <dt>Visa tavla</dt><dd>Visar datorns pilar på en darttavla. Utan tavlan blir siffrorna större.</dd>
             <dt>Ångra</dt><dd>Ändrar din senaste inmatning om du har skrivit fel.</dd>
           </dl>
@@ -611,7 +611,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-20.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-20.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -1145,7 +1145,15 @@ function finishT(){
     pb=(low?cur<best:cur>best)?'Nytt personbästa!':`Ditt bästa: ${best}${e.g==='c121'?' som högsta utgång':' '+(e.g==='atd'?'pilar':e.g==='co'?'utgångar':isN()?'tripplar':'poäng')}.`}
   S.tPB=pb;S.lastLegWinner='solo';S.phase='matchover';
   h.unshift({t:Date.now(),lv:S.cfg.level,w:'solo',...e});store.set('dd-hist',h.slice(0,2000));
-  say(pb==='Nytt personbästa!'?pb:'Klart');
+  let talk=pb==='Nytt personbästa!'?pb:'Klart';
+  // JDC Challenge, 99 Darts and Bob's 27: read out the result and how it compares with the last session.
+  if(isB()||isN()||isJ()){const kv=x=>isN()?x.n:x.you,cur=kv(e),last=prev[0],u=v=>isN()?(v===1?'trippel':'tripplar'):'poäng';
+    const res=isN()?`${cur} ${u(cur)}, ${e.you} poäng`:isJ()?`${cur} poäng, färg ${jGrade(cur).name.toLowerCase()}`:`${cur} poäng`;
+    let cmp='Första passet.';
+    if(last){const lv=kv(last);cmp=pb==='Nytt personbästa!'?'Nytt personbästa!':cur>lv?`Bättre än förra gången, då hade du ${lv}.`:cur<lv?`Sämre än förra gången, då hade du ${lv}.`:'Lika som förra gången.';
+      S.tPB=pb+` Förra gången: ${lv} ${u(lv)}.`}
+    talk=`${isN()&&S.t.out!=null?'Tiden är ute. ':''}Klart. ${res}. ${cmp}`}
+  say(talk);
   render();showOverlay();
 }
 function renderTHint(el){
