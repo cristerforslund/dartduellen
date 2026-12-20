@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-12.1. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-20.1. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -184,7 +184,7 @@ Dartduellen Training Academy är ett träningsprogram som binder ihop appens bef
 | 4 | Checkout och halvtidsavstämning (Benchmark) |
 | 5 | Svagast vid halvtid, enligt Benchmark vecka 4 |
 | 6 | Näst svagast vid halvtid, enligt Benchmark vecka 4 |
-| 7 | Matchspel och prestationspress |
+| 7 | Matchspel och prestationspress, med 99 Darts på tid som extra pass |
 | 8 | Sluttest och utvärdering (Benchmark) |
 
 **Veckoteman efter Benchmark.** Vecka 2, 3, 5 och 6 väljs efter spelarens egna testresultat. Appen jämför varje område med ett riktvärde och väljer de två som ligger längst under. Riktvärdena är desamma som för Klubbspelaren hos Min Dartcoach. Ordningen blir densamma oavsett ambition, eftersom alla riktvärden ändras lika mycket.
@@ -254,6 +254,7 @@ Planen sparas lokalt under nyckeln `dd-plan`, bredvid statistiken i `dd-hist`.
 - **Statistiken sparas på varje enhet för sig**, men kan flyttas med QR-kod: gå till **Statistik → Visa QR-kod** på enheten där du spelar, och **Statistik → Skanna QR-kod** på den andra. Statistiken läggs ihop och dubbletter hoppas över. Träningsplanen och 8 Week Challenge följer med, och samma knappar finns under **Academy**. Skanningen kräver att appen är öppnad från dartduellen.se.
 - **Statistiken kan sparas som PDF** under **Statistik → Skapa PDF**, med kurvor och de senaste passen. På iPad och telefon öppnas dela-menyn så att den kan mejlas, skrivas ut eller sparas.
 - **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
+- **99 Darts på tid.** Under *Tid* på startsidan kan man välja 12 minuter för de 99 pilarna. En klocka räknar ned, blir röd och läser upp "En minut kvar" den sista minuten. Pilar som inte hinner kastas räknas som missar. Passet sparas med märkningen *på tid*. Pass på tid räknas inte i Benchmark, som alltid görs utan tid, men räknas som vanliga 99 Darts i träningsplanen och hos Min Dartcoach. I 8 Week Challenge är 99 Darts på tid extrapasset vecka 7.
 - **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
 - **Ingen data skickas någonstans.** Appen körs helt på enheten.
 - **Förnya domänen.** dartduellen.se måste förnyas hos domänföretaget, oftast en gång per år. Slå gärna på automatisk förnyelse.
