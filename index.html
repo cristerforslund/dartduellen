@@ -546,6 +546,7 @@ img{max-width:100%}
             <dt>301 och 501</dt><dd>Kasta tre pilar på din egen tavla och skriv in summan. Datorn kastar på tavlan i appen. Dubbel ut gäller.</dd>
             <dt>Cricket</dt><dd>Stäng 20 till 15 och bull med tre märken var. Du matar in varje pil för sig. Träffar på en siffra som du har stängt men inte datorn ger poäng.</dd>
             <dt>Motståndare</dt><dd>Åtta nivåer, från Nybörjare med cirka 25 i snitt till Världsklass med cirka 105. Datorn kastar med en träffbild som motsvarar nivån.</dd>
+            <dt>Nästa leg</dt><dd>När datorn vinner ett leg i 301 eller 501 startar nästa leg av sig självt efter 8 sekunder, så att du kan stå kvar vid kastlinjen. Tryck Nästa leg om du vill börja direkt.</dd>
             <dt>Dubbelstatistik</dt><dd>Slå på den i 301 och 501 så får du din dubbelprocent. Appen frågar då hur många pilar du missade på dubbel.</dd>
           </dl>
         </div>
@@ -611,7 +612,7 @@ img{max-width:100%}
       <div class="log"><div class="logwrap" id="logwrap"><table id="log"></table></div></div>
     </div>
   </section>
-  <footer class="copy">Dartduellen · version 2026-12-20.2<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
+  <footer class="copy">Dartduellen · version 2026-12-25.1<br>© 2026 Crister Forslund · dartduellen.se. <span class="nw">Alla rättigheter förbehållna.</span><br>Frågor och förslag: <a href="mailto:info@dartduellen.se">info@dartduellen.se</a><br>Anonym besöksräkning med GoatCounter, utan kakor och personuppgifter.</footer>
 </div>
 <div class="ov" id="ov" hidden><div class="card" id="ovCard"></div></div>
 <script src="vendor/qrcode.js"></script>
@@ -981,7 +982,11 @@ function showOverlay(){if(isT())return showOverlayT();
     ${undoStack.length&&w?`<button class="sec" id="ovUndo">Ångra sista rundan</button>`:''}</div>`;
   $('ov').hidden=false;
   setTimeout(()=>{const b=$('ovNext')||$('ovRematch');b&&b.focus()},50);
+  // In 301 and 501 the next leg starts by itself 8 seconds after the computer wins a leg, so the player need not walk back to the board.
+  clearInterval(ovAuto);
+  if(!m&&!w&&!isC()){let n=8;const tick=()=>{const b=$('ovNext');if(!b||$('ov').hidden){clearInterval(ovAuto);return}if(n<=0){clearInterval(ovAuto);b.click();return}b.textContent=`Nästa leg (${n})`;n--};tick();ovAuto=setInterval(tick,1000)}
 }
+let ovAuto=null;
 
 /* ---- cricket ---- */
 const CN=[20,19,18,17,16,15,25];

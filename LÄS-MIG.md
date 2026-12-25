@@ -5,7 +5,7 @@ Kontakt: info@dartduellen.se
 
 Den här mappen innehåller hela Dartduellen som en installerbar webbapp (PWA) för adressen **https://dartduellen.se**. Den fungerar på iPhone, iPad, Android och dator. Den fungerar utan internet när den väl är installerad, och den behöver ingen server eller databas.
 
-**Version:** 2026-12-20.2. Samma nummer står längst ner på appens startsida.
+**Version:** 2026-12-25.1. Samma nummer står längst ner på appens startsida.
 
 ## Vad som finns i mappen
 
@@ -256,6 +256,7 @@ Planen sparas lokalt under nyckeln `dd-plan`, bredvid statistiken i `dd-hist`.
 - **Tar man bort appen från hemskärmen raderas statistiken.** Uppdateringar raderar ingenting.
 - **99 Darts på tid.** Under *Tid* på startsidan kan man välja 12 minuter för de 99 pilarna. En klocka räknar ned, blir röd och läser upp "En minut kvar" den sista minuten. Pilar som inte hinner kastas räknas som missar. Passet sparas med märkningen *på tid*. Pass på tid räknas inte i Benchmark, som alltid görs utan tid, men räknas som vanliga 99 Darts i träningsplanen och hos Min Dartcoach. I 8 Week Challenge är 99 Darts på tid extrapasset vecka 7.
 - **Resultat efter passet.** Efter JDC Challenge, 99 Darts och Bob's 27 läser rösten upp resultatet och jämför med förra passet av samma övning: bättre, sämre, lika eller nytt personbästa. Förra gångens resultat står också i sammanställningen.
+- **Nästa leg startar själv.** När datorn vinner ett leg i 301 eller 501 räknar knappen Nästa leg ned från 8, och sedan startar nästa leg av sig självt. Man kan alltså stå kvar vid kastlinjen. Det gäller inte när datorn vinner hela matchen, eller när man själv vinner legget.
 - **Uppläsningen** använder rösterna som finns på enheten. Fler svenska röster laddar du ner på iPhone under *Inställningar → Hjälpmedel → Uppläst innehåll → Röster*.
 - **Ingen data skickas någonstans.** Appen körs helt på enheten.
 - **Förnya domänen.** dartduellen.se måste förnyas hos domänföretaget, oftast en gång per år. Slå gärna på automatisk förnyelse.

@@ -1,6 +1,6 @@
 // Dartduellen. © 2026 Crister Forslund · dartduellen.se. Alla rättigheter förbehållna.
 // Service worker: byt VERSION vid varje uppdatering så hämtar enheterna den nya versionen.
-const VERSION='dartduellen-2026-12-20.2';
+const VERSION='dartduellen-2026-12-25.1';
 const FILES=[
  "./",
  "./index.html",
